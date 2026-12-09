@@ -3,18 +3,80 @@
 Effect of keyframe selection on zero-shot surgical phase recognition with a small VLM
 (Qwen3-VL-Instruct) on Cataract-101. See `SPEC.md` for the full specification.
 
-## Setup
+## What is in git and what you must create yourself
+
+| in git (fixed, do not regenerate) | not in git (create locally) |
+|---|---|
+| code, `configs/`, `notebooks/` | `data/`: the Cataract-101 videos (~9 GB zip, ~17 GB after unzipping) |
+| `meta/splits.json`, `meta/clips_*.csv`: the fixed val/test split and clip lists | `cache/`: extracted candidate frames, rebuilt by `extract_frames.py` |
+| `meta/segments.csv`, `meta/videos.csv`, `meta/phase_stats.csv` | `results/`: your own run outputs |
+| | your Python environment (`pip install -r requirements.txt`) |
+
+The videos are not redistributed here. Download them from the official dataset page. Frames are
+not shared either: `extract_frames.py` rebuilds exactly the same frames from the videos and the
+fixed clip lists.
+
+## Setup from a fresh clone
+
+**1. Environment**
 
 ```bash
 pip install -r requirements.txt          # transformers must support Qwen3-VL (>= 4.57)
-# dataset (CC BY-NC 4.0): http://ftp.itec.aau.at/datasets/ovid/cat-101/
-mkdir -p data && cd data && curl -LO http://ftp.itec.aau.at/datasets/ovid/cat-101/downloads/cataract-101.zip && unzip cataract-101.zip && cd ..
+pip install bitsandbytes                 # optional, only for --quant 4bit|8bit
 ```
 
-Paths and defaults are in `configs/default.yaml`; every value can be overridden on the
-command line (`--videos_dir ...`). The defaults are small, so each step finishes in minutes.
+**2. Dataset** (Cataract-101, CC BY-NC 4.0, http://ftp.itec.aau.at/datasets/ovid/cat-101/)
 
-## Pipeline
+```bash
+mkdir -p data && cd data
+curl -LO http://ftp.itec.aau.at/datasets/ovid/cat-101/downloads/cataract-101.zip   # 8.96 GB
+unzip cataract-101.zip -x "__MACOSX/*" && cd ..
+```
+
+Expected layout. These paths are the defaults in `configs/default.yaml`. If your copy lives
+elsewhere, pass `--videos_dir`, `--annotations_csv`, etc.
+
+```
+data/cataract-101/
+├── annotations.csv  phases.csv  videos.csv  README.md  LICENSE.txt
+└── videos/case_269.mp4 … case_934.mp4      (101 videos, 25 fps, 720×540)
+```
+
+Optional check: `python data_prep.py --check_videos` compares each video's frame count with
+the annotations and should report 0 mismatches. It also rewrites `meta/segments.csv` and
+`meta/videos.csv`, which are deterministic, so `git diff meta/` should stay empty.
+
+**3. Candidate frames.** Extract them once per clip list you need:
+
+```bash
+python extract_frames.py --split val  --label_set rel4    # 64 clips,  ~70 MB
+python extract_frames.py --split test --label_set rel4    # 200 clips, ~220 MB (final results only)
+```
+
+Frame settings are part of the experiment. Keep the defaults so that everyone's frames are
+identical:
+
+| setting | value | meaning |
+|---|---|---|
+| `candidate_fps` | 5 | candidate frames per second of clip (10 s clip → 50 candidates) |
+| `cache_size` | 448 | longest image side in pixels (never upscaled) |
+| `jpeg_quality` | 90 | JPEG quality of cached frames |
+| `clip_len` | 10 | seconds; must match the clip list file name (`_len10`) |
+
+Frames go to `cache/frames/{clip_id}/` together with a `meta.json` that holds the original
+frame numbers. A clip that already has its `meta.json` is skipped, so the command can be
+re-run safely after an interruption. If you change any frame setting, delete `cache/` first.
+
+**4. Run and evaluate**: see *Label sets* below and `notebooks/quickstart.ipynb`.
+
+**Do not run `make_clips.py`** after a fresh clone. The split and clip lists in `meta/` are
+fixed so that all results are comparable. `make_clips.py` refuses to overwrite them without
+`--force`.
+
+Paths and defaults are in `configs/default.yaml`; every value can be overridden on the
+command line (`--videos_dir ...`).
+
+## Pipeline (how `meta/` was built; for reference)
 
 ```bash
 python inspect_data.py                    # print CSV formats of the dataset (check first)
@@ -103,19 +165,24 @@ top-level `selectors` package shadows Python's standard-library `selectors` modu
   15 non-overlapping clips in the whole dataset.
 - Speed (K=4, batch 1, fp16): 2B ≈ 0.9 s/clip on one P100; 8B ≈ 2.9 s/clip split over two
   P100s, about the same in 4-bit on one P100. Model loading takes about 1 min.
-- With the draft prompt both 2B and 8B answer "5" (Phacoemulsification) for most clips
+- `all10`, prompt v1: both 2B and 8B answer "5" (Phacoemulsification) for most clips
   (val accuracy ≈ 0.10, same as text-only). fp16 and fp32 give identical outputs and the model
-  does describe the images correctly, so this is model behaviour, not a pipeline bug: the
-  prompt needs work on val.
+  does describe the images correctly, so this is model behaviour, not a pipeline bug. This is
+  why the main label set became `rel4`.
+- `rel4`, 8B, uniform, val (64 clips), prompt v2: accuracy 0.375 / 0.391 / 0.438 for
+  K = 2 / 4 / 6 (text-only 0.25). Irrigation and aspiration is almost always predicted as
+  Phacoemulsification. Note that val is small (SE ≈ 6 points).
 - Multi-GPU loading (`device_map="auto"`) needs `psutil`.
 
 ## Prompt
 
-`prompts.py` holds the fixed prompt and `PROMPT_VERSION`. The phase descriptions (`v1-draft`)
+`prompts.py` holds the fixed prompt and `PROMPT_VERSION`. The `all10` phase descriptions (`v1`)
 follow the official phase definitions in the dataset paper (Schoeffmann et al., MMSys'18,
 Sec. 2.2: same hospital and annotator as the labels), rephrased around what is visible
 (instruments, state of the lens). Notes from the paper: Viscous agent injection happens twice
 (before the rhexis and again before the lens implant) and both share one label because they look
-the same; "Tonifying" means hydrating the corneal incisions so they swell shut. The team should
+the same; "Tonifying" means hydrating the corneal incisions so they swell shut. The `rel4`
+descriptions (`v2-draft`) additionally stress the cues that separate Phacoemulsification from
+Irrigation and aspiration: whether the lens nucleus is still there, and which handpiece is used. The team should
 review the descriptions and bump the version on every change. Tune the prompt only
 on `val`, never on `test`.
