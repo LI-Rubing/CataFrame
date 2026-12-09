@@ -1,0 +1,85 @@
+"""[6] Qwen3-VL loading and inference (Hugging Face transformers)."""
+import time
+
+import torch
+
+
+def pick_dtype():
+    """bf16 on GPUs that really support it (compute capability >= 8), else fp16; fp32 on CPU.
+
+    (torch.cuda.is_bf16_supported() may report True on older GPUs via emulation,
+    so the compute capability is checked directly.)
+    """
+    if not torch.cuda.is_available():
+        return torch.float32
+    major, _ = torch.cuda.get_device_capability(0)
+    return torch.bfloat16 if major >= 8 else torch.float16
+
+
+class VLM:
+    def __init__(self, model_name: str, quant: str = "none", max_new_tokens: int = 10):
+        from transformers import AutoModelForImageTextToText, AutoProcessor
+
+        self.model_name = model_name
+        self.max_new_tokens = max_new_tokens
+        self.dtype = pick_dtype()
+        kwargs = {"dtype": self.dtype}
+        if torch.cuda.is_available():
+            # one visible GPU: put everything on it; several: let accelerate split the model
+            kwargs["device_map"] = "cuda:0" if torch.cuda.device_count() == 1 else "auto"
+        if quant in ("4bit", "8bit"):
+            from transformers import BitsAndBytesConfig
+            kwargs["quantization_config"] = (
+                BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4",
+                                   bnb_4bit_compute_dtype=self.dtype)
+                if quant == "4bit" else BitsAndBytesConfig(load_in_8bit=True))
+        elif quant != "none":
+            raise ValueError(f"unknown quant {quant!r}")
+
+        t0 = time.time()
+        self.processor = AutoProcessor.from_pretrained(model_name)
+        self.processor.tokenizer.padding_side = "left"  # required for batched generation
+        self.model = AutoModelForImageTextToText.from_pretrained(model_name, **kwargs).eval()
+        print(f"loaded {model_name} (dtype={self.dtype}, quant={quant}) "
+              f"in {time.time() - t0:.0f}s on {self.model.device}")
+
+    @staticmethod
+    def _messages(images, prompt):
+        content = [{"type": "image", "image": im} for im in images]
+        content.append({"type": "text", "text": prompt})
+        return [{"role": "user", "content": content}]
+
+    @torch.inference_mode()
+    def _generate(self, conversations):
+        inputs = self.processor.apply_chat_template(
+            conversations, tokenize=True, add_generation_prompt=True,
+            return_dict=True, return_tensors="pt", padding=True,
+        ).to(self.model.device)
+        out = self.model.generate(**inputs, max_new_tokens=self.max_new_tokens,
+                                  do_sample=False, temperature=None, top_p=None, top_k=None)
+        new = out[:, inputs["input_ids"].shape[1]:]
+        return [t.strip() for t in
+                self.processor.batch_decode(new, skip_special_tokens=True)]
+
+    def generate(self, batch):
+        """batch: list of (images: list[PIL.Image], prompt: str).
+
+        Returns (outputs, latency_per_item_sec, used_batch_size).
+        On CUDA OOM the batch is retried one item at a time.
+        """
+        convs = [self._messages(ims, p) for ims, p in batch]
+        t0 = time.time()
+        try:
+            outs = self._generate(convs)
+            bs = len(convs)
+        except torch.cuda.OutOfMemoryError:
+            if len(convs) == 1:
+                raise
+            print(f"\n  OOM with batch={len(convs)}, falling back to batch=1")
+            torch.cuda.empty_cache()
+            t0 = time.time()
+            outs = [self._generate([c])[0] for c in convs]
+            bs = 1
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+        return outs, (time.time() - t0) / len(convs), bs

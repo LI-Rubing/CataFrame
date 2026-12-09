@@ -1,0 +1,14 @@
+torch
+torchvision
+transformers>=4.57
+accelerate
+psutil
+opencv-python-headless
+numpy
+pandas
+scikit-learn
+matplotlib
+Pillow
+PyYAML
+# optional, only for --quant 4bit/8bit:
+# bitsandbytes

@@ -1,0 +1,11 @@
+data/
+cache/
+results/
+*.mp4
+*.zip
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+results_*/
+*.pdf

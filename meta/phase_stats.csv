@@ -1,0 +1,11 @@
+phase_id,phase_name,n_segments,n_videos,min_sec,median_sec,mean_sec,max_sec,n_ge_10s,n_clips_10s,n_ge_30s,n_clips_30s,n_ge_60s,n_clips_60s
+1,Incision,103,98,4.2,16.3,23.0,115.4,86,188,22,30,7,7
+2,Viscous agent injection,216,101,4.9,11.2,14.4,140.7,120,182,12,16,2,3
+3,Rhexis,104,101,16.4,33.5,45.8,235.4,104,426,60,100,24,28
+4,Hydrodissection,101,101,14.0,27.5,33.1,98.3,101,286,48,57,7,7
+5,Phacoemulsificiation,103,101,49.2,116.2,147.3,486.6,103,1463,103,455,97,206
+6,Irrigation and aspiration,120,101,8.0,46.8,52.7,142.4,119,573,101,154,38,43
+7,Capsule polishing,110,101,3.7,16.6,18.7,55.2,88,148,15,15,0,0
+8,Lens implant setting-up,104,101,13.0,25.3,27.0,102.1,104,227,31,34,2,2
+9,Viscous agent removal,105,101,10.4,47.2,58.3,186.2,105,562,97,156,40,44
+10,Tonifying and antibiotics,107,101,0.1,23.8,30.7,127.2,95,272,41,59,10,12

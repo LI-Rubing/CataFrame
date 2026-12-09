@@ -1,0 +1,37 @@
+# Default config: small, quick, debug-friendly. CLI arguments override these values.
+# All paths are relative to the working directory (the repo root).
+
+# ---- raw dataset (Cataract-101) ----
+data_root: data/cataract-101
+videos_dir: data/cataract-101/videos
+annotations_csv: data/cataract-101/annotations.csv
+videos_csv: data/cataract-101/videos.csv
+phases_csv: data/cataract-101/phases.csv
+
+# ---- generated files ----
+meta_dir: meta          # segments.csv, phase_stats.csv, splits.json, clips_*.csv (small, shared by everyone)
+cache_dir: cache        # cached candidate frames + selections (NOT in git)
+results_dir: results    # JSONL outputs + evaluation (NOT in git)
+
+seed: 42
+
+# ---- clips ----
+n_val_videos: 10
+clip_len: 10            # seconds
+label_set: rel4           # rel4 = 4 relevant phases (Ghamsarian et al. 2020); all10 = all phases
+clips_per_phase: 10
+margin_sec: 1          # cut from both ends of each phase segment (labels are only +-1 s accurate)
+# stride: null          # seconds; null = clip_len (non-overlapping)
+
+# ---- frames ----
+candidate_fps: 5
+cache_size: 448         # longest side in pixels
+jpeg_quality: 90
+
+# ---- selection / model ----
+selector: uniform
+k: 4
+model: Qwen/Qwen3-VL-2B-Instruct   # debug with 2B first; use Qwen/Qwen3-VL-8B-Instruct for real runs
+quant: none
+batch_size: 1
+max_new_tokens: 10

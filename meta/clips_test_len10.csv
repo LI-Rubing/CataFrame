@@ -1,0 +1,501 @@
+clip_id,video_id,phase_id,phase_name,start_frame,end_frame,clip_len_sec
+v278_f333_L10,278,1,Incision,333,582,10.0
+v909_f1814_L10,909,2,Viscous agent injection,1814,2063,10.0
+v745_f33_L10,745,3,Rhexis,33,282,10.0
+v294_f2666_L10,294,4,Hydrodissection,2666,2915,10.0
+v294_f6862_L10,294,5,Phacoemulsificiation,6862,7111,10.0
+v866_f4418_L10,866,6,Irrigation and aspiration,4418,4667,10.0
+v830_f10200_L10,830,7,Capsule polishing,10200,10449,10.0
+v825_f14335_L10,825,8,Lens implant setting-up,14335,14584,10.0
+v292_f11382_L10,292,9,Viscous agent removal,11382,11631,10.0
+v911_f15573_L10,911,10,Tonifying and antibiotics,15573,15822,10.0
+v827_f895_L10,827,1,Incision,895,1144,10.0
+v739_f1478_L10,739,2,Viscous agent injection,1478,1727,10.0
+v929_f2404_L10,929,3,Rhexis,2404,2653,10.0
+v817_f1162_L10,817,4,Hydrodissection,1162,1411,10.0
+v855_f7421_L10,855,5,Phacoemulsificiation,7421,7670,10.0
+v863_f4840_L10,863,6,Irrigation and aspiration,4840,5089,10.0
+v863_f5879_L10,863,7,Capsule polishing,5879,6128,10.0
+v865_f7203_L10,865,8,Lens implant setting-up,7203,7452,10.0
+v796_f6037_L10,796,9,Viscous agent removal,6037,6286,10.0
+v835_f5368_L10,835,10,Tonifying and antibiotics,5368,5617,10.0
+v865_f25_L10,865,1,Incision,25,274,10.0
+v911_f11927_L10,911,2,Viscous agent injection,11927,12176,10.0
+v908_f1369_L10,908,3,Rhexis,1369,1618,10.0
+v865_f1811_L10,865,4,Hydrodissection,1811,2060,10.0
+v806_f2698_L10,806,5,Phacoemulsificiation,2698,2947,10.0
+v890_f6233_L10,890,6,Irrigation and aspiration,6233,6482,10.0
+v809_f5924_L10,809,7,Capsule polishing,5924,6173,10.0
+v778_f18259_L10,778,8,Lens implant setting-up,18259,18508,10.0
+v840_f5975_L10,840,9,Viscous agent removal,5975,6224,10.0
+v781_f26618_L10,781,10,Tonifying and antibiotics,26618,26867,10.0
+v269_f593_L10,269,1,Incision,593,842,10.0
+v906_f903_L10,906,2,Viscous agent injection,903,1152,10.0
+v269_f1503_L10,269,3,Rhexis,1503,1752,10.0
+v887_f2184_L10,887,4,Hydrodissection,2184,2433,10.0
+v784_f5839_L10,784,5,Phacoemulsificiation,5839,6088,10.0
+v809_f4749_L10,809,6,Irrigation and aspiration,4749,4998,10.0
+v861_f10284_L10,861,7,Capsule polishing,10284,10533,10.0
+v840_f5237_L10,840,8,Lens implant setting-up,5237,5486,10.0
+v784_f21740_L10,784,9,Viscous agent removal,21740,21989,10.0
+v799_f8453_L10,799,10,Tonifying and antibiotics,8453,8702,10.0
+v906_f386_L10,906,1,Incision,386,635,10.0
+v907_f14581_L10,907,2,Viscous agent injection,14581,14830,10.0
+v898_f743_L10,898,3,Rhexis,743,992,10.0
+v922_f1756_L10,922,4,Hydrodissection,1756,2005,10.0
+v911_f7079_L10,911,5,Phacoemulsificiation,7079,7328,10.0
+v845_f3926_L10,845,6,Irrigation and aspiration,3926,4175,10.0
+v895_f5774_L10,895,7,Capsule polishing,5774,6023,10.0
+v827_f20279_L10,827,8,Lens implant setting-up,20279,20528,10.0
+v882_f8308_L10,882,9,Viscous agent removal,8308,8557,10.0
+v760_f16607_L10,760,10,Tonifying and antibiotics,16607,16856,10.0
+v926_f85_L10,926,1,Incision,85,334,10.0
+v871_f886_L10,871,2,Viscous agent injection,886,1135,10.0
+v909_f2306_L10,909,3,Rhexis,2306,2555,10.0
+v825_f5610_L10,825,4,Hydrodissection,5610,5859,10.0
+v867_f4659_L10,867,5,Phacoemulsificiation,4659,4908,10.0
+v926_f10613_L10,926,6,Irrigation and aspiration,10613,10862,10.0
+v907_f12434_L10,907,7,Capsule polishing,12434,12683,10.0
+v901_f5324_L10,901,8,Lens implant setting-up,5324,5573,10.0
+v809_f7057_L10,809,9,Viscous agent removal,7057,7306,10.0
+v354_f10169_L10,354,10,Tonifying and antibiotics,10169,10418,10.0
+v911_f75_L10,911,1,Incision,75,324,10.0
+v889_f1663_L10,889,2,Viscous agent injection,1663,1912,10.0
+v911_f2912_L10,911,3,Rhexis,2912,3161,10.0
+v356_f1838_L10,356,4,Hydrodissection,1838,2087,10.0
+v889_f5082_L10,889,5,Phacoemulsificiation,5082,5331,10.0
+v750_f6834_L10,750,6,Irrigation and aspiration,6834,7083,10.0
+v932_f14885_L10,932,7,Capsule polishing,14885,15134,10.0
+v871_f7423_L10,871,8,Lens implant setting-up,7423,7672,10.0
+v902_f11401_L10,902,9,Viscous agent removal,11401,11650,10.0
+v804_f7047_L10,804,10,Tonifying and antibiotics,7047,7296,10.0
+v749_f2471_L10,749,1,Incision,2471,2720,10.0
+v827_f13726_L10,827,2,Viscous agent injection,13726,13975,10.0
+v829_f610_L10,829,3,Rhexis,610,859,10.0
+v739_f4182_L10,739,4,Hydrodissection,4182,4431,10.0
+v827_f6030_L10,827,5,Phacoemulsificiation,6030,6279,10.0
+v887_f5330_L10,887,6,Irrigation and aspiration,5330,5579,10.0
+v270_f14451_L10,270,7,Capsule polishing,14451,14700,10.0
+v891_f8092_L10,891,8,Lens implant setting-up,8092,8341,10.0
+v807_f7320_L10,807,9,Viscous agent removal,7320,7569,10.0
+v899_f8286_L10,899,10,Tonifying and antibiotics,8286,8535,10.0
+v868_f196_L10,868,1,Incision,196,445,10.0
+v926_f723_L10,926,2,Viscous agent injection,723,972,10.0
+v825_f3994_L10,825,3,Rhexis,3994,4243,10.0
+v892_f1275_L10,892,4,Hydrodissection,1275,1524,10.0
+v906_f7061_L10,906,5,Phacoemulsificiation,7061,7310,10.0
+v804_f4598_L10,804,6,Irrigation and aspiration,4598,4847,10.0
+v891_f7467_L10,891,7,Capsule polishing,7467,7716,10.0
+v770_f4647_L10,770,8,Lens implant setting-up,4647,4896,10.0
+v745_f9823_L10,745,9,Viscous agent removal,9823,10072,10.0
+v784_f22484_L10,784,10,Tonifying and antibiotics,22484,22733,10.0
+v855_f343_L10,855,1,Incision,343,592,10.0
+v928_f722_L10,928,2,Viscous agent injection,722,971,10.0
+v834_f662_L10,834,3,Rhexis,662,911,10.0
+v863_f1411_L10,863,4,Hydrodissection,1411,1660,10.0
+v900_f3812_L10,900,5,Phacoemulsificiation,3812,4061,10.0
+v849_f3763_L10,849,6,Irrigation and aspiration,3763,4012,10.0
+v785_f16669_L10,785,7,Capsule polishing,16669,16918,10.0
+v855_f11309_L10,855,8,Lens implant setting-up,11309,11558,10.0
+v898_f7116_L10,898,9,Viscous agent removal,7116,7365,10.0
+v271_f15518_L10,271,10,Tonifying and antibiotics,15518,15767,10.0
+v901_f303_L10,901,1,Incision,303,552,10.0
+v788_f10142_L10,788,2,Viscous agent injection,10142,10391,10.0
+v866_f1073_L10,866,3,Rhexis,1073,1322,10.0
+v745_f998_L10,745,4,Hydrodissection,998,1247,10.0
+v907_f4926_L10,907,5,Phacoemulsificiation,4926,5175,10.0
+v855_f9107_L10,855,6,Irrigation and aspiration,9107,9356,10.0
+v821_f4303_L10,821,7,Capsule polishing,4303,4552,10.0
+v829_f11829_L10,829,8,Lens implant setting-up,11829,12078,10.0
+v294_f14666_L10,294,9,Viscous agent removal,14666,14915,10.0
+v778_f22079_L10,778,10,Tonifying and antibiotics,22079,22328,10.0
+v802_f328_L10,802,1,Incision,328,577,10.0
+v801_f298_L10,801,2,Viscous agent injection,298,547,10.0
+v796_f1138_L10,796,3,Rhexis,1138,1387,10.0
+v750_f2726_L10,750,4,Hydrodissection,2726,2975,10.0
+v760_f8592_L10,760,5,Phacoemulsificiation,8592,8841,10.0
+v760_f10758_L10,760,6,Irrigation and aspiration,10758,11007,10.0
+v804_f4924_L10,804,7,Capsule polishing,4924,5173,10.0
+v821_f4818_L10,821,8,Lens implant setting-up,4818,5067,10.0
+v867_f7631_L10,867,9,Viscous agent removal,7631,7880,10.0
+v802_f6219_L10,802,10,Tonifying and antibiotics,6219,6468,10.0
+v908_f31_L10,908,1,Incision,31,280,10.0
+v882_f1867_L10,882,2,Viscous agent injection,1867,2116,10.0
+v809_f2038_L10,809,3,Rhexis,2038,2287,10.0
+v781_f5313_L10,781,4,Hydrodissection,5313,5562,10.0
+v356_f3471_L10,356,5,Phacoemulsificiation,3471,3720,10.0
+v889_f6484_L10,889,6,Irrigation and aspiration,6484,6733,10.0
+v799_f5848_L10,799,7,Capsule polishing,5848,6097,10.0
+v786_f12588_L10,786,8,Lens implant setting-up,12588,12837,10.0
+v827_f21289_L10,827,9,Viscous agent removal,21289,21538,10.0
+v926_f16727_L10,926,10,Tonifying and antibiotics,16727,16976,10.0
+v786_f623_L10,786,1,Incision,623,872,10.0
+v738_f872_L10,738,2,Viscous agent injection,872,1121,10.0
+v907_f2829_L10,907,3,Rhexis,2829,3078,10.0
+v907_f3488_L10,907,4,Hydrodissection,3488,3737,10.0
+v865_f2408_L10,865,5,Phacoemulsificiation,2408,2657,10.0
+v911_f8293_L10,911,6,Irrigation and aspiration,8293,8542,10.0
+v806_f4869_L10,806,7,Capsule polishing,4869,5118,10.0
+v908_f12163_L10,908,8,Lens implant setting-up,12163,12412,10.0
+v750_f9306_L10,750,9,Viscous agent removal,9306,9555,10.0
+v817_f5762_L10,817,10,Tonifying and antibiotics,5762,6011,10.0
+v889_f267_L10,889,1,Incision,267,516,10.0
+v933_f12108_L10,933,2,Viscous agent injection,12108,12357,10.0
+v807_f934_L10,807,3,Rhexis,934,1183,10.0
+v886_f3224_L10,886,4,Hydrodissection,3224,3473,10.0
+v925_f7291_L10,925,5,Phacoemulsificiation,7291,7540,10.0
+v928_f11716_L10,928,6,Irrigation and aspiration,11716,11965,10.0
+v784_f14555_L10,784,7,Capsule polishing,14555,14804,10.0
+v906_f12757_L10,906,8,Lens implant setting-up,12757,13006,10.0
+v934_f14441_L10,934,9,Viscous agent removal,14441,14690,10.0
+v785_f21536_L10,785,10,Tonifying and antibiotics,21536,21785,10.0
+v271_f588_L10,271,1,Incision,588,837,10.0
+v828_f13964_L10,828,2,Viscous agent injection,13964,14213,10.0
+v901_f1164_L10,901,3,Rhexis,1164,1413,10.0
+v900_f1728_L10,900,4,Hydrodissection,1728,1977,10.0
+v890_f4540_L10,890,5,Phacoemulsificiation,4540,4789,10.0
+v841_f3536_L10,841,6,Irrigation and aspiration,3536,3785,10.0
+v271_f11972_L10,271,7,Capsule polishing,11972,12221,10.0
+v806_f5341_L10,806,8,Lens implant setting-up,5341,5590,10.0
+v891_f8978_L10,891,9,Viscous agent removal,8978,9227,10.0
+v788_f13560_L10,788,10,Tonifying and antibiotics,13560,13809,10.0
+v890_f438_L10,890,1,Incision,438,687,10.0
+v868_f626_L10,868,2,Viscous agent injection,626,875,10.0
+v294_f1829_L10,294,3,Rhexis,1829,2078,10.0
+v738_f3271_L10,738,4,Hydrodissection,3271,3520,10.0
+v932_f8626_L10,932,5,Phacoemulsificiation,8626,8875,10.0
+v739_f13987_L10,739,6,Irrigation and aspiration,13987,14236,10.0
+v778_f17463_L10,778,7,Capsule polishing,17463,17712,10.0
+v931_f17077_L10,931,8,Lens implant setting-up,17077,17326,10.0
+v781_f24654_L10,781,9,Viscous agent removal,24654,24903,10.0
+v738_f15084_L10,738,10,Tonifying and antibiotics,15084,15333,10.0
+v751_f166_L10,751,1,Incision,166,415,10.0
+v768_f722_L10,768,2,Viscous agent injection,722,971,10.0
+v354_f1633_L10,354,3,Rhexis,1633,1882,10.0
+v933_f5595_L10,933,4,Hydrodissection,5595,5844,10.0
+v882_f5183_L10,882,5,Phacoemulsificiation,5183,5432,10.0
+v817_f3688_L10,817,6,Irrigation and aspiration,3688,3937,10.0
+v279_f10161_L10,279,7,Capsule polishing,10161,10410,10.0
+v271_f13274_L10,271,8,Lens implant setting-up,13274,13523,10.0
+v906_f13165_L10,906,9,Viscous agent removal,13165,13414,10.0
+v931_f21152_L10,931,10,Tonifying and antibiotics,21152,21401,10.0
+v932_f142_L10,932,1,Incision,142,391,10.0
+v809_f1332_L10,809,2,Viscous agent injection,1332,1581,10.0
+v884_f877_L10,884,3,Rhexis,877,1126,10.0
+v797_f1585_L10,797,4,Hydrodissection,1585,1834,10.0
+v891_f3598_L10,891,5,Phacoemulsificiation,3598,3847,10.0
+v808_f3507_L10,808,6,Irrigation and aspiration,3507,3756,10.0
+v280_f8667_L10,280,7,Capsule polishing,8667,8916,10.0
+v809_f6642_L10,809,8,Lens implant setting-up,6642,6891,10.0
+v786_f13301_L10,786,9,Viscous agent removal,13301,13550,10.0
+v809_f8386_L10,809,10,Tonifying and antibiotics,8386,8635,10.0
+v880_f741_L10,880,1,Incision,741,990,10.0
+v829_f10784_L10,829,2,Viscous agent injection,10784,11033,10.0
+v882_f3124_L10,882,3,Rhexis,3124,3373,10.0
+v850_f1147_L10,850,4,Hydrodissection,1147,1396,10.0
+v751_f2634_L10,751,5,Phacoemulsificiation,2634,2883,10.0
+v294_f9628_L10,294,6,Irrigation and aspiration,9628,9877,10.0
+v909_f11558_L10,909,7,Capsule polishing,11558,11807,10.0
+v356_f6066_L10,356,8,Lens implant setting-up,6066,6315,10.0
+v928_f15973_L10,928,9,Viscous agent removal,15973,16222,10.0
+v908_f15158_L10,908,10,Tonifying and antibiotics,15158,15407,10.0
+v784_f703_L10,784,1,Incision,703,952,10.0
+v867_f877_L10,867,2,Viscous agent injection,877,1126,10.0
+v827_f2275_L10,827,3,Rhexis,2275,2524,10.0
+v841_f1041_L10,841,4,Hydrodissection,1041,1290,10.0
+v898_f2771_L10,898,5,Phacoemulsificiation,2771,3020,10.0
+v906_f8707_L10,906,6,Irrigation and aspiration,8707,8956,10.0
+v867_f6368_L10,867,7,Capsule polishing,6368,6617,10.0
+v797_f5734_L10,797,8,Lens implant setting-up,5734,5983,10.0
+v802_f5576_L10,802,9,Viscous agent removal,5576,5825,10.0
+v849_f6923_L10,849,10,Tonifying and antibiotics,6923,7172,10.0
+v785_f722_L10,785,1,Incision,722,971,10.0
+v271_f1817_L10,271,2,Viscous agent injection,1817,2066,10.0
+v785_f2008_L10,785,3,Rhexis,2008,2257,10.0
+v808_f1026_L10,808,4,Hydrodissection,1026,1275,10.0
+v279_f2488_L10,279,5,Phacoemulsificiation,2488,2737,10.0
+v850_f3324_L10,850,6,Irrigation and aspiration,3324,3573,10.0
+v934_f11467_L10,934,7,Capsule polishing,11467,11716,10.0
+v834_f4739_L10,834,8,Lens implant setting-up,4739,4988,10.0
+v886_f8559_L10,886,9,Viscous agent removal,8559,8808,10.0
+v770_f5885_L10,770,10,Tonifying and antibiotics,5885,6134,10.0
+v807_f337_L10,807,1,Incision,337,586,10.0
+v929_f10461_L10,929,2,Viscous agent injection,10461,10710,10.0
+v931_f1895_L10,931,3,Rhexis,1895,2144,10.0
+v799_f2223_L10,799,4,Hydrodissection,2223,2472,10.0
+v926_f10010_L10,926,5,Phacoemulsificiation,10010,10259,10.0
+v882_f6360_L10,882,6,Irrigation and aspiration,6360,6609,10.0
+v356_f5096_L10,356,7,Capsule polishing,5096,5345,10.0
+v861_f11188_L10,861,8,Lens implant setting-up,11188,11437,10.0
+v739_f18321_L10,739,9,Viscous agent removal,18321,18570,10.0
+v933_f16719_L10,933,10,Tonifying and antibiotics,16719,16968,10.0
+v294_f489_L10,294,1,Incision,489,738,10.0
+v934_f12826_L10,934,2,Viscous agent injection,12826,13075,10.0
+v868_f1193_L10,868,3,Rhexis,1193,1442,10.0
+v899_f1467_L10,899,4,Hydrodissection,1467,1716,10.0
+v809_f4120_L10,809,5,Phacoemulsificiation,4120,4369,10.0
+v922_f4876_L10,922,6,Irrigation and aspiration,4876,5125,10.0
+v908_f10422_L10,908,7,Capsule polishing,10422,10671,10.0
+v925_f17163_L10,925,8,Lens implant setting-up,17163,17412,10.0
+v926_f15163_L10,926,9,Viscous agent removal,15163,15412,10.0
+v906_f14940_L10,906,10,Tonifying and antibiotics,14940,15189,10.0
+v356_f441_L10,356,1,Incision,441,690,10.0
+v865_f466_L10,865,2,Viscous agent injection,466,715,10.0
+v902_f923_L10,902,3,Rhexis,923,1172,10.0
+v834_f1080_L10,834,4,Hydrodissection,1080,1329,10.0
+v857_f4545_L10,857,5,Phacoemulsificiation,4545,4794,10.0
+v270_f13703_L10,270,6,Irrigation and aspiration,13703,13952,10.0
+v825_f11789_L10,825,7,Capsule polishing,11789,12038,10.0
+v751_f5515_L10,751,8,Lens implant setting-up,5515,5764,10.0
+v799_f7598_L10,799,9,Viscous agent removal,7598,7847,10.0
+v857_f8509_L10,857,10,Tonifying and antibiotics,8509,8758,10.0
+v764_f1132_L10,764,1,Incision,1132,1381,10.0
+v781_f22325_L10,781,2,Viscous agent injection,22325,22574,10.0
+v821_f341_L10,821,3,Rhexis,341,590,10.0
+v278_f3878_L10,278,4,Hydrodissection,3878,4127,10.0
+v845_f2789_L10,845,5,Phacoemulsificiation,2789,3038,10.0
+v871_f5842_L10,871,6,Irrigation and aspiration,5842,6091,10.0
+v764_f14085_L10,764,7,Capsule polishing,14085,14334,10.0
+v280_f9533_L10,280,8,Lens implant setting-up,9533,9782,10.0
+v768_f6569_L10,768,9,Viscous agent removal,6569,6818,10.0
+v771_f9349_L10,771,10,Tonifying and antibiotics,9349,9598,10.0
+v768_f267_L10,768,1,Incision,267,516,10.0
+v785_f17443_L10,785,2,Viscous agent injection,17443,17692,10.0
+v841_f570_L10,841,3,Rhexis,570,819,10.0
+v871_f3073_L10,871,4,Hydrodissection,3073,3322,10.0
+v887_f2679_L10,887,5,Phacoemulsificiation,2679,2928,10.0
+v271_f11056_L10,271,6,Irrigation and aspiration,11056,11305,10.0
+v292_f8662_L10,292,7,Capsule polishing,8662,8911,10.0
+v895_f6318_L10,895,8,Lens implant setting-up,6318,6567,10.0
+v889_f8580_L10,889,9,Viscous agent removal,8580,8829,10.0
+v845_f6364_L10,845,10,Tonifying and antibiotics,6364,6613,10.0
+v825_f2138_L10,825,1,Incision,2138,2387,10.0
+v825_f13739_L10,825,2,Viscous agent injection,13739,13988,10.0
+v849_f1026_L10,849,3,Rhexis,1026,1275,10.0
+v751_f1881_L10,751,4,Hydrodissection,1881,2130,10.0
+v738_f6935_L10,738,5,Phacoemulsificiation,6935,7184,10.0
+v278_f8604_L10,278,6,Irrigation and aspiration,8604,8853,10.0
+v925_f15879_L10,925,7,Capsule polishing,15879,16128,10.0
+v799_f6717_L10,799,8,Lens implant setting-up,6717,6966,10.0
+v900_f6035_L10,900,9,Viscous agent removal,6035,6284,10.0
+v768_f7422_L10,768,10,Tonifying and antibiotics,7422,7671,10.0
+v280_f25_L10,280,1,Incision,25,274,10.0
+v751_f501_L10,751,2,Viscous agent injection,501,750,10.0
+v926_f1848_L10,926,3,Rhexis,1848,2097,10.0
+v857_f2195_L10,857,4,Hydrodissection,2195,2444,10.0
+v799_f2640_L10,799,5,Phacoemulsificiation,2640,2889,10.0
+v734_f3645_L10,734,6,Irrigation and aspiration,3645,3894,10.0
+v928_f12155_L10,928,7,Capsule polishing,12155,12404,10.0
+v760_f12845_L10,760,8,Lens implant setting-up,12845,13094,10.0
+v868_f7545_L10,868,9,Viscous agent removal,7545,7794,10.0
+v841_f6514_L10,841,10,Tonifying and antibiotics,6514,6763,10.0
+v738_f461_L10,738,1,Incision,461,710,10.0
+v908_f503_L10,908,2,Viscous agent injection,503,752,10.0
+v760_f2256_L10,760,3,Rhexis,2256,2505,10.0
+v269_f2643_L10,269,4,Hydrodissection,2643,2892,10.0
+v850_f2762_L10,850,5,Phacoemulsificiation,2762,3011,10.0
+v828_f13222_L10,828,6,Irrigation and aspiration,13222,13471,10.0
+v902_f9744_L10,902,7,Capsule polishing,9744,9993,10.0
+v882_f7723_L10,882,8,Lens implant setting-up,7723,7972,10.0
+v797_f7037_L10,797,9,Viscous agent removal,7037,7286,10.0
+v829_f14895_L10,829,10,Tonifying and antibiotics,14895,15144,10.0
+v900_f249_L10,900,1,Incision,249,498,10.0
+v922_f6142_L10,922,2,Viscous agent injection,6142,6391,10.0
+v865_f1015_L10,865,3,Rhexis,1015,1264,10.0
+v835_f1342_L10,835,4,Hydrodissection,1342,1591,10.0
+v271_f7045_L10,271,5,Phacoemulsificiation,7045,7294,10.0
+v932_f14530_L10,932,6,Irrigation and aspiration,14530,14779,10.0
+v929_f10093_L10,929,7,Capsule polishing,10093,10342,10.0
+v928_f14318_L10,928,8,Lens implant setting-up,14318,14567,10.0
+v865_f8079_L10,865,9,Viscous agent removal,8079,8328,10.0
+v278_f13643_L10,278,10,Tonifying and antibiotics,13643,13892,10.0
+v796_f351_L10,796,1,Incision,351,600,10.0
+v932_f2052_L10,932,2,Viscous agent injection,2052,2301,10.0
+v861_f1669_L10,861,3,Rhexis,1669,1918,10.0
+v768_f1587_L10,768,4,Hydrodissection,1587,1836,10.0
+v929_f4676_L10,929,5,Phacoemulsificiation,4676,4925,10.0
+v778_f16787_L10,778,6,Irrigation and aspiration,16787,17036,10.0
+v901_f4758_L10,901,7,Capsule polishing,4758,5007,10.0
+v796_f5535_L10,796,8,Lens implant setting-up,5535,5784,10.0
+v931_f19596_L10,931,9,Viscous agent removal,19596,19845,10.0
+v929_f13544_L10,929,10,Tonifying and antibiotics,13544,13793,10.0
+v871_f555_L10,871,1,Incision,555,804,10.0
+v778_f1031_L10,778,2,Viscous agent injection,1031,1280,10.0
+v863_f962_L10,863,3,Rhexis,962,1211,10.0
+v867_f1903_L10,867,4,Hydrodissection,1903,2152,10.0
+v825_f8639_L10,825,5,Phacoemulsificiation,8639,8888,10.0
+v934_f10224_L10,934,6,Irrigation and aspiration,10224,10473,10.0
+v840_f4722_L10,840,7,Capsule polishing,4722,4971,10.0
+v804_f5622_L10,804,8,Lens implant setting-up,5622,5871,10.0
+v841_f5620_L10,841,9,Viscous agent removal,5620,5869,10.0
+v280_f11910_L10,280,10,Tonifying and antibiotics,11910,12159,10.0
+v892_f110_L10,892,1,Incision,110,359,10.0
+v750_f1574_L10,750,2,Viscous agent injection,1574,1823,10.0
+v786_f2899_L10,786,3,Rhexis,2899,3148,10.0
+v906_f2224_L10,906,4,Hydrodissection,2224,2473,10.0
+v908_f4297_L10,908,5,Phacoemulsificiation,4297,4546,10.0
+v806_f3859_L10,806,6,Irrigation and aspiration,3859,4108,10.0
+v771_f6004_L10,771,7,Capsule polishing,6004,6253,10.0
+v745_f8771_L10,745,8,Lens implant setting-up,8771,9020,10.0
+v770_f5256_L10,770,9,Viscous agent removal,5256,5505,10.0
+v886_f8961_L10,886,10,Tonifying and antibiotics,8961,9210,10.0
+v895_f440_L10,895,1,Incision,440,689,10.0
+v886_f1687_L10,886,2,Viscous agent injection,1687,1936,10.0
+v867_f1237_L10,867,3,Rhexis,1237,1486,10.0
+v778_f3777_L10,778,4,Hydrodissection,3777,4026,10.0
+v830_f4986_L10,830,5,Phacoemulsificiation,4986,5235,10.0
+v867_f4965_L10,867,6,Irrigation and aspiration,4965,5214,10.0
+v829_f10267_L10,829,7,Capsule polishing,10267,10516,10.0
+v902_f10952_L10,902,8,Lens implant setting-up,10952,11201,10.0
+v751_f6451_L10,751,9,Viscous agent removal,6451,6700,10.0
+v750_f10177_L10,750,10,Tonifying and antibiotics,10177,10426,10.0
+v902_f347_L10,902,1,Incision,347,596,10.0
+v760_f285_L10,760,2,Viscous agent injection,285,534,10.0
+v749_f3441_L10,749,3,Rhexis,3441,3690,10.0
+v853_f1100_L10,853,4,Hydrodissection,1100,1349,10.0
+v734_f2554_L10,734,5,Phacoemulsificiation,2554,2803,10.0
+v770_f3570_L10,770,6,Irrigation and aspiration,3570,3819,10.0
+v841_f4566_L10,841,7,Capsule polishing,4566,4815,10.0
+v932_f16696_L10,932,8,Lens implant setting-up,16696,16945,10.0
+v734_f5530_L10,734,9,Viscous agent removal,5530,5779,10.0
+v922_f11053_L10,922,10,Tonifying and antibiotics,11053,11302,10.0
+v899_f126_L10,899,1,Incision,126,375,10.0
+v279_f178_L10,279,2,Viscous agent injection,178,427,10.0
+v279_f790_L10,279,3,Rhexis,790,1039,10.0
+v884_f1642_L10,884,4,Hydrodissection,1642,1891,10.0
+v821_f2087_L10,821,5,Phacoemulsificiation,2087,2336,10.0
+v784_f13746_L10,784,6,Irrigation and aspiration,13746,13995,10.0
+v750_f8031_L10,750,7,Capsule polishing,8031,8280,10.0
+v867_f7014_L10,867,8,Lens implant setting-up,7014,7263,10.0
+v821_f5573_L10,821,9,Viscous agent removal,5573,5822,10.0
+v867_f8790_L10,867,10,Tonifying and antibiotics,8790,9039,10.0
+v867_f470_L10,867,1,Incision,470,719,10.0
+v749_f3053_L10,749,2,Viscous agent injection,3053,3302,10.0
+v934_f1174_L10,934,3,Rhexis,1174,1423,10.0
+v771_f1941_L10,771,4,Hydrodissection,1941,2190,10.0
+v835_f1789_L10,835,5,Phacoemulsificiation,1789,2038,10.0
+v925_f15078_L10,925,6,Irrigation and aspiration,15078,15327,10.0
+v807_f5633_L10,807,7,Capsule polishing,5633,5882,10.0
+v835_f4236_L10,835,8,Lens implant setting-up,4236,4485,10.0
+v890_f8911_L10,890,9,Viscous agent removal,8911,9160,10.0
+v840_f6838_L10,840,10,Tonifying and antibiotics,6838,7087,10.0
+v354_f846_L10,354,1,Incision,846,1095,10.0
+v799_f6294_L10,799,2,Viscous agent injection,6294,6543,10.0
+v835_f813_L10,835,3,Rhexis,813,1062,10.0
+v827_f4109_L10,827,4,Hydrodissection,4109,4358,10.0
+v808_f2546_L10,808,5,Phacoemulsificiation,2546,2795,10.0
+v825_f9757_L10,825,6,Irrigation and aspiration,9757,10006,10.0
+v278_f9283_L10,278,7,Capsule polishing,9283,9532,10.0
+v808_f4626_L10,808,8,Lens implant setting-up,4626,4875,10.0
+v880_f7588_L10,880,9,Viscous agent removal,7588,7837,10.0
+v745_f11155_L10,745,10,Tonifying and antibiotics,11155,11404,10.0
+v799_f631_L10,799,1,Incision,631,880,10.0
+v855_f1150_L10,855,2,Viscous agent injection,1150,1399,10.0
+v895_f1058_L10,895,3,Rhexis,1058,1307,10.0
+v270_f3260_L10,270,4,Hydrodissection,3260,3509,10.0
+v853_f1859_L10,853,5,Phacoemulsificiation,1859,2108,10.0
+v865_f6099_L10,865,6,Irrigation and aspiration,6099,6348,10.0
+v880_f5909_L10,880,7,Capsule polishing,5909,6158,10.0
+v830_f11283_L10,830,8,Lens implant setting-up,11283,11532,10.0
+v855_f12423_L10,855,9,Viscous agent removal,12423,12672,10.0
+v292_f13269_L10,292,10,Tonifying and antibiotics,13269,13518,10.0
+v928_f69_L10,928,1,Incision,69,318,10.0
+v804_f5300_L10,804,2,Viscous agent injection,5300,5549,10.0
+v739_f2030_L10,739,3,Rhexis,2030,2279,10.0
+v354_f2069_L10,354,4,Hydrodissection,2069,2318,10.0
+v934_f6194_L10,934,5,Phacoemulsificiation,6194,6443,10.0
+v292_f7193_L10,292,6,Irrigation and aspiration,7193,7442,10.0
+v788_f9516_L10,788,7,Capsule polishing,9516,9765,10.0
+v269_f8958_L10,269,8,Lens implant setting-up,8958,9207,10.0
+v279_f12971_L10,279,9,Viscous agent removal,12971,13220,10.0
+v739_f22295_L10,739,10,Tonifying and antibiotics,22295,22544,10.0
+v809_f264_L10,809,1,Incision,264,513,10.0
+v890_f847_L10,890,2,Viscous agent injection,847,1096,10.0
+v871_f2350_L10,871,3,Rhexis,2350,2599,10.0
+v898_f1362_L10,898,4,Hydrodissection,1362,1611,10.0
+v785_f7335_L10,785,5,Phacoemulsificiation,7335,7584,10.0
+v840_f4053_L10,840,6,Irrigation and aspiration,4053,4302,10.0
+v749_f10367_L10,749,7,Capsule polishing,10367,10616,10.0
+v785_f17767_L10,785,8,Lens implant setting-up,17767,18016,10.0
+v354_f9469_L10,354,9,Viscous agent removal,9469,9718,10.0
+v901_f6708_L10,901,10,Tonifying and antibiotics,6708,6957,10.0
+v863_f105_L10,863,1,Incision,105,354,10.0
+v784_f1031_L10,784,2,Viscous agent injection,1031,1280,10.0
+v768_f1166_L10,768,3,Rhexis,1166,1415,10.0
+v895_f1936_L10,895,4,Hydrodissection,1936,2185,10.0
+v817_f2409_L10,817,5,Phacoemulsificiation,2409,2658,10.0
+v785_f16163_L10,785,6,Irrigation and aspiration,16163,16412,10.0
+v751_f4732_L10,751,7,Capsule polishing,4732,4981,10.0
+v900_f5576_L10,900,8,Lens implant setting-up,5576,5825,10.0
+v899_f7719_L10,899,9,Viscous agent removal,7719,7968,10.0
+v932_f20250_L10,932,10,Tonifying and antibiotics,20250,20499,10.0
+v797_f241_L10,797,1,Incision,241,490,10.0
+v292_f611_L10,292,2,Viscous agent injection,611,860,10.0
+v806_f1144_L10,806,3,Rhexis,1144,1393,10.0
+v925_f4574_L10,925,4,Hydrodissection,4574,4823,10.0
+v745_f4078_L10,745,5,Phacoemulsificiation,4078,4327,10.0
+v895_f5401_L10,895,6,Irrigation and aspiration,5401,5650,10.0
+v269_f7752_L10,269,7,Capsule polishing,7752,8001,10.0
+v292_f9630_L10,292,8,Lens implant setting-up,9630,9879,10.0
+v907_f21188_L10,907,9,Viscous agent removal,21188,21437,10.0
+v806_f6864_L10,806,10,Tonifying and antibiotics,6864,7113,10.0
+v891_f879_L10,891,1,Incision,879,1128,10.0
+v925_f686_L10,925,2,Viscous agent injection,686,935,10.0
+v850_f588_L10,850,3,Rhexis,588,837,10.0
+v902_f1721_L10,902,4,Hydrodissection,1721,1970,10.0
+v829_f6918_L10,829,5,Phacoemulsificiation,6918,7167,10.0
+v880_f5267_L10,880,6,Irrigation and aspiration,5267,5516,10.0
+v892_f4822_L10,892,7,Capsule polishing,4822,5071,10.0
+v749_f12224_L10,749,8,Lens implant setting-up,12224,12473,10.0
+v922_f9368_L10,922,9,Viscous agent removal,9368,9617,10.0
+v928_f17285_L10,928,10,Tonifying and antibiotics,17285,17534,10.0
+v739_f703_L10,739,1,Incision,703,952,10.0
+v861_f268_L10,861,2,Viscous agent injection,268,517,10.0
+v855_f3256_L10,855,3,Rhexis,3256,3505,10.0
+v292_f2001_L10,292,4,Hydrodissection,2001,2250,10.0
+v884_f2152_L10,884,5,Phacoemulsificiation,2152,2401,10.0
+v892_f4069_L10,892,6,Irrigation and aspiration,4069,4318,10.0
+v781_f21548_L10,781,7,Capsule polishing,21548,21797,10.0
+v887_f6467_L10,887,8,Lens implant setting-up,6467,6716,10.0
+v271_f14646_L10,271,9,Viscous agent removal,14646,14895,10.0
+v796_f7205_L10,796,10,Tonifying and antibiotics,7205,7454,10.0
+v830_f303_L10,830,1,Incision,303,552,10.0
+v280_f391_L10,280,2,Viscous agent injection,391,640,10.0
+v799_f1896_L10,799,3,Rhexis,1896,2145,10.0
+v855_f3784_L10,855,4,Hydrodissection,3784,4033,10.0
+v778_f5822_L10,778,5,Phacoemulsificiation,5822,6071,10.0
+v781_f20234_L10,781,6,Irrigation and aspiration,20234,20483,10.0
+v739_f14698_L10,739,7,Capsule polishing,14698,14947,10.0
+v933_f12800_L10,933,8,Lens implant setting-up,12800,13049,10.0
+v853_f6899_L10,853,9,Viscous agent removal,6899,7148,10.0
+v751_f7480_L10,751,10,Tonifying and antibiotics,7480,7729,10.0
+v929_f328_L10,929,1,Incision,328,577,10.0
+v830_f870_L10,830,2,Viscous agent injection,870,1119,10.0
+v280_f1789_L10,280,3,Rhexis,1789,2038,10.0
+v928_f4482_L10,928,4,Hydrodissection,4482,4731,10.0
+v292_f4665_L10,292,5,Phacoemulsificiation,4665,4914,10.0
+v907_f10520_L10,907,6,Irrigation and aspiration,10520,10769,10.0
+v760_f11759_L10,760,7,Capsule polishing,11759,12008,10.0
+v909_f12658_L10,909,8,Lens implant setting-up,12658,12907,10.0
+v857_f7559_L10,857,9,Viscous agent removal,7559,7808,10.0
+v853_f7686_L10,853,10,Tonifying and antibiotics,7686,7935,10.0
+v931_f37_L10,931,1,Incision,37,286,10.0
+v845_f331_L10,845,2,Viscous agent injection,331,580,10.0
+v899_f929_L10,899,3,Rhexis,929,1178,10.0
+v788_f3205_L10,788,4,Hydrodissection,3205,3454,10.0
+v270_f4068_L10,270,5,Phacoemulsificiation,4068,4317,10.0
+v884_f4823_L10,884,6,Irrigation and aspiration,4823,5072,10.0
+v882_f6854_L10,882,7,Capsule polishing,6854,7103,10.0
+v279_f11620_L10,279,8,Lens implant setting-up,11620,11869,10.0
+v871_f8169_L10,871,9,Viscous agent removal,8169,8418,10.0
+v895_f7952_L10,895,10,Tonifying and antibiotics,7952,8201,10.0
+v925_f109_L10,925,1,Incision,109,358,10.0
+v270_f1692_L10,270,2,Viscous agent injection,1692,1941,10.0
+v738_f1237_L10,738,3,Rhexis,1237,1486,10.0
+v764_f4888_L10,764,4,Hydrodissection,4888,5137,10.0
+v871_f5178_L10,871,5,Phacoemulsificiation,5178,5427,10.0
+v909_f10933_L10,909,6,Irrigation and aspiration,10933,11182,10.0
+v294_f13081_L10,294,7,Capsule polishing,13081,13330,10.0
+v899_f6734_L10,899,8,Lens implant setting-up,6734,6983,10.0
+v884_f7129_L10,884,9,Viscous agent removal,7129,7378,10.0
+v925_f20063_L10,925,10,Tonifying and antibiotics,20063,20312,10.0
