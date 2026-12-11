@@ -1,16 +1,23 @@
 """Template for a new frame selector. Copy this file, rename the class, implement select().
 
 Rules (see base.py):
-  - input: all candidate frames of ONE clip (RGB uint8 arrays, temporal order) and k
+  - input: all candidate frames of ONE clip (RGB uint8 arrays, temporal order), k, and query
+    (the prompt's class descriptions; ignore it unless the method is query-aware)
   - output: k distinct indices, sorted ascending (all indices if fewer than k frames)
-  - use only the pixels; no labels / phase names / clip position
+  - use only the pixels and the query; no labels / correct phase / clip position
+  - do not modify `frames` (copy a frame before drawing on it)
   - must be deterministic (seed any randomness with a fixed seed, e.g. 42)
+  - load heavy models on the first call of select(), not in __init__
+Test it without a GPU: python check_selectors.py --selectors my_method
 """
 import numpy as np
 
 
 class MySelector:
-    name = "my_method"  # must equal the key used in SELECTORS
+    # Must equal the key used in SELECTORS. Put hyperparameters in the name
+    # (e.g. "motion_max_w5"): result files are named after it.
+    name = "my_method"
 
-    def select(self, frames: list[np.ndarray], k: int) -> list[int]:
+    def select(self, frames: list[np.ndarray], k: int,
+               query: list[str] | None = None) -> list[int]:
         raise NotImplementedError

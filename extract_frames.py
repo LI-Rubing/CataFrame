@@ -84,7 +84,7 @@ def process_video(job):
             meta = {"clip_id": c["clip_id"], "video_id": int(c["video_id"]),
                     "start_frame": int(c["start_frame"]), "end_frame": int(c["end_frame"]),
                     "video_fps": fps, "candidate_fps": candidate_fps,
-                    "cache_size": cache_size, "n_frames": len(nums),
+                    "cache_size": cache_size, "jpeg_quality": quality, "n_frames": len(nums),
                     "frame_numbers": nums}
             with open(os.path.join(tmp_dir, "meta.json"), "w") as f:
                 json.dump(meta, f)
