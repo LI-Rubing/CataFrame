@@ -169,6 +169,21 @@ The package is called `frame_selectors/` rather than `selectors/` (as in SPEC.md
 top-level `selectors` package shadows Python's standard-library `selectors` module, which
 `subprocess`, torch and transformers import.
 
+## Running many settings
+
+Loading the model takes about a minute, so use `sweep.py` to run several methods and K values
+with one load:
+
+```bash
+python sweep.py --selectors uniform uniform_ends --ks 2 4 6 --text_only \
+    --split val --label_set rel4 --model Qwen/Qwen3-VL-8B-Instruct
+python evaluate.py
+```
+
+Without `--selectors` it runs every registered method. All other arguments go to `run.py`, and the
+result files are the same as with `run.py`, so an interrupted sweep continues where it stopped.
+A setting that fails does not stop the others; failures are listed at the end.
+
 ## Class probabilities and calibration
 
 For label sets with at most 9 classes (`rel4`), every record also stores `probs`, the probability

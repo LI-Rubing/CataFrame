@@ -1,6 +1,7 @@
 """Small shared helpers: config loading, seeding, file naming."""
 import argparse
 import csv
+import json
 import os
 import random
 
@@ -83,3 +84,20 @@ def frame_dir(cache_dir: str, clip_id: str) -> str:
 def is_cached(cache_dir: str, clip_id: str) -> bool:
     """A clip is cached once its meta.json exists (written last by extract_frames.py)."""
     return os.path.exists(os.path.join(frame_dir(cache_dir, clip_id), "meta.json"))
+
+
+def load_results(path: str) -> dict:
+    """clip_id -> record of one result file ({} if it does not exist)."""
+    done = {}
+    if os.path.exists(path):
+        with open(path) as f:
+            for line in f:
+                line = line.strip()
+                if not line:
+                    continue
+                try:
+                    r = json.loads(line)
+                except json.JSONDecodeError:  # a line cut by a crash: ignore, run.py redoes it
+                    continue
+                done[r["clip_id"]] = r
+    return done

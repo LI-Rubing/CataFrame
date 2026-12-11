@@ -26,8 +26,8 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from common import (clips_path, fmt_num, frame_dir, is_cached, list_suffix, model_short,
-                    parse_args, seed_everything)
+from common import (clips_path, fmt_num, frame_dir, is_cached, list_suffix, load_results,
+                    model_short, parse_args, seed_everything)
 from frame_selectors import check_selection, get_selector, selector_key
 from prompts import (PROMPT_VERSION, build_prompt, build_query, build_text_only_prompt,
                      n_scored_options, parse_output)
@@ -42,20 +42,13 @@ def result_path(args) -> str:
     return os.path.join(args.results_dir, args.split, name + ".jsonl")
 
 
-def load_done(path: str) -> dict:
-    done = {}
+def end_cut_line(path: str):
+    """If a crash cut the last line, end it so that the next record starts on its own line."""
     if os.path.exists(path):
-        with open(path) as f:
-            for line in f:
-                line = line.strip()
-                if not line:
-                    continue
-                try:
-                    r = json.loads(line)
-                except json.JSONDecodeError:  # a line cut by a crash: ignore, it is redone
-                    continue
-                done[r["clip_id"]] = r
-    return done
+        with open(path, "rb+") as f:
+            data = f.read()
+            if data and not data.endswith(b"\n"):
+                f.write(b"\n")
 
 
 def read_frame_meta(directory: str) -> dict:
@@ -99,8 +92,8 @@ def select_cached(selector, key, cache_dir, clip_id, frames, k, query, frame_cac
     return idx, select_sec
 
 
-def main():
-    p = argparse.ArgumentParser(description=__doc__,
+def get_args(argv=None):
+    p = argparse.ArgumentParser(description=__doc__, allow_abbrev=False,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--split", default="val", choices=["val", "test"])
     p.add_argument("--selector", default="uniform")
@@ -119,9 +112,17 @@ def main():
     p.add_argument("--cache_dir", default="cache")
     p.add_argument("--results_dir", default="results")
     p.add_argument("--seed", type=int, default=42)
-    args = parse_args(p)
-    seed_everything(args.seed)
+    return parse_args(p, argv)
 
+
+def load_vlm(args):
+    from vlm import VLM  # imported late: torch is not needed for --help or resume checks
+    return VLM(args.model, args.quant, args.max_new_tokens)
+
+
+def run(args, get_vlm=load_vlm):
+    """Run one setting. get_vlm(args) returns the model (sweep.py shares one between settings)."""
+    seed_everything(args.seed)
     clips = pd.read_csv(clips_path(args.meta_dir, args.split, args.clip_len, args.label_set,
                                    args.list_tag))
     if "class_id" not in clips:  # clip lists made before label sets existed (all10)
@@ -130,7 +131,7 @@ def main():
         clips = clips.head(args.limit)
     out_path = result_path(args)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
-    done = load_done(out_path)
+    done = load_results(out_path)
     versions = {r.get("prompt_version") for r in done.values()}
     if versions - {PROMPT_VERSION}:
         print(f"WARNING: {out_path} contains prompt versions {versions}, current is "
@@ -167,8 +168,7 @@ def main():
             raise SystemExit(f"{len(missing)} clips have no cached frames (e.g. {missing[0]}); "
                              f"run extract_frames.py first")
 
-    from vlm import VLM  # imported late: torch is not needed for --help or resume checks
-    vlm = VLM(args.model, args.quant, args.max_new_tokens)
+    vlm = get_vlm(args)
     option_ids = vlm.option_token_ids(n_options) if n_options else None
     base = {"selector": "text_only" if args.text_only else args.selector,
             "k": 0 if args.text_only else args.k, "clip_len_sec": args.clip_len,
@@ -187,6 +187,7 @@ def main():
                 "latency_sec": round(latency, 4), "select_sec": select_sec}
 
     n_written, t_start = 0, time.time()
+    end_cut_line(out_path)
     with open(out_path, "a") as fout:
         def write(rec):
             nonlocal n_written
@@ -235,7 +236,7 @@ def main():
                       end="", flush=True)
             print()
 
-    recs = list(load_done(out_path).values())
+    recs = list(load_results(out_path).values())
     recs = [r for r in recs if r["clip_id"] in set(clips.clip_id)]
     lat = np.mean([r["latency_sec"] for r in recs])
     acc = np.mean([r["pred_class_id"] == r["class_id"] for r in recs])
@@ -249,4 +250,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    run(get_args())
