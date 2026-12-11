@@ -78,6 +78,7 @@ def main():
     p.add_argument("--split", default="val", choices=["val", "test"])
     p.add_argument("--clip_len", type=float, default=10)
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
+    p.add_argument("--list_tag", default="", help="which clip list, e.g. n100 (see README)")
     p.add_argument("--limit", type=int, default=8, help="only the first N clips")
     p.add_argument("--meta_dir", default="meta")
     p.add_argument("--cache_dir", default="cache")
@@ -89,7 +90,8 @@ def main():
     unknown = [n for n in names if n not in SELECTORS]
     if unknown:
         raise SystemExit(f"unknown selectors {unknown}; available: {sorted(SELECTORS)}")
-    clips = pd.read_csv(clips_path(args.meta_dir, args.split, args.clip_len, args.label_set))
+    clips = pd.read_csv(clips_path(args.meta_dir, args.split, args.clip_len, args.label_set,
+                                   args.list_tag))
     clips = clips.head(args.limit)
     missing = [c for c in clips.clip_id if not is_cached(args.cache_dir, c)]
     if missing:
