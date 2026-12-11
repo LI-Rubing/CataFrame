@@ -94,6 +94,11 @@ def build_text_only_prompt(label_set: str = "all10") -> str:
     return f"This is a short clip of a cataract surgery video.\n{_body(label_set)}"
 
 
+def build_query(label_set: str = "all10") -> list[str]:
+    """Descriptions of all classes, in prompt order: the `query` passed to frame selectors."""
+    return [DESCRIPTIONS[label_set][cid] for cid, _, _ in classes(label_set)]
+
+
 def parse_output(text: str, label_set: str = "all10"):
     """First integer in 1..n_options in the output -> class_id; None if invalid."""
     cls = classes(label_set)

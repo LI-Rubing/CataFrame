@@ -10,6 +10,7 @@ written as soon as the clip is done). Re-running skips clip_ids already in the f
 Frames must have been cached with extract_frames.py first.
 """
 import argparse
+import hashlib
 import json
 import os
 import time
@@ -20,9 +21,10 @@ from PIL import Image
 
 from common import (clips_path, fmt_num, frame_dir, is_cached, model_short, parse_args,
                     seed_everything)
-from frame_selectors import check_selection, get_selector
+from frame_selectors import check_selection, get_selector, selector_key
 from label_sets import suffix
-from prompts import PROMPT_VERSION, build_prompt, build_text_only_prompt, parse_output
+from prompts import (PROMPT_VERSION, build_prompt, build_query, build_text_only_prompt,
+                     parse_output)
 
 
 def result_path(args) -> str:
@@ -50,26 +52,45 @@ def load_done(path: str) -> dict:
     return done
 
 
+def read_frame_meta(directory: str) -> dict:
+    """meta.json of one clip, plus `frame_cache_id`: a hash of how its frames were extracted.
+
+    Identical extraction settings give the same id on every machine and after re-extraction.
+    """
+    with open(os.path.join(directory, "meta.json")) as f:
+        meta = json.load(f)
+    # jpeg_quality is missing from caches made before it was recorded (always 90 then)
+    settings = [meta["frame_numbers"], meta["cache_size"], meta.get("jpeg_quality", 90)]
+    meta["frame_cache_id"] = hashlib.sha256(json.dumps(settings).encode()).hexdigest()[:8]
+    return meta
+
+
 def load_frames(cache_dir: str, clip_id: str):
     d = frame_dir(cache_dir, clip_id)
-    with open(os.path.join(d, "meta.json")) as f:
-        meta = json.load(f)
+    meta = read_frame_meta(d)
     frames = [np.asarray(Image.open(os.path.join(d, f"{i:05d}.jpg")).convert("RGB"))
               for i in range(meta["n_frames"])]
     return frames, meta
 
 
-def select_cached(selector, cache_dir, clip_id, frames, k):
-    """Run the selector, caching its output in cache/selections/{name}/k{k}/{clip_id}.json."""
-    path = os.path.join(cache_dir, "selections", selector.name, f"k{k}", clip_id + ".json")
+def select_cached(selector, key, cache_dir, clip_id, frames, k, query, frame_cache_id):
+    """Reuse a selection only for the same selector, query and candidate frames."""
+    path = os.path.join(cache_dir, "selections", selector.name, key, f"k{k}", clip_id + ".json")
     if os.path.exists(path):
         with open(path) as f:
-            return json.load(f)
-    idx = check_selection(selector.select(frames, k), len(frames), k)
+            r = json.load(f)
+        if r.get("frame_cache_id") == frame_cache_id:
+            return check_selection(r["indices"], len(frames), k), r["select_sec"]
+    t0 = time.perf_counter()
+    idx = selector.select(frames, k, query=query)
+    select_sec = round(time.perf_counter() - t0, 6)
+    idx = check_selection(idx, len(frames), k)
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w") as f:
-        json.dump(idx, f)
-    return idx
+    tmp = f"{path}.{os.getpid()}.tmp"  # never leave a half-written cache file
+    with open(tmp, "w") as f:
+        json.dump({"indices": idx, "select_sec": select_sec, "frame_cache_id": frame_cache_id}, f)
+    os.replace(tmp, path)
+    return idx, select_sec
 
 
 def main():
@@ -106,6 +127,23 @@ def main():
     if versions - {PROMPT_VERSION}:
         print(f"WARNING: {out_path} contains prompt versions {versions}, current is "
               f"{PROMPT_VERSION}. Delete/rename the file to start fresh.")
+    selector = query = key = None
+    if not args.text_only:
+        selector = get_selector(args.selector)
+        query = build_query(args.label_set)
+        key = selector_key(selector, query)
+        if done and {r.get("selector_key") for r in done.values()} != {key}:
+            raise SystemExit(
+                f"{out_path} was made with a different version of selector {args.selector!r} "
+                f"(its code or the prompt descriptions changed since). Rename or delete that "
+                f"file, then run again.")
+        for clip_id in set(clips.clip_id).intersection(done):
+            if not is_cached(args.cache_dir, clip_id):
+                continue
+            meta = read_frame_meta(frame_dir(args.cache_dir, clip_id))
+            if done[clip_id].get("frame_cache_id") != meta["frame_cache_id"]:
+                raise SystemExit(f"{out_path} was made with other candidate frames (e.g. "
+                                 f"{clip_id}). Rename or delete that file, then run again.")
     todo = clips[~clips.clip_id.isin(done)]
     print(f"{out_path}\n  {len(clips)} clips, {len(clips) - len(todo)} done, {len(todo)} to run")
     if todo.empty:
@@ -116,23 +154,23 @@ def main():
         if missing:
             raise SystemExit(f"{len(missing)} clips have no cached frames (e.g. {missing[0]}); "
                              f"run extract_frames.py first")
-        selector = get_selector(args.selector)
-        assert selector.name == args.selector, "selector.name must equal its SELECTORS key"
 
     from vlm import VLM  # imported late: torch is not needed for --help or resume checks
     vlm = VLM(args.model, args.quant, args.max_new_tokens)
     base = {"selector": "text_only" if args.text_only else args.selector,
             "k": 0 if args.text_only else args.k, "clip_len_sec": args.clip_len,
             "model": args.model, "quant": args.quant, "prompt_version": PROMPT_VERSION,
-            "label_set": args.label_set}
+            "label_set": args.label_set, "selector_key": key}
 
-    def record(c, raw, latency, idx=None, frame_numbers=None):
+    def record(c, raw, latency, idx=None, frame_numbers=None, select_sec=None,
+               frame_cache_id=None):
         pred = parse_output(raw, args.label_set)
         return {"clip_id": c.clip_id, "video_id": int(c.video_id), "phase_id": int(c.phase_id),
                 "class_id": int(c.class_id),
                 **base, "selected_indices": idx or [], "selected_frame_numbers": frame_numbers or [],
+                "frame_cache_id": frame_cache_id,
                 "raw_output": raw, "pred_class_id": pred, "valid": pred is not None,
-                "latency_sec": round(latency, 4)}
+                "latency_sec": round(latency, 4), "select_sec": select_sec}
 
     n_written, t_start = 0, time.time()
     with open(out_path, "a") as fout:
@@ -158,14 +196,16 @@ def main():
                 batch, sel = [], []
                 for c in chunk:
                     frames, meta = load_frames(args.cache_dir, c.clip_id)
-                    idx = select_cached(selector, args.cache_dir, c.clip_id, frames, args.k)
-                    sel.append((idx, [meta["frame_numbers"][j] for j in idx]))
+                    idx, sec = select_cached(selector, key, args.cache_dir, c.clip_id, frames,
+                                             args.k, query, meta["frame_cache_id"])
+                    sel.append((idx, [meta["frame_numbers"][j] for j in idx], sec,
+                                meta["frame_cache_id"]))
                     batch.append(([Image.fromarray(frames[j]) for j in idx], prompt))
                 outs, latency, used_bs = vlm.generate(batch)
                 if used_bs < bs:
                     bs = used_bs  # stay at the smaller batch size after an OOM
-                for c, raw, (idx, fn) in zip(chunk, outs, sel):
-                    write(record(c, raw, latency, idx, fn))
+                for c, raw, (idx, fn, sec, frame_id) in zip(chunk, outs, sel):
+                    write(record(c, raw, latency, idx, fn, sec, frame_id))
                 i += len(chunk)
                 el = time.time() - t_start
                 print(f"\r  {i}/{len(rows)}  last={outs[-1]!r:<8} {el / i:.2f}s/clip (wall)",
