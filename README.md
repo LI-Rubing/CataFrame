@@ -156,6 +156,37 @@ The package is called `frame_selectors/` rather than `selectors/` (as in SPEC.md
 top-level `selectors` package shadows Python's standard-library `selectors` module, which
 `subprocess`, torch and transformers import.
 
+## Class probabilities and calibration
+
+For label sets with at most 9 classes (`rel4`), every record also stores `probs`, the probability
+of each answer option: a softmax over the option tokens "1", "2", ... at the first generated
+position. It comes from the same `generate()` call as the text answer, so it costs nothing extra.
+`all10` has no probabilities, because "10" starts with the same token as "1".
+
+The model prefers some classes whatever the images show. `evaluate.py` corrects this in two ways.
+Both divide `probs` by an estimate of that preference before taking the most probable class
+(contextual calibration, Zhao et al., ICML 2021), and neither uses the label of any clip:
+
+| name | divides by | extra cost |
+|---|---|---|
+| `cal_grey` | the probabilities for K grey images with the same prompt (`cf_probs`) | one model call per run |
+| `cal_mean` | the mean probabilities of `uniform` on `val`, with the same K, model and prompt | none |
+
+- `cal_mean` needs the `uniform` results on the full `val` list (64 clips), also for `test`. All
+  selection methods share this prior.
+- `cal_mean` assumes that all classes are equally frequent, which is true for our clip lists.
+- `cal_grey` can over-correct: with Qwen3-VL-2B and K = 6 it turned 57 of 64 answers into "Lens
+  implantation", because any real image raises that class compared with a grey one.
+
+| columns in `summary.csv` | prediction |
+|---|---|
+| `accuracy`, `macro_f1` | the generated number (as before) |
+| `prob_*` | most probable class; `prob_agreement` is the share of clips where it equals the generated number and should be close to 1 |
+| `cal_grey_*`, `cal_mean_*` | most probable class after calibration |
+
+`*_mean_logp` is the mean log-probability of the true class. Result files made before
+probabilities were saved can be evaluated, but not resumed: rename or delete them.
+
 ## Outputs
 
 | file | content |
@@ -167,7 +198,7 @@ top-level `selectors` package shadows Python's standard-library `selectors` modu
 | `cache/frames/{clip_id}/` | candidate frames (JPEG) + `meta.json` with original frame numbers |
 | `results/{split}/{selector}_k{K}_len{L}_{model}.jsonl` | one record per clip |
 | `results/selector_check/` | pictures of selected frames from `check_selectors.py` |
-| `results/{split}/eval/` | per-phase metrics and confusion matrix per result file |
+| `results/{split}/eval/` | per-phase metrics and confusion matrix per result file (`*_cal_*`: after calibration) |
 | `results/summary.csv` | one row per setting: accuracy, macro-F1, invalid rate, latency, baselines |
 
 ## Notes from the first test run (2026-12, val, 4× P100 12 GB)

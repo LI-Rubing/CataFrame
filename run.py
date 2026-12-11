@@ -8,6 +8,12 @@
 Results: results/{split}/{selector}_k{K}_len{L}_{model_short}.jsonl (one line per clip,
 written as soon as the clip is done). Re-running skips clip_ids already in the file.
 Frames must have been cached with extract_frames.py first.
+
+Each record also stores (label sets with at most 9 classes, e.g. rel4; otherwise null):
+  probs     probability of each answer option, in prompt order (softmax over the option tokens
+            at the first generated position)
+  cf_probs  the same for a content-free input (k grey images, same prompt), used by evaluate.py
+            to correct the model's bias towards some classes (Zhao et al., ICML 2021).
 """
 import argparse
 import hashlib
@@ -24,7 +30,7 @@ from common import (clips_path, fmt_num, frame_dir, is_cached, model_short, pars
 from frame_selectors import check_selection, get_selector, selector_key
 from label_sets import suffix
 from prompts import (PROMPT_VERSION, build_prompt, build_query, build_text_only_prompt,
-                     parse_output)
+                     n_scored_options, parse_output)
 
 
 def result_path(args) -> str:
@@ -127,6 +133,10 @@ def main():
     if versions - {PROMPT_VERSION}:
         print(f"WARNING: {out_path} contains prompt versions {versions}, current is "
               f"{PROMPT_VERSION}. Delete/rename the file to start fresh.")
+    n_options = n_scored_options(args.label_set)
+    if n_options and any(r.get("probs") is None for r in done.values()):
+        raise SystemExit(f"{out_path} was made before class probabilities were saved. Rename or "
+                         f"delete that file, then run again.")
     selector = query = key = None
     if not args.text_only:
         selector = get_selector(args.selector)
@@ -157,19 +167,21 @@ def main():
 
     from vlm import VLM  # imported late: torch is not needed for --help or resume checks
     vlm = VLM(args.model, args.quant, args.max_new_tokens)
+    option_ids = vlm.option_token_ids(n_options) if n_options else None
     base = {"selector": "text_only" if args.text_only else args.selector,
             "k": 0 if args.text_only else args.k, "clip_len_sec": args.clip_len,
             "model": args.model, "quant": args.quant, "prompt_version": PROMPT_VERSION,
             "label_set": args.label_set, "selector_key": key}
 
-    def record(c, raw, latency, idx=None, frame_numbers=None, select_sec=None,
-               frame_cache_id=None):
+    def record(c, raw, probs, latency, idx=None, frame_numbers=None, select_sec=None,
+               frame_cache_id=None, cf_probs=None):
         pred = parse_output(raw, args.label_set)
         return {"clip_id": c.clip_id, "video_id": int(c.video_id), "phase_id": int(c.phase_id),
                 "class_id": int(c.class_id),
                 **base, "selected_indices": idx or [], "selected_frame_numbers": frame_numbers or [],
                 "frame_cache_id": frame_cache_id,
                 "raw_output": raw, "pred_class_id": pred, "valid": pred is not None,
+                "probs": probs, "cf_probs": cf_probs,
                 "latency_sec": round(latency, 4), "select_sec": select_sec}
 
     n_written, t_start = 0, time.time()
@@ -182,13 +194,22 @@ def main():
 
         if args.text_only:
             # identical input for every clip -> one call, same answer for all clips
-            outs, latency, _ = vlm.generate([([], build_text_only_prompt(args.label_set))])
+            outs, probs, latency, _ = vlm.generate(
+                [([], build_text_only_prompt(args.label_set))], option_ids)
             print(f"  text-only answer: {outs[0]!r} -> class {parse_output(outs[0], args.label_set)}")
             for c in todo.itertuples(index=False):
-                write(record(c, outs[0], latency))
+                write(record(c, outs[0], probs[0], latency))
         else:
             prompt = build_prompt(args.k, args.label_set)
             rows = list(todo.itertuples(index=False))
+            cf_probs = None
+            if option_ids:
+                size = Image.open(os.path.join(frame_dir(args.cache_dir, rows[0].clip_id),
+                                               "00000.jpg")).size
+                grey = [Image.new("RGB", size, (128, 128, 128))] * args.k
+                cf_probs = vlm.generate([(grey, prompt)], option_ids)[1][0]
+                print("  content-free probabilities: "
+                      + " ".join(f"{i}:{q:.3f}" for i, q in enumerate(cf_probs, 1)))
             bs = args.batch_size
             i = 0
             while i < len(rows):
@@ -201,11 +222,11 @@ def main():
                     sel.append((idx, [meta["frame_numbers"][j] for j in idx], sec,
                                 meta["frame_cache_id"]))
                     batch.append(([Image.fromarray(frames[j]) for j in idx], prompt))
-                outs, latency, used_bs = vlm.generate(batch)
+                outs, probs, latency, used_bs = vlm.generate(batch, option_ids)
                 if used_bs < bs:
                     bs = used_bs  # stay at the smaller batch size after an OOM
-                for c, raw, (idx, fn, sec, frame_id) in zip(chunk, outs, sel):
-                    write(record(c, raw, latency, idx, fn, sec, frame_id))
+                for c, raw, pr, (idx, fn, sec, frame_id) in zip(chunk, outs, probs, sel):
+                    write(record(c, raw, pr, latency, idx, fn, sec, frame_id, cf_probs))
                 i += len(chunk)
                 el = time.time() - t_start
                 print(f"\r  {i}/{len(rows)}  last={outs[-1]!r:<8} {el / i:.2f}s/clip (wall)",
