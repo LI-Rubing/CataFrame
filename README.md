@@ -50,7 +50,8 @@ the annotations and should report 0 mismatches. It also rewrites `meta/segments.
 
 ```bash
 python extract_frames.py --split val  --label_set rel4    # 64 clips,  ~70 MB
-python extract_frames.py --split test --label_set rel4    # 200 clips, ~220 MB (final results only)
+# final results only: the 400-clip test list
+python extract_frames.py --split test --label_set rel4 --list_tag n100    # ~440 MB
 ```
 
 Frame settings are part of the experiment. Keep the defaults so that everyone's frames are
@@ -123,12 +124,24 @@ and viscoelastic suction form one class. Clips of other phases are not used. A m
 equal shares of clips from its phases. Clip lists and result files of `rel4` carry the suffix
 `_rel4`; `all10` files keep their original names.
 
-Fixed `rel4` clip lists: `val` 16 clips/class = 64 clips (10 videos), `test` 50 clips/class =
-200 clips (89 videos).
+Fixed `rel4` clip lists:
+
+| list | clips | use |
+|---|---|---|
+| `val` | 16/class = 64 (10 videos) | prompt tuning, hyperparameters, speed tests |
+| `test --list_tag n100` | 100/class = 400 (91 videos) | **final results** |
+| `test` | 50/class = 200 (89 videos) | the first 200 clips of `n100`; kept for reference |
+
+`--list_tag` selects a clip list by the suffix of its file name
+(`meta/clips_test_len10_rel4_n100.csv`). It is accepted by `extract_frames.py`,
+`check_selectors.py` and `run.py`, which also adds it to the result file name. With 400 clips the
+standard error of an accuracy around 0.4 is about 2.4 points instead of 3.5. Frames cached for the
+200-clip list are reused.
 
 ```bash
 python make_clips.py --split val  --label_set rel4 --clips_per_phase 16
 python make_clips.py --split test --label_set rel4 --clips_per_phase 50
+python make_clips.py --split test --label_set rel4 --clips_per_phase 100 --list_tag n100
 python extract_frames.py --split val --label_set rel4
 python run.py --split val --label_set rel4 --k 4 --model Qwen/Qwen3-VL-8B-Instruct
 ```
@@ -194,9 +207,9 @@ probabilities were saved can be evaluated, but not resumed: rename or delete the
 | `meta/segments.csv` | contiguous same-phase segments |
 | `meta/phase_stats.csv`, `meta/phase_durations.png` | phase duration statistics |
 | `meta/splits.json` | video-level val/test split (stratified by surgeon) |
-| `meta/clips_{split}_len{L}.csv` | fixed clip list |
+| `meta/clips_{split}_len{L}[_{label_set}][_{list_tag}].csv` | fixed clip lists |
 | `cache/frames/{clip_id}/` | candidate frames (JPEG) + `meta.json` with original frame numbers |
-| `results/{split}/{selector}_k{K}_len{L}_{model}.jsonl` | one record per clip |
+| `results/{split}/{selector}_k{K}_len{L}[_{label_set}][_{list_tag}]_{model}.jsonl` | one record per clip |
 | `results/selector_check/` | pictures of selected frames from `check_selectors.py` |
 | `results/{split}/eval/` | per-phase metrics and confusion matrix per result file (`*_cal_*`: after calibration) |
 | `results/summary.csv` | one row per setting: accuracy, macro-F1, invalid rate, latency, baselines |

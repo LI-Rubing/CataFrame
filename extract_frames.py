@@ -105,6 +105,7 @@ def main():
     p.add_argument("--split", default="val")
     p.add_argument("--clip_len", type=float, default=10)
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
+    p.add_argument("--list_tag", default="", help="which clip list, e.g. n100 (see README)")
     p.add_argument("--candidate_fps", type=float, default=5)
     p.add_argument("--cache_size", type=int, default=448)
     p.add_argument("--jpeg_quality", type=int, default=90)
@@ -112,7 +113,8 @@ def main():
     p.add_argument("--workers", type=int, default=4)
     args = parse_args(p)
 
-    clips = pd.read_csv(clips_path(args.meta_dir, args.split, args.clip_len, args.label_set))
+    clips = pd.read_csv(clips_path(args.meta_dir, args.split, args.clip_len, args.label_set,
+                                   args.list_tag))
     if args.limit:
         clips = clips.head(args.limit)
     videos = pd.read_csv(os.path.join(args.meta_dir, "videos.csv")).set_index("video_id")

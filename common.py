@@ -53,9 +53,16 @@ def read_csv_auto(path: str):
     return df
 
 
-def clips_path(meta_dir: str, split: str, clip_len, label_set: str = "all10") -> str:
+def list_suffix(label_set: str = "all10", list_tag: str = "") -> str:
+    """File-name part that identifies a clip list: '_rel4_n100'; empty for plain all10."""
     from label_sets import suffix
-    return os.path.join(meta_dir, f"clips_{split}_len{fmt_num(clip_len)}{suffix(label_set)}.csv")
+    return suffix(label_set) + (f"_{list_tag}" if list_tag else "")
+
+
+def clips_path(meta_dir: str, split: str, clip_len, label_set: str = "all10",
+               list_tag: str = "") -> str:
+    return os.path.join(
+        meta_dir, f"clips_{split}_len{fmt_num(clip_len)}{list_suffix(label_set, list_tag)}.csv")
 
 
 def fmt_num(x) -> str:

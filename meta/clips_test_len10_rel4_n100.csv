@@ -1,0 +1,401 @@
+clip_id,video_id,class_id,class_name,phase_id,phase_name,start_frame,end_frame,clip_len_sec
+v911_f2412_L10,911,1,Rhexis,3,Rhexis,2412,2661,10.0
+v269_f4753_L10,269,2,Phacoemulsification,5,Phacoemulsificiation,4753,5002,10.0
+v294_f10628_L10,294,3,Irrigation and aspiration,6,Irrigation and aspiration,10628,10877,10.0
+v271_f13274_L10,271,4,Lens implantation,8,Lens implant setting-up,13274,13523,10.0
+v808_f500_L10,808,1,Rhexis,3,Rhexis,500,749,10.0
+v829_f7418_L10,829,2,Phacoemulsification,5,Phacoemulsificiation,7418,7667,10.0
+v807_f6570_L10,807,3,Irrigation and aspiration,9,Viscous agent removal,6570,6819,10.0
+v781_f22753_L10,781,4,Lens implantation,8,Lens implant setting-up,22753,23002,10.0
+v356_f992_L10,356,1,Rhexis,3,Rhexis,992,1241,10.0
+v745_f2828_L10,745,2,Phacoemulsification,5,Phacoemulsificiation,2828,3077,10.0
+v891_f6252_L10,891,3,Irrigation and aspiration,6,Irrigation and aspiration,6252,6501,10.0
+v887_f6467_L10,887,4,Lens implantation,8,Lens implant setting-up,6467,6716,10.0
+v292_f1270_L10,292,1,Rhexis,3,Rhexis,1270,1519,10.0
+v900_f3312_L10,900,2,Phacoemulsification,5,Phacoemulsificiation,3312,3561,10.0
+v908_f13995_L10,908,3,Irrigation and aspiration,9,Viscous agent removal,13995,14244,10.0
+v922_f7985_L10,922,4,Lens implantation,8,Lens implant setting-up,7985,8234,10.0
+v829_f610_L10,829,1,Rhexis,3,Rhexis,610,859,10.0
+v821_f2337_L10,821,2,Phacoemulsification,5,Phacoemulsificiation,2337,2586,10.0
+v850_f3824_L10,850,3,Irrigation and aspiration,6,Irrigation and aspiration,3824,4073,10.0
+v770_f4647_L10,770,4,Lens implantation,8,Lens implant setting-up,4647,4896,10.0
+v809_f1788_L10,809,1,Rhexis,3,Rhexis,1788,2037,10.0
+v922_f2098_L10,922,2,Phacoemulsification,5,Phacoemulsificiation,2098,2347,10.0
+v887_f6844_L10,887,3,Irrigation and aspiration,9,Viscous agent removal,6844,7093,10.0
+v898_f6386_L10,898,4,Lens implantation,8,Lens implant setting-up,6386,6635,10.0
+v294_f1579_L10,294,1,Rhexis,3,Rhexis,1579,1828,10.0
+v749_f8376_L10,749,2,Phacoemulsification,5,Phacoemulsificiation,8376,8625,10.0
+v750_f6834_L10,750,3,Irrigation and aspiration,6,Irrigation and aspiration,6834,7083,10.0
+v809_f6642_L10,809,4,Lens implantation,8,Lens implant setting-up,6642,6891,10.0
+v797_f815_L10,797,1,Rhexis,3,Rhexis,815,1064,10.0
+v880_f3097_L10,880,2,Phacoemulsification,5,Phacoemulsificiation,3097,3346,10.0
+v871_f7919_L10,871,3,Irrigation and aspiration,9,Viscous agent removal,7919,8168,10.0
+v926_f13775_L10,926,4,Lens implantation,8,Lens implant setting-up,13775,14024,10.0
+v849_f1026_L10,849,1,Rhexis,3,Rhexis,1026,1275,10.0
+v279_f4238_L10,279,2,Phacoemulsification,5,Phacoemulsificiation,4238,4487,10.0
+v768_f5265_L10,768,3,Irrigation and aspiration,6,Irrigation and aspiration,5265,5514,10.0
+v750_f8886_L10,750,4,Lens implantation,8,Lens implant setting-up,8886,9135,10.0
+v804_f828_L10,804,1,Rhexis,3,Rhexis,828,1077,10.0
+v933_f9730_L10,933,2,Phacoemulsification,5,Phacoemulsificiation,9730,9979,10.0
+v907_f20438_L10,907,3,Irrigation and aspiration,9,Viscous agent removal,20438,20687,10.0
+v929_f11055_L10,929,4,Lens implantation,8,Lens implant setting-up,11055,11304,10.0
+v751_f1399_L10,751,1,Rhexis,3,Rhexis,1399,1648,10.0
+v834_f2950_L10,834,2,Phacoemulsification,5,Phacoemulsificiation,2950,3199,10.0
+v269_f6889_L10,269,3,Irrigation and aspiration,6,Irrigation and aspiration,6889,7138,10.0
+v906_f12507_L10,906,4,Lens implantation,8,Lens implant setting-up,12507,12756,10.0
+v855_f2506_L10,855,1,Rhexis,3,Rhexis,2506,2755,10.0
+v907_f9426_L10,907,2,Phacoemulsification,5,Phacoemulsificiation,9426,9675,10.0
+v929_f12887_L10,929,3,Irrigation and aspiration,9,Viscous agent removal,12887,13136,10.0
+v901_f5324_L10,901,4,Lens implantation,8,Lens implant setting-up,5324,5573,10.0
+v750_f1926_L10,750,1,Rhexis,3,Rhexis,1926,2175,10.0
+v891_f4098_L10,891,2,Phacoemulsification,5,Phacoemulsificiation,4098,4347,10.0
+v745_f5948_L10,745,3,Irrigation and aspiration,6,Irrigation and aspiration,5948,6197,10.0
+v841_f5046_L10,841,4,Lens implantation,8,Lens implant setting-up,5046,5295,10.0
+v817_f791_L10,817,1,Rhexis,3,Rhexis,791,1040,10.0
+v768_f2695_L10,768,2,Phacoemulsification,5,Phacoemulsificiation,2695,2944,10.0
+v806_f5860_L10,806,3,Irrigation and aspiration,9,Viscous agent removal,5860,6109,10.0
+v911_f12250_L10,911,4,Lens implantation,8,Lens implant setting-up,12250,12499,10.0
+v853_f583_L10,853,1,Rhexis,3,Rhexis,583,832,10.0
+v857_f3795_L10,857,2,Phacoemulsification,5,Phacoemulsificiation,3795,4044,10.0
+v278_f8354_L10,278,3,Irrigation and aspiration,6,Irrigation and aspiration,8354,8603,10.0
+v778_f18509_L10,778,4,Lens implantation,8,Lens implant setting-up,18509,18758,10.0
+v928_f2085_L10,928,1,Rhexis,3,Rhexis,2085,2334,10.0
+v899_f2957_L10,899,2,Phacoemulsification,5,Phacoemulsificiation,2957,3206,10.0
+v932_f18042_L10,932,3,Irrigation and aspiration,9,Viscous agent removal,18042,18291,10.0
+v840_f5237_L10,840,4,Lens implantation,8,Lens implant setting-up,5237,5486,10.0
+v770_f757_L10,770,1,Rhexis,3,Rhexis,757,1006,10.0
+v909_f7486_L10,909,2,Phacoemulsification,5,Phacoemulsificiation,7486,7735,10.0
+v890_f6983_L10,890,3,Irrigation and aspiration,6,Irrigation and aspiration,6983,7232,10.0
+v849_f5613_L10,849,4,Lens implantation,8,Lens implant setting-up,5613,5862,10.0
+v354_f1383_L10,354,1,Rhexis,3,Rhexis,1383,1632,10.0
+v868_f3589_L10,868,2,Phacoemulsification,5,Phacoemulsificiation,3589,3838,10.0
+v271_f14896_L10,271,3,Irrigation and aspiration,9,Viscous agent removal,14896,15145,10.0
+v828_f14403_L10,828,4,Lens implantation,8,Lens implant setting-up,14403,14652,10.0
+v865_f1015_L10,865,1,Rhexis,3,Rhexis,1015,1264,10.0
+v926_f4510_L10,926,2,Phacoemulsification,5,Phacoemulsificiation,4510,4759,10.0
+v778_f15787_L10,778,3,Irrigation and aspiration,6,Irrigation and aspiration,15787,16036,10.0
+v825_f14335_L10,825,4,Lens implantation,8,Lens implant setting-up,14335,14584,10.0
+v861_f1169_L10,861,1,Rhexis,3,Rhexis,1169,1418,10.0
+v280_f6210_L10,280,2,Phacoemulsification,5,Phacoemulsificiation,6210,6459,10.0
+v734_f5530_L10,734,3,Irrigation and aspiration,9,Viscous agent removal,5530,5779,10.0
+v884_f5988_L10,884,4,Lens implantation,8,Lens implant setting-up,5988,6237,10.0
+v863_f712_L10,863,1,Rhexis,3,Rhexis,712,961,10.0
+v840_f3187_L10,840,2,Phacoemulsification,5,Phacoemulsificiation,3187,3436,10.0
+v880_f5267_L10,880,3,Irrigation and aspiration,6,Irrigation and aspiration,5267,5516,10.0
+v784_f19835_L10,784,4,Lens implantation,8,Lens implant setting-up,19835,20084,10.0
+v799_f1896_L10,799,1,Rhexis,3,Rhexis,1896,2145,10.0
+v738_f6435_L10,738,2,Phacoemulsification,5,Phacoemulsificiation,6435,6684,10.0
+v760_f14502_L10,760,3,Irrigation and aspiration,9,Viscous agent removal,14502,14751,10.0
+v880_f6573_L10,880,4,Lens implantation,8,Lens implant setting-up,6573,6822,10.0
+v801_f893_L10,801,1,Rhexis,3,Rhexis,893,1142,10.0
+v849_f2040_L10,849,2,Phacoemulsification,5,Phacoemulsificiation,2040,2289,10.0
+v801_f6854_L10,801,3,Irrigation and aspiration,6,Irrigation and aspiration,6854,7103,10.0
+v889_f7683_L10,889,4,Lens implantation,8,Lens implant setting-up,7683,7932,10.0
+v868_f1443_L10,868,1,Rhexis,3,Rhexis,1443,1692,10.0
+v786_f7242_L10,786,2,Phacoemulsification,5,Phacoemulsificiation,7242,7491,10.0
+v279_f12971_L10,279,3,Irrigation and aspiration,9,Viscous agent removal,12971,13220,10.0
+v771_f6678_L10,771,4,Lens implantation,8,Lens implant setting-up,6678,6927,10.0
+v902_f923_L10,902,1,Rhexis,3,Rhexis,923,1172,10.0
+v751_f3134_L10,751,2,Phacoemulsification,5,Phacoemulsificiation,3134,3383,10.0
+v925_f15578_L10,925,3,Irrigation and aspiration,6,Irrigation and aspiration,15578,15827,10.0
+v835_f4236_L10,835,4,Lens implantation,8,Lens implant setting-up,4236,4485,10.0
+v784_f2971_L10,784,1,Rhexis,3,Rhexis,2971,3220,10.0
+v270_f6568_L10,270,2,Phacoemulsification,5,Phacoemulsificiation,6568,6817,10.0
+v821_f5573_L10,821,3,Irrigation and aspiration,9,Viscous agent removal,5573,5822,10.0
+v850_f5120_L10,850,4,Lens implantation,8,Lens implant setting-up,5120,5369,10.0
+v892_f664_L10,892,1,Rhexis,3,Rhexis,664,913,10.0
+v884_f3402_L10,884,2,Phacoemulsification,5,Phacoemulsificiation,3402,3651,10.0
+v867_f5965_L10,867,3,Irrigation and aspiration,6,Irrigation and aspiration,5965,6214,10.0
+v886_f7569_L10,886,4,Lens implantation,8,Lens implant setting-up,7569,7818,10.0
+v785_f3008_L10,785,1,Rhexis,3,Rhexis,3008,3257,10.0
+v906_f7811_L10,906,2,Phacoemulsification,5,Phacoemulsificiation,7811,8060,10.0
+v895_f7583_L10,895,3,Irrigation and aspiration,9,Viscous agent removal,7583,7832,10.0
+v278_f10193_L10,278,4,Lens implantation,8,Lens implant setting-up,10193,10442,10.0
+v278_f2439_L10,278,1,Rhexis,3,Rhexis,2439,2688,10.0
+v784_f7839_L10,784,2,Phacoemulsification,5,Phacoemulsificiation,7839,8088,10.0
+v882_f6110_L10,882,3,Irrigation and aspiration,6,Irrigation and aspiration,6110,6359,10.0
+v785_f18017_L10,785,4,Lens implantation,8,Lens implant setting-up,18017,18266,10.0
+v806_f644_L10,806,1,Rhexis,3,Rhexis,644,893,10.0
+v908_f5297_L10,908,2,Phacoemulsification,5,Phacoemulsificiation,5297,5546,10.0
+v899_f7469_L10,899,3,Irrigation and aspiration,9,Viscous agent removal,7469,7718,10.0
+v871_f7423_L10,871,4,Lens implantation,8,Lens implant setting-up,7423,7672,10.0
+v880_f1594_L10,880,1,Rhexis,3,Rhexis,1594,1843,10.0
+v850_f2512_L10,850,2,Phacoemulsification,5,Phacoemulsificiation,2512,2761,10.0
+v356_f4262_L10,356,3,Irrigation and aspiration,6,Irrigation and aspiration,4262,4511,10.0
+v788_f10531_L10,788,4,Lens implantation,8,Lens implant setting-up,10531,10780,10.0
+v835_f813_L10,835,1,Rhexis,3,Rhexis,813,1062,10.0
+v863_f3899_L10,863,2,Phacoemulsification,5,Phacoemulsificiation,3899,4148,10.0
+v898_f7116_L10,898,3,Irrigation and aspiration,9,Viscous agent removal,7116,7365,10.0
+v354_f8521_L10,354,4,Lens implantation,8,Lens implant setting-up,8521,8770,10.0
+v802_f990_L10,802,1,Rhexis,3,Rhexis,990,1239,10.0
+v801_f3753_L10,801,2,Phacoemulsification,5,Phacoemulsificiation,3753,4002,10.0
+v932_f12780_L10,932,3,Irrigation and aspiration,6,Irrigation and aspiration,12780,13029,10.0
+v867_f7264_L10,867,4,Lens implantation,8,Lens implant setting-up,7264,7513,10.0
+v279_f1040_L10,279,1,Rhexis,3,Rhexis,1040,1289,10.0
+v781_f9491_L10,781,2,Phacoemulsification,5,Phacoemulsificiation,9491,9740,10.0
+v934_f14691_L10,934,3,Irrigation and aspiration,9,Viscous agent removal,14691,14940,10.0
+v817_f4604_L10,817,4,Lens implantation,8,Lens implant setting-up,4604,4853,10.0
+v825_f3744_L10,825,1,Rhexis,3,Rhexis,3744,3993,10.0
+v804_f3339_L10,804,2,Phacoemulsification,5,Phacoemulsificiation,3339,3588,10.0
+v354_f7415_L10,354,3,Irrigation and aspiration,6,Irrigation and aspiration,7415,7664,10.0
+v891_f8342_L10,891,4,Lens implantation,8,Lens implant setting-up,8342,8591,10.0
+v271_f2305_L10,271,1,Rhexis,3,Rhexis,2305,2554,10.0
+v354_f3614_L10,354,2,Phacoemulsification,5,Phacoemulsificiation,3614,3863,10.0
+v892_f6108_L10,892,3,Irrigation and aspiration,9,Viscous agent removal,6108,6357,10.0
+v786_f12838_L10,786,4,Lens implantation,8,Lens implant setting-up,12838,13087,10.0
+v840_f417_L10,840,1,Rhexis,3,Rhexis,417,666,10.0
+v931_f10508_L10,931,2,Phacoemulsification,5,Phacoemulsificiation,10508,10757,10.0
+v739_f12737_L10,739,3,Irrigation and aspiration,6,Irrigation and aspiration,12737,12986,10.0
+v738_f12611_L10,738,4,Lens implantation,8,Lens implant setting-up,12611,12860,10.0
+v889_f2460_L10,889,1,Rhexis,3,Rhexis,2460,2709,10.0
+v882_f5183_L10,882,2,Phacoemulsification,5,Phacoemulsificiation,5183,5432,10.0
+v835_f4831_L10,835,3,Irrigation and aspiration,9,Viscous agent removal,4831,5080,10.0
+v279_f11370_L10,279,4,Lens implantation,8,Lens implant setting-up,11370,11619,10.0
+v884_f877_L10,884,1,Rhexis,3,Rhexis,877,1126,10.0
+v866_f2050_L10,866,2,Phacoemulsification,5,Phacoemulsificiation,2050,2299,10.0
+v817_f3688_L10,817,3,Irrigation and aspiration,6,Irrigation and aspiration,3688,3937,10.0
+v745_f9271_L10,745,4,Lens implantation,8,Lens implant setting-up,9271,9520,10.0
+v738_f1237_L10,738,1,Rhexis,3,Rhexis,1237,1486,10.0
+v871_f5178_L10,871,2,Phacoemulsification,5,Phacoemulsificiation,5178,5427,10.0
+v865_f7829_L10,865,3,Irrigation and aspiration,9,Viscous agent removal,7829,8078,10.0
+v932_f16946_L10,932,4,Lens implantation,8,Lens implant setting-up,16946,17195,10.0
+v760_f756_L10,760,1,Rhexis,3,Rhexis,756,1005,10.0
+v788_f4995_L10,788,2,Phacoemulsification,5,Phacoemulsificiation,4995,5244,10.0
+v861_f7546_L10,861,3,Irrigation and aspiration,6,Irrigation and aspiration,7546,7795,10.0
+v899_f6734_L10,899,4,Lens implantation,8,Lens implant setting-up,6734,6983,10.0
+v739_f2280_L10,739,1,Rhexis,3,Rhexis,2280,2529,10.0
+v867_f3159_L10,867,2,Phacoemulsification,5,Phacoemulsificiation,3159,3408,10.0
+v738_f13319_L10,738,3,Irrigation and aspiration,9,Viscous agent removal,13319,13568,10.0
+v806_f5341_L10,806,4,Lens implantation,8,Lens implant setting-up,5341,5590,10.0
+v901_f914_L10,901,1,Rhexis,3,Rhexis,914,1163,10.0
+v890_f3540_L10,890,2,Phacoemulsification,5,Phacoemulsificiation,3540,3789,10.0
+v884_f4573_L10,884,3,Irrigation and aspiration,6,Irrigation and aspiration,4573,4822,10.0
+v751_f5515_L10,751,4,Lens implantation,8,Lens implant setting-up,5515,5764,10.0
+v871_f2350_L10,871,1,Rhexis,3,Rhexis,2350,2599,10.0
+v865_f3408_L10,865,2,Phacoemulsification,5,Phacoemulsificiation,3408,3657,10.0
+v845_f5795_L10,845,3,Irrigation and aspiration,9,Viscous agent removal,5795,6044,10.0
+v294_f14057_L10,294,4,Lens implantation,8,Lens implant setting-up,14057,14306,10.0
+v929_f1404_L10,929,1,Rhexis,3,Rhexis,1404,1653,10.0
+v925_f7791_L10,925,2,Phacoemulsification,5,Phacoemulsificiation,7791,8040,10.0
+v292_f7693_L10,292,3,Irrigation and aspiration,6,Irrigation and aspiration,7693,7942,10.0
+v868_f7110_L10,868,4,Lens implantation,8,Lens implant setting-up,7110,7359,10.0
+v269_f1753_L10,269,1,Rhexis,3,Rhexis,1753,2002,10.0
+v934_f5694_L10,934,2,Phacoemulsification,5,Phacoemulsificiation,5694,5943,10.0
+v778_f20563_L10,778,3,Irrigation and aspiration,9,Viscous agent removal,20563,20812,10.0
+v808_f4626_L10,808,4,Lens implantation,8,Lens implant setting-up,4626,4875,10.0
+v827_f2025_L10,827,1,Rhexis,3,Rhexis,2025,2274,10.0
+v734_f2304_L10,734,2,Phacoemulsification,5,Phacoemulsificiation,2304,2553,10.0
+v808_f3507_L10,808,3,Irrigation and aspiration,6,Irrigation and aspiration,3507,3756,10.0
+v865_f7453_L10,865,4,Lens implantation,8,Lens implant setting-up,7453,7702,10.0
+v734_f636_L10,734,1,Rhexis,3,Rhexis,636,885,10.0
+v830_f7236_L10,830,2,Phacoemulsification,5,Phacoemulsificiation,7236,7485,10.0
+v829_f14142_L10,829,3,Irrigation and aspiration,9,Viscous agent removal,14142,14391,10.0
+v895_f6318_L10,895,4,Lens implantation,8,Lens implant setting-up,6318,6567,10.0
+v788_f2578_L10,788,1,Rhexis,3,Rhexis,2578,2827,10.0
+v760_f7092_L10,760,2,Phacoemulsification,5,Phacoemulsificiation,7092,7341,10.0
+v797_f4778_L10,797,3,Irrigation and aspiration,6,Irrigation and aspiration,4778,5027,10.0
+v907_f13535_L10,907,4,Lens implantation,8,Lens implant setting-up,13535,13784,10.0
+v934_f1424_L10,934,1,Rhexis,3,Rhexis,1424,1673,10.0
+v808_f2046_L10,808,2,Phacoemulsification,5,Phacoemulsificiation,2046,2295,10.0
+v850_f5907_L10,850,3,Irrigation and aspiration,9,Viscous agent removal,5907,6156,10.0
+v760_f12845_L10,760,4,Lens implantation,8,Lens implant setting-up,12845,13094,10.0
+v850_f588_L10,850,1,Rhexis,3,Rhexis,588,837,10.0
+v278_f7199_L10,278,2,Phacoemulsification,5,Phacoemulsificiation,7199,7448,10.0
+v853_f2887_L10,853,3,Irrigation and aspiration,6,Irrigation and aspiration,2887,3136,10.0
+v280_f9533_L10,280,4,Lens implantation,8,Lens implant setting-up,9533,9782,10.0
+v821_f591_L10,821,1,Rhexis,3,Rhexis,591,840,10.0
+v271_f7545_L10,271,2,Phacoemulsification,5,Phacoemulsificiation,7545,7794,10.0
+v880_f7338_L10,880,3,Irrigation and aspiration,9,Viscous agent removal,7338,7587,10.0
+v928_f14068_L10,928,4,Lens implantation,8,Lens implant setting-up,14068,14317,10.0
+v857_f1181_L10,857,1,Rhexis,3,Rhexis,1181,1430,10.0
+v750_f5478_L10,750,2,Phacoemulsification,5,Phacoemulsificiation,5478,5727,10.0
+v799_f5061_L10,799,3,Irrigation and aspiration,6,Irrigation and aspiration,5061,5310,10.0
+v902_f10702_L10,902,4,Lens implantation,8,Lens implant setting-up,10702,10951,10.0
+v887_f1145_L10,887,1,Rhexis,3,Rhexis,1145,1394,10.0
+v932_f8376_L10,932,2,Phacoemulsification,5,Phacoemulsificiation,8376,8625,10.0
+v906_f13165_L10,906,3,Irrigation and aspiration,9,Viscous agent removal,13165,13414,10.0
+v356_f5816_L10,356,4,Lens implantation,8,Lens implant setting-up,5816,6065,10.0
+v768_f1166_L10,768,1,Rhexis,3,Rhexis,1166,1415,10.0
+v802_f2648_L10,802,2,Phacoemulsification,5,Phacoemulsificiation,2648,2897,10.0
+v863_f5090_L10,863,3,Irrigation and aspiration,6,Irrigation and aspiration,5090,5339,10.0
+v931_f17077_L10,931,4,Lens implantation,8,Lens implant setting-up,17077,17326,10.0
+v745_f33_L10,745,1,Rhexis,3,Rhexis,33,282,10.0
+v817_f1909_L10,817,2,Phacoemulsification,5,Phacoemulsificiation,1909,2158,10.0
+v926_f14913_L10,926,3,Irrigation and aspiration,9,Viscous agent removal,14913,15162,10.0
+v892_f5430_L10,892,4,Lens implantation,8,Lens implant setting-up,5430,5679,10.0
+v890_f1661_L10,890,1,Rhexis,3,Rhexis,1661,1910,10.0
+v778_f7822_L10,778,2,Phacoemulsification,5,Phacoemulsificiation,7822,8071,10.0
+v845_f4176_L10,845,3,Irrigation and aspiration,6,Irrigation and aspiration,4176,4425,10.0
+v829_f11579_L10,829,4,Lens implantation,8,Lens implant setting-up,11579,11828,10.0
+v906_f1760_L10,906,1,Rhexis,3,Rhexis,1760,2009,10.0
+v898_f3521_L10,898,2,Phacoemulsification,5,Phacoemulsificiation,3521,3770,10.0
+v745_f10573_L10,745,3,Irrigation and aspiration,9,Viscous agent removal,10573,10822,10.0
+v925_f17413_L10,925,4,Lens implantation,8,Lens implant setting-up,17413,17662,10.0
+v796_f1138_L10,796,1,Rhexis,3,Rhexis,1138,1387,10.0
+v764_f7815_L10,764,2,Phacoemulsification,5,Phacoemulsificiation,7815,8064,10.0
+v788_f7629_L10,788,3,Irrigation and aspiration,6,Irrigation and aspiration,7629,7878,10.0
+v801_f8860_L10,801,4,Lens implantation,8,Lens implant setting-up,8860,9109,10.0
+v807_f1184_L10,807,1,Rhexis,3,Rhexis,1184,1433,10.0
+v835_f2039_L10,835,2,Phacoemulsification,5,Phacoemulsificiation,2039,2288,10.0
+v882_f8308_L10,882,3,Irrigation and aspiration,9,Viscous agent removal,8308,8557,10.0
+v857_f7152_L10,857,4,Lens implantation,8,Lens implant setting-up,7152,7401,10.0
+v280_f1539_L10,280,1,Rhexis,3,Rhexis,1539,1788,10.0
+v902_f7546_L10,902,2,Phacoemulsification,5,Phacoemulsificiation,7546,7795,10.0
+v825_f10007_L10,825,3,Irrigation and aspiration,6,Irrigation and aspiration,10007,10256,10.0
+v855_f11309_L10,855,4,Lens implantation,8,Lens implant setting-up,11309,11558,10.0
+v907_f3079_L10,907,1,Rhexis,3,Rhexis,3079,3328,10.0
+v928_f10465_L10,928,2,Phacoemulsification,5,Phacoemulsificiation,10465,10714,10.0
+v278_f12018_L10,278,3,Irrigation and aspiration,9,Viscous agent removal,12018,12267,10.0
+v934_f13404_L10,934,4,Lens implantation,8,Lens implant setting-up,13404,13653,10.0
+v909_f2556_L10,909,1,Rhexis,3,Rhexis,2556,2805,10.0
+v806_f2448_L10,806,2,Phacoemulsification,5,Phacoemulsificiation,2448,2697,10.0
+v804_f4348_L10,804,3,Irrigation and aspiration,6,Irrigation and aspiration,4348,4597,10.0
+v861_f11688_L10,861,4,Lens implantation,8,Lens implant setting-up,11688,11937,10.0
+v841_f570_L10,841,1,Rhexis,3,Rhexis,570,819,10.0
+v861_f2824_L10,861,2,Phacoemulsification,5,Phacoemulsificiation,2824,3073,10.0
+v809_f7557_L10,809,3,Irrigation and aspiration,9,Viscous agent removal,7557,7806,10.0
+v797_f5984_L10,797,4,Lens implantation,8,Lens implant setting-up,5984,6233,10.0
+v866_f823_L10,866,1,Rhexis,3,Rhexis,823,1072,10.0
+v770_f2252_L10,770,2,Phacoemulsification,5,Phacoemulsificiation,2252,2501,10.0
+v796_f4373_L10,796,3,Irrigation and aspiration,6,Irrigation and aspiration,4373,4622,10.0
+v827_f20279_L10,827,4,Lens implantation,8,Lens implant setting-up,20279,20528,10.0
+v922_f733_L10,922,1,Rhexis,3,Rhexis,733,982,10.0
+v828_f9802_L10,828,2,Phacoemulsification,5,Phacoemulsificiation,9802,10051,10.0
+v768_f6819_L10,768,3,Irrigation and aspiration,9,Viscous agent removal,6819,7068,10.0
+v830_f11033_L10,830,4,Lens implantation,8,Lens implant setting-up,11033,11282,10.0
+v270_f2133_L10,270,1,Rhexis,3,Rhexis,2133,2382,10.0
+v797_f2494_L10,797,2,Phacoemulsification,5,Phacoemulsificiation,2494,2743,10.0
+v899_f4990_L10,899,3,Irrigation and aspiration,6,Irrigation and aspiration,4990,5239,10.0
+v799_f6717_L10,799,4,Lens implantation,8,Lens implant setting-up,6717,6966,10.0
+v933_f4415_L10,933,1,Rhexis,3,Rhexis,4415,4664,10.0
+v292_f4415_L10,292,2,Phacoemulsification,5,Phacoemulsificiation,4415,4664,10.0
+v868_f7545_L10,868,3,Irrigation and aspiration,9,Viscous agent removal,7545,7794,10.0
+v768_f6189_L10,768,4,Lens implantation,8,Lens implant setting-up,6189,6438,10.0
+v830_f3267_L10,830,1,Rhexis,3,Rhexis,3267,3516,10.0
+v895_f3353_L10,895,2,Phacoemulsification,5,Phacoemulsificiation,3353,3602,10.0
+v835_f3468_L10,835,3,Irrigation and aspiration,6,Irrigation and aspiration,3468,3717,10.0
+v900_f5576_L10,900,4,Lens implantation,8,Lens implant setting-up,5576,5825,10.0
+v828_f4027_L10,828,1,Rhexis,3,Rhexis,4027,4276,10.0
+v739_f7740_L10,739,2,Phacoemulsification,5,Phacoemulsificiation,7740,7989,10.0
+v801_f9582_L10,801,3,Irrigation and aspiration,9,Viscous agent removal,9582,9831,10.0
+v802_f4882_L10,802,4,Lens implantation,8,Lens implant setting-up,4882,5131,10.0
+v834_f662_L10,834,1,Rhexis,3,Rhexis,662,911,10.0
+v889_f4082_L10,889,2,Phacoemulsification,5,Phacoemulsificiation,4082,4331,10.0
+v865_f6099_L10,865,3,Irrigation and aspiration,6,Irrigation and aspiration,6099,6348,10.0
+v764_f15299_L10,764,4,Lens implantation,8,Lens implant setting-up,15299,15548,10.0
+v925_f2335_L10,925,1,Rhexis,3,Rhexis,2335,2584,10.0
+v845_f1789_L10,845,2,Phacoemulsification,5,Phacoemulsificiation,1789,2038,10.0
+v855_f11923_L10,855,3,Irrigation and aspiration,9,Viscous agent removal,11923,12172,10.0
+v807_f6156_L10,807,4,Lens implantation,8,Lens implant setting-up,6156,6405,10.0
+v764_f3491_L10,764,1,Rhexis,3,Rhexis,3491,3740,10.0
+v887_f3429_L10,887,2,Phacoemulsification,5,Phacoemulsificiation,3429,3678,10.0
+v886_f6494_L10,886,3,Irrigation and aspiration,6,Irrigation and aspiration,6494,6743,10.0
+v270_f15948_L10,270,4,Lens implantation,8,Lens implant setting-up,15948,16197,10.0
+v882_f3124_L10,882,1,Rhexis,3,Rhexis,3124,3373,10.0
+v799_f3890_L10,799,2,Phacoemulsification,5,Phacoemulsificiation,3890,4139,10.0
+v749_f12848_L10,749,3,Irrigation and aspiration,9,Viscous agent removal,12848,13097,10.0
+v890_f7877_L10,890,4,Lens implantation,8,Lens implant setting-up,7877,8126,10.0
+v898_f493_L10,898,1,Rhexis,3,Rhexis,493,742,10.0
+v929_f3926_L10,929,2,Phacoemulsification,5,Phacoemulsificiation,3926,4175,10.0
+v834_f3906_L10,834,3,Irrigation and aspiration,6,Irrigation and aspiration,3906,4155,10.0
+v834_f4739_L10,834,4,Lens implantation,8,Lens implant setting-up,4739,4988,10.0
+v749_f3441_L10,749,1,Rhexis,3,Rhexis,3441,3690,10.0
+v356_f3471_L10,356,2,Phacoemulsification,5,Phacoemulsificiation,3471,3720,10.0
+v849_f6482_L10,849,3,Irrigation and aspiration,9,Viscous agent removal,6482,6731,10.0
+v804_f5622_L10,804,4,Lens implantation,8,Lens implant setting-up,5622,5871,10.0
+v899_f929_L10,899,1,Rhexis,3,Rhexis,929,1178,10.0
+v785_f7835_L10,785,2,Phacoemulsification,5,Phacoemulsificiation,7835,8084,10.0
+v770_f3820_L10,770,3,Irrigation and aspiration,6,Irrigation and aspiration,3820,4069,10.0
+v821_f4818_L10,821,4,Lens implantation,8,Lens implant setting-up,4818,5067,10.0
+v908_f1119_L10,908,1,Rhexis,3,Rhexis,1119,1368,10.0
+v841_f2276_L10,841,2,Phacoemulsification,5,Phacoemulsificiation,2276,2525,10.0
+v863_f8726_L10,863,3,Irrigation and aspiration,9,Viscous agent removal,8726,8975,10.0
+v908_f12663_L10,908,4,Lens implantation,8,Lens implant setting-up,12663,12912,10.0
+v771_f1373_L10,771,1,Rhexis,3,Rhexis,1373,1622,10.0
+v827_f8780_L10,827,2,Phacoemulsification,5,Phacoemulsificiation,8780,9029,10.0
+v871_f6592_L10,871,3,Irrigation and aspiration,6,Irrigation and aspiration,6592,6841,10.0
+v866_f5409_L10,866,4,Lens implantation,8,Lens implant setting-up,5409,5658,10.0
+v926_f2098_L10,926,1,Rhexis,3,Rhexis,2098,2347,10.0
+v825_f8139_L10,825,2,Phacoemulsification,5,Phacoemulsificiation,8139,8388,10.0
+v354_f8969_L10,354,3,Irrigation and aspiration,9,Viscous agent removal,8969,9218,10.0
+v863_f6838_L10,863,4,Lens implantation,8,Lens implant setting-up,6838,7087,10.0
+v867_f1487_L10,867,1,Rhexis,3,Rhexis,1487,1736,10.0
+v796_f3582_L10,796,2,Phacoemulsification,5,Phacoemulsificiation,3582,3831,10.0
+v841_f3786_L10,841,3,Irrigation and aspiration,6,Irrigation and aspiration,3786,4035,10.0
+v739_f16935_L10,739,4,Lens implantation,8,Lens implant setting-up,16935,17184,10.0
+v886_f2715_L10,886,1,Rhexis,3,Rhexis,2715,2964,10.0
+v807_f3037_L10,807,2,Phacoemulsification,5,Phacoemulsificiation,3037,3286,10.0
+v269_f9507_L10,269,3,Irrigation and aspiration,9,Viscous agent removal,9507,9756,10.0
+v292_f10130_L10,292,4,Lens implantation,8,Lens implant setting-up,10130,10379,10.0
+v931_f1645_L10,931,1,Rhexis,3,Rhexis,1645,1894,10.0
+v855_f8171_L10,855,2,Phacoemulsification,5,Phacoemulsificiation,8171,8420,10.0
+v908_f9782_L10,908,3,Irrigation and aspiration,6,Irrigation and aspiration,9782,10031,10.0
+v845_f4925_L10,845,4,Lens implantation,8,Lens implant setting-up,4925,5174,10.0
+v895_f1058_L10,895,1,Rhexis,3,Rhexis,1058,1307,10.0
+v901_f2785_L10,901,2,Phacoemulsification,5,Phacoemulsificiation,2785,3034,10.0
+v853_f6649_L10,853,3,Irrigation and aspiration,9,Viscous agent removal,6649,6898,10.0
+v853_f5846_L10,853,4,Lens implantation,8,Lens implant setting-up,5846,6095,10.0
+v781_f3419_L10,781,1,Rhexis,3,Rhexis,3419,3668,10.0
+v853_f2359_L10,853,2,Phacoemulsification,5,Phacoemulsificiation,2359,2608,10.0
+v887_f5330_L10,887,3,Irrigation and aspiration,6,Irrigation and aspiration,5330,5579,10.0
+v734_f4898_L10,734,4,Lens implantation,8,Lens implant setting-up,4898,5147,10.0
+v891_f1437_L10,891,1,Rhexis,3,Rhexis,1437,1686,10.0
+v771_f2649_L10,771,2,Phacoemulsification,5,Phacoemulsificiation,2649,2898,10.0
+v841_f5870_L10,841,3,Irrigation and aspiration,9,Viscous agent removal,5870,6119,10.0
+v749_f12224_L10,749,4,Lens implantation,8,Lens implant setting-up,12224,12473,10.0
+v786_f2649_L10,786,1,Rhexis,3,Rhexis,2649,2898,10.0
+v294_f4862_L10,294,2,Phacoemulsification,5,Phacoemulsificiation,4862,5111,10.0
+v855_f10107_L10,855,3,Irrigation and aspiration,6,Irrigation and aspiration,10107,10356,10.0
+v909_f15715_L10,909,4,Lens implantation,8,Lens implant setting-up,15715,15964,10.0
+v932_f4905_L10,932,1,Rhexis,3,Rhexis,4905,5154,10.0
+v809_f3370_L10,809,2,Phacoemulsification,5,Phacoemulsificiation,3370,3619,10.0
+v292_f10882_L10,292,3,Irrigation and aspiration,9,Viscous agent removal,10882,11131,10.0
+v269_f8958_L10,269,4,Lens implantation,8,Lens implant setting-up,8958,9207,10.0
+v845_f707_L10,845,1,Rhexis,3,Rhexis,707,956,10.0
+v886_f3881_L10,886,2,Phacoemulsification,5,Phacoemulsificiation,3881,4130,10.0
+v909_f10683_L10,909,3,Irrigation and aspiration,6,Irrigation and aspiration,10683,10932,10.0
+v933_f13050_L10,933,4,Lens implantation,8,Lens implant setting-up,13050,13299,10.0
+v778_f2217_L10,778,1,Rhexis,3,Rhexis,2217,2466,10.0
+v892_f3332_L10,892,2,Phacoemulsification,5,Phacoemulsificiation,3332,3581,10.0
+v827_f23539_L10,827,3,Irrigation and aspiration,9,Viscous agent removal,23539,23788,10.0
+v796_f5535_L10,796,4,Lens implantation,8,Lens implant setting-up,5535,5784,10.0
+v900_f1119_L10,900,1,Rhexis,3,Rhexis,1119,1368,10.0
+v911_f5579_L10,911,2,Phacoemulsification,5,Phacoemulsificiation,5579,5828,10.0
+v749_f9820_L10,749,3,Irrigation and aspiration,6,Irrigation and aspiration,9820,10069,10.0
+v882_f7473_L10,882,4,Lens implantation,8,Lens implant setting-up,7473,7722,10.0
+v911_f2662_L10,911,1,Rhexis,3,Rhexis,2662,2911,10.0
+v269_f3753_L10,269,2,Phacoemulsification,5,Phacoemulsificiation,3753,4002,10.0
+v804_f6262_L10,804,3,Irrigation and aspiration,9,Viscous agent removal,6262,6511,10.0
+v271_f12774_L10,271,4,Lens implantation,8,Lens implant setting-up,12774,13023,10.0
+v356_f1242_L10,356,1,Rhexis,3,Rhexis,1242,1491,10.0
+v829_f5418_L10,829,2,Phacoemulsification,5,Phacoemulsificiation,5418,5667,10.0
+v929_f9126_L10,929,3,Irrigation and aspiration,6,Irrigation and aspiration,9126,9375,10.0
+v781_f23503_L10,781,4,Lens implantation,8,Lens implant setting-up,23503,23752,10.0
+v292_f1020_L10,292,1,Rhexis,3,Rhexis,1020,1269,10.0
+v745_f2078_L10,745,2,Phacoemulsification,5,Phacoemulsificiation,2078,2327,10.0
+v931_f17596_L10,931,3,Irrigation and aspiration,9,Viscous agent removal,17596,17845,10.0
+v887_f6217_L10,887,4,Lens implantation,8,Lens implant setting-up,6217,6466,10.0
+v829_f1360_L10,829,1,Rhexis,3,Rhexis,1360,1609,10.0
+v900_f2312_L10,900,2,Phacoemulsification,5,Phacoemulsificiation,2312,2561,10.0
+v738_f10514_L10,738,3,Irrigation and aspiration,6,Irrigation and aspiration,10514,10763,10.0
+v922_f6735_L10,922,4,Lens implantation,8,Lens implant setting-up,6735,6984,10.0
+v809_f2038_L10,809,1,Rhexis,3,Rhexis,2038,2287,10.0
+v821_f1587_L10,821,2,Phacoemulsification,5,Phacoemulsificiation,1587,1836,10.0
+v280_f10502_L10,280,3,Irrigation and aspiration,9,Viscous agent removal,10502,10751,10.0
+v898_f6136_L10,898,4,Lens implantation,8,Lens implant setting-up,6136,6385,10.0
+v294_f2079_L10,294,1,Rhexis,3,Rhexis,2079,2328,10.0
+v922_f2348_L10,922,2,Phacoemulsification,5,Phacoemulsificiation,2348,2597,10.0
+v764_f12415_L10,764,3,Irrigation and aspiration,6,Irrigation and aspiration,12415,12664,10.0
+v926_f13525_L10,926,4,Lens implantation,8,Lens implant setting-up,13525,13774,10.0
+v797_f1065_L10,797,1,Rhexis,3,Rhexis,1065,1314,10.0
+v749_f7626_L10,749,2,Phacoemulsification,5,Phacoemulsificiation,7626,7875,10.0
+v909_f16885_L10,909,3,Irrigation and aspiration,9,Viscous agent removal,16885,17134,10.0
+v750_f8636_L10,750,4,Lens implantation,8,Lens implant setting-up,8636,8885,10.0
+v804_f578_L10,804,1,Rhexis,3,Rhexis,578,827,10.0
+v880_f3847_L10,880,2,Phacoemulsification,5,Phacoemulsificiation,3847,4096,10.0
+v806_f4109_L10,806,3,Irrigation and aspiration,6,Irrigation and aspiration,4109,4358,10.0
+v929_f10805_L10,929,4,Lens implantation,8,Lens implant setting-up,10805,11054,10.0
+v751_f1149_L10,751,1,Rhexis,3,Rhexis,1149,1398,10.0
+v279_f6488_L10,279,2,Phacoemulsification,5,Phacoemulsificiation,6488,6737,10.0
+v808_f5218_L10,808,3,Irrigation and aspiration,9,Viscous agent removal,5218,5467,10.0
+v906_f12757_L10,906,4,Lens implantation,8,Lens implant setting-up,12757,13006,10.0
