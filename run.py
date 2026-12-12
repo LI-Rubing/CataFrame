@@ -121,6 +121,7 @@ def get_args(argv=None):
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
     p.add_argument("--list_tag", default="", help="which clip list, e.g. n100 (see README)")
     p.add_argument("--model", default="Qwen/Qwen3-VL-2B-Instruct")
+    p.add_argument("--model_revision", default=None, help="pin checkpoint revision")
     p.add_argument("--quant", default="none", choices=["none", "4bit", "8bit"])
     p.add_argument("--batch_size", type=int, default=1)
     p.add_argument("--max_new_tokens", type=int, default=10)
@@ -136,7 +137,7 @@ def get_args(argv=None):
 
 def load_vlm(args):
     from vlm import VLM  # imported late: torch is not needed for --help or resume checks
-    return VLM(args.model, args.quant, args.max_new_tokens)
+    return VLM(args.model, args.quant, args.max_new_tokens, revision=args.model_revision)
 
 
 def run(args, get_vlm=load_vlm):
@@ -155,6 +156,8 @@ def run(args, get_vlm=load_vlm):
     if versions - {PROMPT_VERSION}:
         print(f"WARNING: {out_path} contains prompt versions {versions}, current is "
               f"{PROMPT_VERSION}. Delete/rename the file to start fresh.")
+    if done and {r.get("model_revision") for r in done.values()} != {args.model_revision}:
+        raise SystemExit(f"{out_path} uses another checkpoint revision; choose a fresh results directory")
     n_options = n_scored_options(args.label_set)
     if n_options and any(r.get("probs") is None for r in done.values()):
         raise SystemExit(f"{out_path} was made before class probabilities were saved. Rename or "
@@ -168,7 +171,7 @@ def run(args, get_vlm=load_vlm):
                              f"probabilities, which needs a label set with at most 9 classes "
                              f"(e.g. rel4), not {args.label_set!r}")
         key = selector_key(selector, query, {"model": args.model, "quant": args.quant,
-                                             "prompt_version": PROMPT_VERSION})
+                                             "model_revision": args.model_revision, "prompt_version": PROMPT_VERSION})
         if done and {r.get("selector_key") for r in done.values()} != {key}:
             raise SystemExit(
                 f"{out_path} was made with a different version of selector {args.selector!r} "
@@ -196,7 +199,8 @@ def run(args, get_vlm=load_vlm):
     option_ids = vlm.option_token_ids(n_options) if n_options else None
     base = {"selector": "text_only" if args.text_only else args.selector,
             "k": 0 if args.text_only else args.k, "clip_len_sec": args.clip_len,
-            "model": args.model, "quant": args.quant, "prompt_version": PROMPT_VERSION,
+            "model": args.model, "model_revision": args.model_revision,
+            "quant": args.quant, "prompt_version": PROMPT_VERSION,
             "label_set": args.label_set, "list_tag": args.list_tag, "selector_key": key}
 
     def record(c, raw, probs, latency, idx=None, frame_numbers=None, sel_info=None,

@@ -20,7 +20,18 @@ from . import scorer
 from .base import FrameSelector, check_selection, uses_model
 from .uniform import UniformEndsSelector, UniformSelector
 
+from .appearance import HistCoverageSelector, SharpnessUniformSelector
+from .dinov2 import Dinov2CoverageSelector
+from .dafs_cached import DafsCachedSelector
+from .focus_adapter import FocusBlipAdapter, BlipTopKAdapter
+
 SELECTORS = {
+    "sharpness_uniform": SharpnessUniformSelector,
+    "hist_coverage": HistCoverageSelector,
+    "dinov2_coverage": Dinov2CoverageSelector,
+    "dafs_cached": DafsCachedSelector,
+    "focus_blip_hf": FocusBlipAdapter,
+    "blip_topk_hf": BlipTopKAdapter,
     "uniform": UniformSelector,
     "uniform_ends": UniformEndsSelector,
     # "hist_diff": HistDiffSelector,       # TODO (team): frame_selectors/hist_diff.py

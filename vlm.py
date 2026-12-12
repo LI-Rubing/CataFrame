@@ -17,13 +17,19 @@ def pick_dtype():
 
 
 class VLM:
-    def __init__(self, model_name: str, quant: str = "none", max_new_tokens: int = 10):
+    def __init__(self, model_name: str, quant: str = "none", max_new_tokens: int = 10,
+                 revision: str | None = None):
+        from frame_selectors.focus_adapter import require_remote_cuda
+        require_remote_cuda()
         from transformers import AutoModelForImageTextToText, AutoProcessor
 
+        self.revision = revision
         self.model_name = model_name
         self.max_new_tokens = max_new_tokens
         self.dtype = pick_dtype()
         kwargs = {"dtype": self.dtype}
+        if revision is not None:
+            kwargs["revision"] = revision
         if torch.cuda.is_available():
             # one visible GPU: put everything on it; several: let accelerate split the model
             kwargs["device_map"] = "cuda:0" if torch.cuda.device_count() == 1 else "auto"
@@ -37,7 +43,7 @@ class VLM:
             raise ValueError(f"unknown quant {quant!r}")
 
         t0 = time.time()
-        self.processor = AutoProcessor.from_pretrained(model_name)
+        self.processor = AutoProcessor.from_pretrained(model_name, **({"revision": revision} if revision else {}))
         self.processor.tokenizer.padding_side = "left"  # required for batched generation
         self.model = AutoModelForImageTextToText.from_pretrained(model_name, **kwargs).eval()
         print(f"loaded {model_name} (dtype={self.dtype}, quant={quant}) "

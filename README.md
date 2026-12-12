@@ -3,6 +3,13 @@
 Effect of keyframe selection on zero-shot surgical phase recognition with a small VLM
 (Qwen3-VL-Instruct) on Cataract-101. See `SPEC.md` for the full specification.
 
+## Eight frame selectors (HAPI reproduction)
+
+See [the runnable selector guide](docs/FRAME_SELECTORS.md) for all eight methods,
+pinned dependencies/models, single-method commands and the complete 50-setting benchmark.
+Model execution requires the designated HAPI Linux CUDA host and
+`CATAFRAME_REMOTE_RUN=HAPI`.
+
 ## What is in git and what you must create yourself
 
 | in git (fixed, do not regenerate) | not in git (create locally) |
@@ -21,7 +28,7 @@ fixed clip lists.
 **1. Environment**
 
 ```bash
-pip install -r requirements.txt          # transformers must support Qwen3-VL (>= 4.57)
+pip install -r requirements-selectors.txt # pinned full-selector environment
 pip install bitsandbytes                 # optional, only for --quant 4bit|8bit
 ```
 
@@ -93,7 +100,7 @@ python evaluate.py                        # [8] results/summary.csv + per-file p
 - Debug with `--model Qwen/Qwen3-VL-2B-Instruct` (default), then
   `--model Qwen/Qwen3-VL-8B-Instruct` for the real experiments.
 - `--quant 4bit|8bit` needs `bitsandbytes`. bf16 is used on GPUs with compute capability
-  >= 8 (A100, RTX 30xx/40xx), fp16 otherwise (T4, V100, P100), fp32 on CPU.
+  >= 8, fp16 otherwise. Model execution requires HAPI Linux CUDA; CPU/MPS inference is disabled.
 - `--limit N` runs only the first N clips. The clip lists are ordered round-robin over
   phases, so the first N clips stay phase-balanced.
 - Interrupted runs resume: `run.py` skips `clip_id`s already in the JSONL file.

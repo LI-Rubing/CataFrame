@@ -78,7 +78,7 @@ def plot_clip(path, title, frames, meta, picks):
 def main():
     p = argparse.ArgumentParser(description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("--selectors", nargs="+", default=None, help="default: all registered")
+    p.add_argument("--selectors", nargs="+", default=None, help="default: the four CPU selectors")
     p.add_argument("--ks", type=int, nargs="+", default=[2, 4, 6])
     p.add_argument("--plot_k", type=int, default=4, help="K shown in the pictures; 0 = none")
     p.add_argument("--split", default="val", choices=["val", "test"])
@@ -92,7 +92,7 @@ def main():
     args = parse_args(p)
     cv2.setNumThreads(1)
 
-    names = args.selectors or list(SELECTORS)
+    names = args.selectors or ["uniform", "uniform_ends", "sharpness_uniform", "hist_coverage"]
     unknown = [n for n in names if n not in SELECTORS]
     if unknown:
         raise SystemExit(f"unknown selectors {unknown}; available: {sorted(SELECTORS)}")

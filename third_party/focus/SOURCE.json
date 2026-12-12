@@ -1,0 +1,8 @@
+{
+  "repository": "https://github.com/NUS-HPC-AI-Lab/FOCUS",
+  "commit": "d469757cd89976117467294fd1f177026d1a627d",
+  "files": {
+    "focus.py": "404e266328f051c0377688eac72fe5f24b777f52c008bf1103337b261c34beeb",
+    "README.md": "4e6ea1f5b5b7403778d207f1cc8c539cf405a7a2f8f98dc29cb2b15cae56a055"
+  }
+}

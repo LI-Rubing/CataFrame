@@ -1,0 +1,16 @@
+{
+  "repository": "https://github.com/fengxin-zhxx/DAFS",
+  "commit": "4725cd8875cd8ab63aefc911d0f91eb99bea2c54",
+  "files": {
+    "__init__.py": "d13bfd86e270b76758a2c410e2571343cc1358b27ae16f189accb4ff870f62ae",
+    "registry.py": "3beadbee7e14f7303a4e745c98972253a8b34bf028459c21e95ae9e3cca7e126",
+    "result.py": "b5b261db0b132a809540205bbc5dbb7f79535068921a21d254a4c1dceedde6e0",
+    "selector.py": "00f609c9b0aa9476e66b6838cdeb6777f49e6c19ba6eb90a5be0adf2242cc925",
+    "video.py": "af36082765fea184e1ec46e155410f26f05ff407bb20727df568958fe10513f0",
+    "budget.py": "c41fae8ae90be3428ffe6d6ae68465bbf499a4ce71ef48d7607aac13f72b3ea3",
+    "attention.py": "426b256e7b5e8c7beb73c923fc498180acea2daaf071ab597d3a22d85b6c4d98",
+    "models/__init__.py": "dbcd0879d5cf990f6bcbf5b66dea3e0e6ed5d560a11873aac6e4d99a7bf3894e",
+    "models/qwen.py": "880f1c22b9bb508b4747082e973bbf33082c35330b0003932a2e3dcd461db8ff",
+    "models/qwen_pooling.py": "43bcdf141cf0ce4972b385831a88eb075436493c3c377e78a40de307f887a82d"
+  }
+}
