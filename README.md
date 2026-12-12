@@ -165,6 +165,32 @@ class descriptions or the frame extraction settings change, and `run.py` then re
 file. If a method's settings live outside the instance, or its attributes are not JSON-compatible,
 add a method `cache_parameters()` that returns all settings as a dictionary.
 
+### Methods that ask the model (HypoKFS-style)
+
+A method may ask the VLM itself while it selects frames. Set `uses_model = True` in the class
+and add a `scorer` argument:
+
+```python
+class MySelector:
+    name = "my_method"
+    uses_model = True
+
+    def select(self, frames, k, query=None, scorer=None):
+        probs = scorer.class_probs([[frames[i]] for i in range(0, len(frames), 5)])
+        ...  # probs[j]: the model's probabilities of the 4 classes for that frame alone
+```
+
+- `scorer.class_probs(frame_lists)` takes a list of frame lists and returns, for each, the
+  probabilities of the answer options with the experiment's own prompt for that many frames.
+  It needs a label set with at most 9 classes (`rel4`). It never knows the correct class.
+- Every call is counted. Result records get `select_model_calls` (inputs scored) and
+  `select_model_images` (images in them); `select_sec` includes the model time, so the cost of
+  asking the model shows up in the comparison with cheap methods.
+- Selections depend on the model, so the model name, quantisation and prompt version are part
+  of the selection cache key.
+- `check_selectors.py` gives these methods a fake model (made-up probabilities): it checks the
+  rules but not whether the method works. Try it for real with `run.py --limit 8` on `val`.
+
 The package is called `frame_selectors/` rather than `selectors/` (as in SPEC.md) because a
 top-level `selectors` package shadows Python's standard-library `selectors` module, which
 `subprocess`, torch and transformers import.

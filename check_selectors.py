@@ -9,6 +9,10 @@ valid, that two runs give the same result and that the frames are left unmodifie
   patterns    number of different selections over all clips (1 = same indices for every clip)
 and saves one picture per clip, results/selector_check/{clip_id}_k{K}.png, with the frames
 each selector picked. Exits with status 1 if any check fails.
+
+Selectors that ask the model (uses_model) get a fake model here (FakeScorer in
+frame_selectors/scorer.py): the rules are checked, but their picks and times mean nothing.
+Try them for real with run.py on a few val clips.
 """
 import os
 
@@ -27,23 +31,25 @@ import numpy as np
 import pandas as pd
 
 from common import clips_path, is_cached, parse_args
-from frame_selectors import SELECTORS, check_selection, get_selector
+from frame_selectors import SELECTORS, check_selection, get_selector, uses_model
+from frame_selectors.scorer import FakeScorer
 from prompts import build_query
 from run import load_frames
 
 
-def check_one(selector, again, frames, k, query):
+def check_one(selector, again, frames, k, query, n_classes):
     """Returns (indices, seconds). Raises if the selector breaks a rule of base.py."""
     before = [f.copy() for f in frames]
+    extra = (lambda: {"scorer": FakeScorer(n_classes)}) if uses_model(selector) else dict
     t0 = time.perf_counter()
-    idx = selector.select(frames, k, query=query)
+    idx = selector.select(frames, k, query=query, **extra())
     sec = time.perf_counter() - t0
     idx = check_selection(idx, len(before), k)
     if len(frames) != len(before) or any(
             not np.array_equal(a, b) for a, b in zip(frames, before)):
         raise ValueError("selector modified the frames")
-    idx2 = check_selection(again.select([f.copy() for f in before], k, query=query),
-                           len(before), k)
+    idx2 = check_selection(again.select([f.copy() for f in before], k, query=query,
+                                        **extra()), len(before), k)
     if idx2 != idx:
         raise ValueError(f"not deterministic: {idx} then {idx2}")
     return idx, sec
@@ -118,7 +124,8 @@ def main():
                 if n in errors:
                     break
                 try:
-                    idx, sec = check_one(selector, again, [f.copy() for f in frames], k, query)
+                    idx, sec = check_one(selector, again, [f.copy() for f in frames], k, query,
+                                         len(query))
                 except Exception as e:
                     errors[n] = f"{c.clip_id}, k={k}: {e!r}"
                     break
@@ -137,8 +144,9 @@ def main():
     print(f"{'selector':<20}{'k':>3}{'ms/clip':>10}{'=uniform':>10}{'patterns':>10}")
     for (n, k), s in stats.items():
         if n not in errors:
+            fake = "  (fake model)" if uses_model(selectors[n][0]) else ""
             print(f"{n:<20}{k:>3}{np.mean(s['sec']) * 1000:>10.2f}{np.mean(s['same']):>10.0%}"
-                  f"{len(s['picks']):>10}")
+                  f"{len(s['picks']):>10}{fake}")
     for n, e in errors.items():
         print(f"FAIL {n}: {e}")
     if args.plot_k:

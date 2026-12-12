@@ -77,6 +77,37 @@ class VLM:
             probs = out.logits[0][:, option_ids].float().softmax(-1).tolist()
         return texts, probs
 
+    @torch.inference_mode()
+    def _option_probs(self, conversations, option_ids):
+        inputs = self.processor.apply_chat_template(
+            conversations, tokenize=True, add_generation_prompt=True,
+            return_dict=True, return_tensors="pt", padding=True,
+        ).to(self.model.device)
+        # left padding: the last position predicts the first answer token for every item
+        logits = self.model(**inputs, logits_to_keep=1).logits[:, -1, option_ids]
+        return logits.float().softmax(-1).tolist()
+
+    def option_probs(self, batch, option_ids, batch_size: int = 8):
+        """Probabilities of the answer options for each (images, prompt), one forward pass each.
+
+        The same numbers as `probs` from generate(), without generating any text. Used by frame
+        selectors that ask the model (frame_selectors/scorer.py). Returns (probs, seconds).
+        """
+        convs = [self._messages(ims, p) for ims, p in batch]
+        probs, i, bs, t0 = [], 0, batch_size, time.time()
+        while i < len(convs):
+            try:
+                probs += self._option_probs(convs[i:i + bs], option_ids)
+                i += bs
+            except torch.cuda.OutOfMemoryError:
+                if bs == 1:
+                    raise
+                bs = 1
+                torch.cuda.empty_cache()
+        if torch.cuda.is_available():
+            torch.cuda.synchronize()
+        return probs, time.time() - t0
+
     def generate(self, batch, option_ids=None):
         """batch: list of (images: list[PIL.Image], prompt: str).
 

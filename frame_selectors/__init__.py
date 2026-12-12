@@ -16,7 +16,8 @@ import inspect
 import json
 import sys
 
-from .base import FrameSelector, check_selection
+from . import scorer
+from .base import FrameSelector, check_selection, uses_model
 from .uniform import UniformEndsSelector, UniformSelector
 
 SELECTORS = {
@@ -47,21 +48,33 @@ def _source_files(module_name: str, found: dict) -> dict:
     return found
 
 
-def selector_key(selector: FrameSelector, query: list[str] | None = None) -> str:
+def selector_key(selector: FrameSelector, query: list[str] | None = None,
+                 model: dict | None = None) -> str:
     """Short hash that changes when the selector's code, its settings or the query change.
+
+    For selectors that use the model, `model` (model name, quantisation, prompt version) and
+    the code of scorer.py are part of the key too: their selections depend on the model.
 
     It keeps selections made by an older version of a method from being reused. Call it right
     after get_selector(). Covers the selector's file and the files in frame_selectors/ that it
     imports at the top; code imported from anywhere else is not covered.
     """
+    files = _source_files(type(selector).__module__, {})
+    if uses_model(selector):
+        if model is None:
+            raise ValueError(f"{selector.name} uses the model: pass `model` to selector_key")
+        files[scorer.__name__] = scorer.__file__
+    else:
+        model = None
     source = {}
-    for name, path in _source_files(type(selector).__module__, {}).items():
+    for name, path in files.items():
         with open(path, encoding="utf-8") as f:
             source[name] = f.read()
     parameters = getattr(selector, "cache_parameters", None)
     settings = parameters() if parameters is not None else vars(selector)
     try:
-        blob = json.dumps([source, settings, query], sort_keys=True, allow_nan=False)
+        extra = [model] if model else []  # keeps the keys of other selectors unchanged
+        blob = json.dumps([source, settings, query] + extra, sort_keys=True, allow_nan=False)
     except (TypeError, ValueError) as exc:
         raise ValueError(f"{selector.name}: supply JSON-compatible settings via "
                          "cache_parameters()") from exc

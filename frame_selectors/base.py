@@ -21,8 +21,18 @@ class FrameSelector(Protocol):
 
         A selector sees only the pixels and the query: never labels, the correct phase, or
         the clip's position in the video.
+
+        Methods that ask the VLM (HypoKFS-style) set the class attribute `uses_model = True`
+        and take one more argument, `scorer`: scorer.class_probs(list of frame lists) returns
+        the model's class probabilities for any frames, with the experiment's prompt
+        (frame_selectors/scorer.py). It never knows the correct class either. Its calls are
+        counted and their time is part of the method's selection time.
         """
         ...
+
+
+def uses_model(selector) -> bool:
+    return bool(getattr(selector, "uses_model", False))
 
 
 def check_selection(idx, n_frames: int, k: int) -> list[int]:

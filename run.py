@@ -15,6 +15,9 @@ Each record also stores (label sets with at most 9 classes, e.g. rel4; otherwise
             at the first generated position)
   cf_probs  the same for a content-free input (k grey images, same prompt), used by evaluate.py
             to correct the model's bias towards some classes (Zhao et al., ICML 2021).
+
+Selectors that ask the model while selecting (uses_model, see frame_selectors/scorer.py) also
+store select_model_calls / select_model_images; their select_sec includes that model time.
 """
 import argparse
 import hashlib
@@ -28,7 +31,8 @@ from PIL import Image
 
 from common import (clips_path, fmt_num, frame_dir, is_cached, list_suffix, load_results,
                     model_short, parse_args, seed_everything)
-from frame_selectors import check_selection, get_selector, selector_key
+from frame_selectors import check_selection, get_selector, selector_key, uses_model
+from frame_selectors.scorer import ClassScorer
 from prompts import (PROMPT_VERSION, build_prompt, build_query, build_text_only_prompt,
                      n_scored_options, parse_output)
 
@@ -72,24 +76,39 @@ def load_frames(cache_dir: str, clip_id: str):
     return frames, meta
 
 
-def select_cached(selector, key, cache_dir, clip_id, frames, k, query, frame_cache_id):
-    """Reuse a selection only for the same selector, query and candidate frames."""
+def select_cached(selector, key, cache_dir, clip_id, frames, k, query, frame_cache_id,
+                  scorer=None):
+    """Reuse a selection only for the same selector, query and candidate frames.
+
+    Returns (indices, info): info holds select_sec and, for selectors that use the model,
+    select_model_calls and select_model_images.
+    """
     path = os.path.join(cache_dir, "selections", selector.name, key, f"k{k}", clip_id + ".json")
     if os.path.exists(path):
         with open(path) as f:
             r = json.load(f)
         if r.get("frame_cache_id") == frame_cache_id:
-            return check_selection(r["indices"], len(frames), k), r["select_sec"]
-    t0 = time.perf_counter()
-    idx = selector.select(frames, k, query=query)
-    select_sec = round(time.perf_counter() - t0, 6)
+            info = {n: r.get(n) for n in ("select_sec", "select_model_calls",
+                                          "select_model_images")}
+            return check_selection(r["indices"], len(frames), k), info
+    if uses_model(selector):
+        scorer.reset()
+        t0 = time.perf_counter()
+        idx = selector.select(frames, k, query=query, scorer=scorer)
+        info = {"select_sec": round(time.perf_counter() - t0, 6),
+                "select_model_calls": scorer.calls, "select_model_images": scorer.images}
+    else:
+        t0 = time.perf_counter()
+        idx = selector.select(frames, k, query=query)
+        info = {"select_sec": round(time.perf_counter() - t0, 6),
+                "select_model_calls": None, "select_model_images": None}
     idx = check_selection(idx, len(frames), k)
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = f"{path}.{os.getpid()}.tmp"  # never leave a half-written cache file
     with open(tmp, "w") as f:
-        json.dump({"indices": idx, "select_sec": select_sec, "frame_cache_id": frame_cache_id}, f)
+        json.dump({"indices": idx, **info, "frame_cache_id": frame_cache_id}, f)
     os.replace(tmp, path)
-    return idx, select_sec
+    return idx, info
 
 
 def get_args(argv=None):
@@ -144,7 +163,12 @@ def run(args, get_vlm=load_vlm):
     if not args.text_only:
         selector = get_selector(args.selector)
         query = build_query(args.label_set)
-        key = selector_key(selector, query)
+        if uses_model(selector) and not n_options:
+            raise SystemExit(f"selector {args.selector!r} asks the model for class "
+                             f"probabilities, which needs a label set with at most 9 classes "
+                             f"(e.g. rel4), not {args.label_set!r}")
+        key = selector_key(selector, query, {"model": args.model, "quant": args.quant,
+                                             "prompt_version": PROMPT_VERSION})
         if done and {r.get("selector_key") for r in done.values()} != {key}:
             raise SystemExit(
                 f"{out_path} was made with a different version of selector {args.selector!r} "
@@ -175,8 +199,9 @@ def run(args, get_vlm=load_vlm):
             "model": args.model, "quant": args.quant, "prompt_version": PROMPT_VERSION,
             "label_set": args.label_set, "list_tag": args.list_tag, "selector_key": key}
 
-    def record(c, raw, probs, latency, idx=None, frame_numbers=None, select_sec=None,
+    def record(c, raw, probs, latency, idx=None, frame_numbers=None, sel_info=None,
                frame_cache_id=None, cf_probs=None):
+        sel_info = sel_info or {}
         pred = parse_output(raw, args.label_set)
         return {"clip_id": c.clip_id, "video_id": int(c.video_id), "phase_id": int(c.phase_id),
                 "class_id": int(c.class_id),
@@ -184,7 +209,9 @@ def run(args, get_vlm=load_vlm):
                 "frame_cache_id": frame_cache_id,
                 "raw_output": raw, "pred_class_id": pred, "valid": pred is not None,
                 "probs": probs, "cf_probs": cf_probs,
-                "latency_sec": round(latency, 4), "select_sec": select_sec}
+                "latency_sec": round(latency, 4), "select_sec": sel_info.get("select_sec"),
+                "select_model_calls": sel_info.get("select_model_calls"),
+                "select_model_images": sel_info.get("select_model_images")}
 
     n_written, t_start = 0, time.time()
     end_cut_line(out_path)
@@ -206,6 +233,8 @@ def run(args, get_vlm=load_vlm):
             prompt = build_prompt(args.k, args.label_set)
             rows = list(todo.itertuples(index=False))
             cf_probs = None
+            scorer = (ClassScorer(vlm, args.label_set, option_ids)
+                      if uses_model(selector) else None)
             if option_ids:
                 size = Image.open(os.path.join(frame_dir(args.cache_dir, rows[0].clip_id),
                                                "00000.jpg")).size
@@ -221,7 +250,7 @@ def run(args, get_vlm=load_vlm):
                 for c in chunk:
                     frames, meta = load_frames(args.cache_dir, c.clip_id)
                     idx, sec = select_cached(selector, key, args.cache_dir, c.clip_id, frames,
-                                             args.k, query, meta["frame_cache_id"])
+                                             args.k, query, meta["frame_cache_id"], scorer)
                     sel.append((idx, [meta["frame_numbers"][j] for j in idx], sec,
                                 meta["frame_cache_id"]))
                     batch.append(([Image.fromarray(frames[j]) for j in idx], prompt))
