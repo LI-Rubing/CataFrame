@@ -25,6 +25,7 @@ margin_sec: 1          # cut from both ends of each phase segment (labels are on
 
 # ---- frames ----
 candidate_fps: 5
+phase_candidate_fps: 2   # whole phase segments (--clip_len 0) last up to minutes
 cache_size: 448         # longest side in pixels
 jpeg_quality: 90
 
