@@ -131,9 +131,9 @@ revision cannot be resumed into the same file.
 
 ## Full benchmark (HAPI H20)
 
-Select a GPU with at least 30 GiB free memory. This runs 8 methods x K={2,4,6},
-plus text-only, on both splits of the 10-second setting: **50 settings and 11,600
-prediction records**.
+Select a GPU with at least 30 GiB free memory. This runs 14 methods (counting each
+random seed as one) x K={2,4,6}, plus text-only, on both splits of the 10-second setting:
+**86 settings and 19,952 prediction records**.
 The script enforces Transformers 5.5.4 and a single visible H20.
 
 ```bash
