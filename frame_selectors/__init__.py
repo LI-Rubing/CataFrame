@@ -29,6 +29,8 @@ from .bolt import BoltBlipAdapter
 from .random_select import SEEDS as RANDOM_SEEDS, RandomSelector
 from .motion import MotionSelector
 from .oracle import OracleSelector
+from .hist_diff import HistDiffSelector
+from .bolt_clip import BoltClipSelector
 
 SELECTORS = {
     "sharpness_uniform": SharpnessUniformSelector,
@@ -44,7 +46,8 @@ SELECTORS = {
     "motion_max": functools.partial(MotionSelector, "max"),
     "motion_min": functools.partial(MotionSelector, "min"),
     "oracle": OracleSelector,  # upper bound, sees the true class: analysis only, never ranked
-    # "hist_diff": HistDiffSelector,       # TODO (team): frame_selectors/hist_diff.py
+    "hist_diff": HistDiffSelector,
+    "bolt_clip": BoltClipSelector,
 }
 
 

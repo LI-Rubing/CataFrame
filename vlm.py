@@ -55,6 +55,38 @@ class VLM:
         content.append({"type": "text", "text": prompt})
         return [{"role": "user", "content": content}]
 
+    def _inputs(self, batch):
+        """Model inputs for a batch of (images, prompt) or (images, prompt, seconds).
+
+        With seconds (one per image, from the start of the clip) the images go in as ONE video
+        through Qwen3-VL's video path: the processor writes a timestamp before each temporal
+        patch (2 frames merged; an odd count is padded by repeating the last frame). Without,
+        every image is a separate image (the default of all experiments).
+        """
+        if all(len(b) == 2 for b in batch):
+            convs = [self._messages(ims, p) for ims, p in batch]
+            return self.processor.apply_chat_template(
+                convs, tokenize=True, add_generation_prompt=True,
+                return_dict=True, return_tensors="pt", padding=True)
+        if not all(len(b) == 3 for b in batch):
+            raise ValueError("a batch is either all images or all videos")
+        import numpy as np
+        from transformers.video_utils import VideoMetadata
+        texts, videos, metadata = [], [], []
+        for ims, prompt, seconds in batch:
+            if len(seconds) != len(ims):
+                raise ValueError("one timestamp per frame is needed")
+            conv = [{"role": "user", "content": [{"type": "video"},
+                                                 {"type": "text", "text": prompt}]}]
+            texts.append(self.processor.apply_chat_template(conv, tokenize=False,
+                                                            add_generation_prompt=True))
+            videos.append(np.stack([np.asarray(im.convert("RGB")) for im in ims]))
+            # timestamps = frames_indices / fps, so seconds are stored at 1/100 s resolution
+            metadata.append(VideoMetadata(total_num_frames=len(ims), fps=100.0,
+                                          frames_indices=[int(round(t * 100)) for t in seconds]))
+        return self.processor(text=texts, videos=videos, video_metadata=metadata,
+                              do_sample_frames=False, return_tensors="pt", padding=True)
+
     def option_token_ids(self, n: int) -> list[int]:
         """Token ids of the answers "1".."n"; each must be exactly one token."""
         ids = [self.processor.tokenizer.encode(str(i), add_special_tokens=False)
@@ -64,13 +96,10 @@ class VLM:
         return [t[0] for t in ids]
 
     @torch.inference_mode()
-    def _generate(self, conversations, option_ids=None):
+    def _generate(self, batch, option_ids=None):
         """Returns (texts, probs). probs[i]: softmax over the option tokens at the first
         generated position; None without option_ids."""
-        inputs = self.processor.apply_chat_template(
-            conversations, tokenize=True, add_generation_prompt=True,
-            return_dict=True, return_tensors="pt", padding=True,
-        ).to(self.model.device)
+        inputs = self._inputs(batch).to(self.model.device)
         out = self.model.generate(**inputs, max_new_tokens=self.max_new_tokens,
                                   do_sample=False, temperature=None, top_p=None, top_k=None,
                                   return_dict_in_generate=True,
@@ -84,11 +113,8 @@ class VLM:
         return texts, probs
 
     @torch.inference_mode()
-    def _option_probs(self, conversations, option_ids):
-        inputs = self.processor.apply_chat_template(
-            conversations, tokenize=True, add_generation_prompt=True,
-            return_dict=True, return_tensors="pt", padding=True,
-        ).to(self.model.device)
+    def _option_probs(self, batch, option_ids):
+        inputs = self._inputs(batch).to(self.model.device)
         # left padding: the last position predicts the first answer token for every item
         logits = self.model(**inputs, logits_to_keep=1).logits[:, -1, option_ids]
         return logits.float().softmax(-1).tolist()
@@ -99,7 +125,7 @@ class VLM:
         The same numbers as `probs` from generate(), without generating any text. Used by frame
         selectors that ask the model (frame_selectors/scorer.py). Returns (probs, seconds).
         """
-        convs = [self._messages(ims, p) for ims, p in batch]
+        convs = list(batch)
         probs, i, bs, t0 = [], 0, batch_size, time.time()
         while i < len(convs):
             try:
@@ -115,12 +141,13 @@ class VLM:
         return probs, time.time() - t0
 
     def generate(self, batch, option_ids=None):
-        """batch: list of (images: list[PIL.Image], prompt: str).
+        """batch: list of (images: list[PIL.Image], prompt: str), or of (images, prompt,
+        seconds) to give the images as one video with timestamps (see _inputs).
 
         Returns (outputs, probs, latency_per_item_sec, used_batch_size).
         On CUDA OOM the batch is retried one item at a time.
         """
-        convs = [self._messages(ims, p) for ims, p in batch]
+        convs = list(batch)
         t0 = time.time()
         try:
             outs, probs = self._generate(convs, option_ids)

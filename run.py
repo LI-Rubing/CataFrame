@@ -18,6 +18,17 @@ Each record also stores (label sets with at most 9 classes, e.g. rel4; otherwise
 
 Selectors that ask the model while selecting (uses_model, see frame_selectors/scorer.py) also
 store select_model_calls / select_model_images; their select_sec includes that model time.
+The oracle also stores select_details: whether any single scored frame alone is classified
+correctly, and the highest probability of the true class.
+
+Two variants of the input (experiment 1, reference rows; the selected frames are unchanged):
+  --position_hint  the prompt says where the clip lies in the surgery ("covers 31% to 56%"),
+                   H5 of the plan. Also works with --text_only (position alone, no frames).
+  --as_video       the K frames go in as one video with timestamps (seconds from the start of
+                   the clip) through Qwen3-VL's video path, instead of K separate images.
+The selector is stored as e.g. "uniform+pos" / "uniform+video" and the file is named
+uniform-pos_k4_... / uniform-video_k4_...; their grey-image calibration is computed per clip,
+because the prompt (or the timestamps) differ between clips.
 """
 import argparse
 import hashlib
@@ -38,12 +49,19 @@ from prompts import (QUESTIONS, build_prompt, build_query, build_text_only_promp
                      n_scored_options, parse_output)
 
 
+def variant(args) -> str:
+    """'' for the default input, else '+pos', '+video' or '+pos+video'."""
+    return (("+pos" if getattr(args, "position_hint", False) else "")
+            + ("+video" if getattr(args, "as_video", False) else ""))
+
+
 def result_path(args) -> str:
     L = len_tag(args.clip_len)
     ms = model_short(args.model, args.quant)
     sx = list_suffix(args.label_set, args.list_tag)
-    name = (f"textonly_len{L}{sx}_{ms}" if args.text_only
-            else f"{args.selector}_k{args.k}_len{L}{sx}_{ms}")
+    vt = variant(args).replace("+", "-")
+    name = (f"textonly{vt}_len{L}{sx}_{ms}" if args.text_only
+            else f"{args.selector}{vt}_k{args.k}_len{L}{sx}_{ms}")
     return os.path.join(args.results_dir, args.split, name + ".jsonl")
 
 
@@ -93,7 +111,7 @@ def select_cached(selector, key, cache_dir, clip_id, frames, k, query, frame_cac
             r = json.load(f)
         if r.get("frame_cache_id") == frame_cache_id:
             info = {n: r.get(n) for n in ("select_sec", "select_model_calls",
-                                          "select_model_images")}
+                                          "select_model_images", "select_details")}
             return check_selection(r["indices"], len(frames), k), info
     if uses_model(selector):
         scorer.reset()
@@ -102,6 +120,10 @@ def select_cached(selector, key, cache_dir, clip_id, frames, k, query, frame_cac
         idx = selector.select(frames, k, query=query, scorer=scorer, **extra)
         info = {"select_sec": round(time.perf_counter() - t0, 6),
                 "select_model_calls": scorer.calls, "select_model_images": scorer.images}
+        details = getattr(selector, "last_details", None)
+        if details and "any_correct" in details:  # the oracle's bottleneck check
+            info["select_details"] = {"any_correct": details["any_correct"],
+                                      "max_true_prob": max(details["true_probs"])}
     else:
         t0 = time.perf_counter()
         idx = selector.select(frames, k, query=query)
@@ -134,6 +156,10 @@ def get_args(argv=None):
     p.add_argument("--limit", type=int, default=None, help="only the first N clips")
     p.add_argument("--text_only", action="store_true",
                    help="no images; the model is called once and its answer used for all clips")
+    p.add_argument("--position_hint", action="store_true",
+                   help="tell the model where the clip lies in the surgery (H5; see above)")
+    p.add_argument("--as_video", action="store_true",
+                   help="give the K frames as one video with timestamps (see above)")
     p.add_argument("--meta_dir", default="meta")
     p.add_argument("--cache_dir", default="cache")
     p.add_argument("--results_dir", default="results")
@@ -165,7 +191,14 @@ def run(args, get_vlm=load_vlm):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     done = load_results(out_path)
     versions = {r.get("prompt_version") for r in done.values()}
-    pv = prompt_version(question)
+    pv = prompt_version(question, args.position_hint)
+    if args.as_video and args.text_only:
+        raise SystemExit("--as_video needs frames; it cannot be combined with --text_only")
+    videos = pd.read_csv(os.path.join(args.meta_dir, "videos.csv")).set_index("video_id")
+
+    def position(c):
+        n = int(videos.loc[int(c.video_id), "n_frames"])
+        return (int(c.start_frame) / n, (int(c.end_frame) + 1) / n)
     if versions - {pv}:
         print(f"WARNING: {out_path} contains prompt versions {versions}, current is "
               f"{pv}. Delete/rename the file to start fresh.")
@@ -210,7 +243,8 @@ def run(args, get_vlm=load_vlm):
 
     vlm = get_vlm(args)
     option_ids = vlm.option_token_ids(n_options) if n_options else None
-    base = {"selector": "text_only" if args.text_only else args.selector,
+    base = {"selector": ("text_only" if args.text_only else args.selector) + variant(args),
+            "as_video": bool(args.as_video), "position_hint": bool(args.position_hint),
             "k": 0 if args.text_only else args.k, "clip_len_sec": args.clip_len,
             "model": args.model, "model_revision": args.model_revision,
             "quant": args.quant, "prompt_version": pv,
@@ -228,7 +262,8 @@ def run(args, get_vlm=load_vlm):
                 "probs": probs, "cf_probs": cf_probs,
                 "latency_sec": round(latency, 4), "select_sec": sel_info.get("select_sec"),
                 "select_model_calls": sel_info.get("select_model_calls"),
-                "select_model_images": sel_info.get("select_model_images")}
+                "select_model_images": sel_info.get("select_model_images"),
+                "select_details": sel_info.get("select_details")}
 
     n_written, t_start = 0, time.time()
     end_cut_line(out_path)
@@ -239,7 +274,16 @@ def run(args, get_vlm=load_vlm):
             fout.flush()
             n_written += 1
 
-        if args.text_only:
+        if args.text_only and args.position_hint:
+            # the position differs between clips -> one call per clip
+            for i, c in enumerate(todo.itertuples(index=False), 1):
+                outs, probs, latency, _ = vlm.generate(
+                    [([], build_text_only_prompt(args.label_set, question, position(c)))],
+                    option_ids)
+                write(record(c, outs[0], probs[0], latency))
+                print(f"\r  {i}/{len(todo)}", end="", flush=True)
+            print()
+        elif args.text_only:
             # identical input for every clip -> one call, same answer for all clips
             outs, probs, latency, _ = vlm.generate(
                 [([], build_text_only_prompt(args.label_set, question))], option_ids)
@@ -248,17 +292,27 @@ def run(args, get_vlm=load_vlm):
                 write(record(c, outs[0], probs[0], latency))
         else:
             prompt = build_prompt(args.k, args.label_set, question)
+            per_clip = args.position_hint or args.as_video  # input differs between clips
             rows = list(todo.itertuples(index=False))
             cf_probs = None
             scorer = (ClassScorer(vlm, args.label_set, option_ids, question=question)
                       if uses_model(selector) else None)
-            if option_ids:
-                size = Image.open(os.path.join(frame_dir(args.cache_dir, rows[0].clip_id),
-                                               "00000.jpg")).size
-                grey = [Image.new("RGB", size, (128, 128, 128))] * args.k
+            size = Image.open(os.path.join(frame_dir(args.cache_dir, rows[0].clip_id),
+                                           "00000.jpg")).size
+            grey = [Image.new("RGB", size, (128, 128, 128))] * args.k
+            if option_ids and not per_clip:
                 cf_probs = vlm.generate([(grey, prompt)], option_ids)[1][0]
                 print("  content-free probabilities: "
                       + " ".join(f"{i}:{q:.3f}" for i, q in enumerate(cf_probs, 1)))
+
+            def model_input(c, images, frame_numbers):
+                text = (build_prompt(args.k, args.label_set, question, position(c))
+                        if args.position_hint else prompt)
+                if not args.as_video:
+                    return (images, text)
+                fps = float(videos.loc[int(c.video_id), "fps"])
+                return (images, text, [(f - int(c.start_frame)) / fps for f in frame_numbers])
+
             ids = class_ids(args.label_set)
             bs = args.batch_size
             i = 0
@@ -270,14 +324,18 @@ def run(args, get_vlm=load_vlm):
                     idx, sec = select_cached(selector, key, args.cache_dir, c.clip_id, frames,
                                              args.k, query, meta["frame_cache_id"], scorer,
                                              label=ids.index(int(c.class_id)))
-                    sel.append((idx, [meta["frame_numbers"][j] for j in idx], sec,
-                                meta["frame_cache_id"]))
-                    batch.append(([Image.fromarray(frames[j]) for j in idx], prompt))
+                    fn = [meta["frame_numbers"][j] for j in idx]
+                    sel.append((idx, fn, sec, meta["frame_cache_id"]))
+                    batch.append(model_input(c, [Image.fromarray(frames[j]) for j in idx], fn))
                 outs, probs, latency, used_bs = vlm.generate(batch, option_ids)
                 if used_bs < bs:
                     bs = used_bs  # stay at the smaller batch size after an OOM
-                for c, raw, pr, (idx, fn, sec, frame_id) in zip(chunk, outs, probs, sel):
-                    write(record(c, raw, pr, latency, idx, fn, sec, frame_id, cf_probs))
+                cfs = [cf_probs] * len(chunk)
+                if option_ids and per_clip:  # same prompt / timestamps, grey frames
+                    cfs = vlm.generate([model_input(c, grey, fn) for c, (_, fn, _, _)
+                                        in zip(chunk, sel)], option_ids)[1]
+                for c, raw, pr, (idx, fn, sec, frame_id), cf in zip(chunk, outs, probs, sel, cfs):
+                    write(record(c, raw, pr, latency, idx, fn, sec, frame_id, cf))
                 i += len(chunk)
                 el = time.time() - t_start
                 print(f"\r  {i}/{len(rows)}  last={outs[-1]!r:<8} {el / i:.2f}s/clip (wall)",

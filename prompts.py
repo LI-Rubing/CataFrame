@@ -88,9 +88,20 @@ QUESTIONS = {
 }
 
 
-def prompt_version(question: str = "single") -> str:
-    """PROMPT_VERSION, plus the question when it is not the default one (stored in results)."""
-    return PROMPT_VERSION if question == "single" else f"{PROMPT_VERSION}+{question}"
+def prompt_version(question: str = "single", position: bool = False) -> str:
+    """PROMPT_VERSION, plus the question when it is not the default one and "+pos" with the
+    position hint (stored in results)."""
+    v = PROMPT_VERSION if question == "single" else f"{PROMPT_VERSION}+{question}"
+    return v + "+pos" if position else v
+
+
+def position_sentence(position) -> str:
+    """Where the clip lies in the whole surgery (experiment plan, H5: temporal context).
+
+    position = (start, end) as fractions of the video's length. Rounded to whole percent.
+    """
+    a, b = (int(round(100 * x)) for x in position)
+    return f"This part covers {a}% to {b}% of the whole surgery, from its start to its end.\n"
 
 
 def _body(label_set: str, question: str = "single") -> str:
@@ -100,14 +111,18 @@ def _body(label_set: str, question: str = "single") -> str:
             f"phases:\n\n{opts}\n\nAnswer with the phase number only.")
 
 
-def build_prompt(k: int, label_set: str = "all10", question: str = "single") -> str:
+def build_prompt(k: int, label_set: str = "all10", question: str = "single",
+                 position=None) -> str:
+    where = position_sentence(position) if position is not None else ""
     return (f"You are given {k} frames, in temporal order, from {QUESTIONS[question][0]} of a "
-            f"cataract surgery video.\n{_body(label_set, question)}")
+            f"cataract surgery video.\n{where}{_body(label_set, question)}")
 
 
-def build_text_only_prompt(label_set: str = "all10", question: str = "single") -> str:
+def build_text_only_prompt(label_set: str = "all10", question: str = "single",
+                           position=None) -> str:
+    where = position_sentence(position) if position is not None else ""
     return (f"This is {QUESTIONS[question][0]} of a cataract surgery video.\n"
-            f"{_body(label_set, question)}")
+            f"{where}{_body(label_set, question)}")
 
 
 def build_query(label_set: str = "all10") -> list[str]:

@@ -1,0 +1,483 @@
+clip_id,video_id,class_id,class_name,phase_id,phase_name,start_frame,end_frame,clip_len_sec,duration_sec,target_start_frame,target_end_frame,target_share,question
+v911_f2387_Lphase_c0,911,1,Rhexis,3,Rhexis,2387,3439,0.0,42.12,2387,3439,1.0,majority
+v269_f3478_Lphase_c0,269,2,Phacoemulsification,5,Phacoemulsificiation,3478,6863,0.0,135.44,3478,6863,1.0,majority
+v294_f9603_Lphase_c0,294,3,Irrigation and aspiration,6,Irrigation and aspiration,9603,12805,0.0,128.12,9603,12805,1.0,majority
+v271_f12749_Lphase_c0,271,4,Lens implantation,8,Lens implant setting-up,12749,13620,0.0,34.88,12749,13620,1.0,majority
+v808_f475_Lphase_c0,808,1,Rhexis,3,Rhexis,475,1000,0.0,21.04,475,1000,1.0,majority
+v829_f3143_Lphase_c0,829,2,Phacoemulsification,5,Phacoemulsificiation,3143,8876,0.0,229.36,3143,8876,1.0,majority
+v807_f6545_Lphase_c0,807,3,Irrigation and aspiration,9,Viscous agent removal,6545,7676,0.0,45.28,6545,7676,1.0,majority
+v781_f22728_Lphase_c0,781,4,Lens implantation,8,Lens implant setting-up,22728,23878,0.0,46.04,22728,23878,1.0,majority
+v356_f967_Lphase_c0,356,1,Rhexis,3,Rhexis,967,1562,0.0,23.84,967,1562,1.0,majority
+v745_f1303_Lphase_c0,745,2,Phacoemulsification,5,Phacoemulsificiation,1303,5672,0.0,174.8,1303,5672,1.0,majority
+v891_f5977_Lphase_c0,891,3,Irrigation and aspiration,6,Irrigation and aspiration,5977,7441,0.0,58.6,5977,7441,1.0,majority
+v887_f6192_Lphase_c0,887,4,Lens implantation,8,Lens implant setting-up,6192,6818,0.0,25.08,6192,6818,1.0,majority
+v292_f995_Lphase_c0,292,1,Rhexis,3,Rhexis,995,1975,0.0,39.24,995,1975,1.0,majority
+v900_f2287_Lphase_c0,900,2,Phacoemulsification,5,Phacoemulsificiation,2287,4259,0.0,78.92,2287,4259,1.0,majority
+v908_f12970_Lphase_c0,908,3,Irrigation and aspiration,9,Viscous agent removal,12970,14882,0.0,76.52,12970,14882,1.0,majority
+v922_f6460_Lphase_c0,922,4,Lens implantation,8,Lens implant setting-up,6460,8342,0.0,75.32,6460,8342,1.0,majority
+v829_f585_Lphase_c0,829,1,Rhexis,3,Rhexis,585,2090,0.0,60.24,585,2090,1.0,majority
+v821_f1562_Lphase_c0,821,2,Phacoemulsification,5,Phacoemulsificiation,1562,3277,0.0,68.64,1562,3277,1.0,majority
+v850_f3049_Lphase_c0,850,3,Irrigation and aspiration,6,Irrigation and aspiration,3049,4158,0.0,44.4,3049,4158,1.0,majority
+v770_f4622_Lphase_c0,770,4,Lens implantation,8,Lens implant setting-up,4622,4980,0.0,14.36,4622,4980,1.0,majority
+v809_f1763_Lphase_c0,809,1,Rhexis,3,Rhexis,1763,2331,0.0,22.76,1763,2331,1.0,majority
+v922_f2073_Lphase_c0,922,2,Phacoemulsification,5,Phacoemulsificiation,2073,4850,0.0,111.12,2073,4850,1.0,majority
+v887_f6819_Lphase_c0,887,3,Irrigation and aspiration,9,Viscous agent removal,6819,7854,0.0,41.44,6819,7854,1.0,majority
+v898_f6111_Lphase_c0,898,4,Lens implantation,8,Lens implant setting-up,6111,6840,0.0,29.2,6111,6840,1.0,majority
+v294_f1304_Lphase_c0,294,1,Rhexis,3,Rhexis,1304,2390,0.0,43.48,1304,2390,1.0,majority
+v749_f5601_Lphase_c0,749,2,Phacoemulsification,5,Phacoemulsificiation,5601,8794,0.0,127.76,5601,8794,1.0,majority
+v750_f6809_Lphase_c0,750,3,Irrigation and aspiration,6,Irrigation and aspiration,6809,8005,0.0,47.88,6809,8005,1.0,majority
+v809_f6617_Lphase_c0,809,4,Lens implantation,8,Lens implant setting-up,6617,7031,0.0,16.6,6617,7031,1.0,majority
+v797_f790_Lphase_c0,797,1,Rhexis,3,Rhexis,790,1559,0.0,30.8,790,1559,1.0,majority
+v880_f2822_Lphase_c0,880,2,Phacoemulsification,5,Phacoemulsificiation,2822,4991,0.0,86.8,2822,4991,1.0,majority
+v871_f7894_Lphase_c0,871,3,Irrigation and aspiration,9,Viscous agent removal,7894,8563,0.0,26.8,7894,8563,1.0,majority
+v926_f13500_Lphase_c0,926,4,Lens implantation,8,Lens implant setting-up,13500,14387,0.0,35.52,13500,14387,1.0,majority
+v849_f1001_Lphase_c0,849,1,Rhexis,3,Rhexis,1001,1482,0.0,19.28,1001,1482,1.0,majority
+v279_f2463_Lphase_c0,279,2,Phacoemulsification,5,Phacoemulsificiation,2463,6939,0.0,179.08,2463,6939,1.0,majority
+v768_f4990_Lphase_c0,768,3,Irrigation and aspiration,6,Irrigation and aspiration,4990,5781,0.0,31.68,4990,5781,1.0,majority
+v750_f8611_Lphase_c0,750,4,Lens implantation,8,Lens implant setting-up,8611,9280,0.0,26.8,8611,9280,1.0,majority
+v804_f553_Lphase_c0,804,1,Rhexis,3,Rhexis,553,1136,0.0,23.36,553,1136,1.0,majority
+v933_f6705_Lphase_c0,933,2,Phacoemulsification,5,Phacoemulsificiation,6705,10323,0.0,144.76,6705,10323,1.0,majority
+v907_f18663_Lphase_c0,907,3,Irrigation and aspiration,9,Viscous agent removal,18663,22382,0.0,148.8,18663,22382,1.0,majority
+v929_f10780_Lphase_c0,929,4,Lens implantation,8,Lens implant setting-up,10780,11361,0.0,23.28,10780,11361,1.0,majority
+v751_f874_Lphase_c0,751,1,Rhexis,3,Rhexis,874,1855,0.0,39.28,874,1855,1.0,majority
+v834_f1425_Lphase_c0,834,2,Phacoemulsification,5,Phacoemulsificiation,1425,3380,0.0,78.24,1425,3380,1.0,majority
+v269_f6864_Lphase_c0,269,3,Irrigation and aspiration,6,Irrigation and aspiration,6864,7726,0.0,34.52,6864,7726,1.0,majority
+v906_f12482_Lphase_c0,906,4,Lens implantation,8,Lens implant setting-up,12482,13139,0.0,26.32,12482,13139,1.0,majority
+v855_f1731_Lphase_c0,855,1,Rhexis,3,Rhexis,1731,3758,0.0,81.12,1731,3758,1.0,majority
+v907_f4401_Lphase_c0,907,2,Phacoemulsification,5,Phacoemulsificiation,4401,10494,0.0,243.76,4401,10494,1.0,majority
+v929_f11362_Lphase_c0,929,3,Irrigation and aspiration,9,Viscous agent removal,11362,13268,0.0,76.28,11362,13268,1.0,majority
+v901_f5299_Lphase_c0,901,4,Lens implantation,8,Lens implant setting-up,5299,5764,0.0,18.64,5299,5764,1.0,majority
+v750_f1901_Lphase_c0,750,1,Rhexis,3,Rhexis,1901,2700,0.0,32.0,1901,2700,1.0,majority
+v891_f3073_Lphase_c0,891,2,Phacoemulsification,5,Phacoemulsificiation,3073,5976,0.0,116.16,3073,5976,1.0,majority
+v745_f5673_Lphase_c0,745,3,Irrigation and aspiration,6,Irrigation and aspiration,5673,8213,0.0,101.64,5673,8213,1.0,majority
+v841_f5021_Lphase_c0,841,4,Lens implantation,8,Lens implant setting-up,5021,5344,0.0,12.96,5021,5344,1.0,majority
+v817_f516_Lphase_c0,817,1,Rhexis,3,Rhexis,516,1136,0.0,24.84,516,1136,1.0,majority
+v768_f2170_Lphase_c0,768,2,Phacoemulsification,5,Phacoemulsificiation,2170,4989,0.0,112.8,2170,4989,1.0,majority
+v806_f5835_Lphase_c0,806,3,Irrigation and aspiration,9,Viscous agent removal,5835,6838,0.0,40.16,5835,6838,1.0,majority
+v911_f12225_Lphase_c0,911,4,Lens implantation,8,Lens implant setting-up,12225,13004,0.0,31.2,12225,13004,1.0,majority
+v853_f558_Lphase_c0,853,1,Rhexis,3,Rhexis,558,1074,0.0,20.68,558,1074,1.0,majority
+v857_f2520_Lphase_c0,857,2,Phacoemulsification,5,Phacoemulsificiation,2520,5750,0.0,129.24,2520,5750,1.0,majority
+v278_f8329_Lphase_c0,278,3,Irrigation and aspiration,6,Irrigation and aspiration,8329,9257,0.0,37.16,8329,9257,1.0,majority
+v778_f18234_Lphase_c0,778,4,Lens implantation,8,Lens implant setting-up,18234,18910,0.0,27.08,18234,18910,1.0,majority
+v928_f1060_Lphase_c0,928,1,Rhexis,3,Rhexis,1060,3456,0.0,95.88,1060,3456,1.0,majority
+v899_f1932_Lphase_c0,899,2,Phacoemulsification,5,Phacoemulsificiation,1932,4964,0.0,121.32,1932,4964,1.0,majority
+v932_f17267_Lphase_c0,932,3,Irrigation and aspiration,9,Viscous agent removal,17267,20224,0.0,118.32,17267,20224,1.0,majority
+v840_f5212_Lphase_c0,840,4,Lens implantation,8,Lens implant setting-up,5212,5699,0.0,19.52,5212,5699,1.0,majority
+v770_f482_Lphase_c0,770,1,Rhexis,3,Rhexis,482,1189,0.0,28.32,482,1189,1.0,majority
+v909_f13036_Lphase_c0,909,2,Phacoemulsification,5,Phacoemulsificiation,13036,14266,0.0,49.24,13036,14266,1.0,majority
+v890_f6208_Lphase_c0,890,3,Irrigation and aspiration,6,Irrigation and aspiration,6208,7378,0.0,46.84,6208,7378,1.0,majority
+v849_f5588_Lphase_c0,849,4,Lens implantation,8,Lens implant setting-up,5588,5956,0.0,14.76,5588,5956,1.0,majority
+v354_f1358_Lphase_c0,354,1,Rhexis,3,Rhexis,1358,2043,0.0,27.44,1358,2043,1.0,majority
+v868_f2564_Lphase_c0,868,2,Phacoemulsification,5,Phacoemulsificiation,2564,5140,0.0,103.08,2564,5140,1.0,majority
+v271_f13621_Lphase_c0,271,3,Irrigation and aspiration,9,Viscous agent removal,13621,15492,0.0,74.88,13621,15492,1.0,majority
+v828_f14378_Lphase_c0,828,4,Lens implantation,8,Lens implant setting-up,14378,15116,0.0,29.56,14378,15116,1.0,majority
+v865_f990_Lphase_c0,865,1,Rhexis,3,Rhexis,990,1535,0.0,21.84,990,1535,1.0,majority
+v926_f3985_Lphase_c0,926,2,Phacoemulsification,5,Phacoemulsificiation,3985,10337,0.0,254.12,3985,10337,1.0,majority
+v778_f13762_Lphase_c0,778,3,Irrigation and aspiration,6,Irrigation and aspiration,13762,17187,0.0,137.04,13762,17187,1.0,majority
+v825_f14060_Lphase_c0,825,4,Lens implantation,8,Lens implant setting-up,14060,14798,0.0,29.56,14060,14798,1.0,majority
+v861_f1144_Lphase_c0,861,1,Rhexis,3,Rhexis,1144,2241,0.0,43.92,1144,2241,1.0,majority
+v280_f2935_Lphase_c0,280,2,Phacoemulsification,5,Phacoemulsificiation,2935,7260,0.0,173.04,2935,7260,1.0,majority
+v734_f5255_Lphase_c0,734,3,Irrigation and aspiration,9,Viscous agent removal,5255,6280,0.0,41.04,5255,6280,1.0,majority
+v884_f5963_Lphase_c0,884,4,Lens implantation,8,Lens implant setting-up,5963,6603,0.0,25.64,5963,6603,1.0,majority
+v863_f687_Lphase_c0,863,1,Rhexis,3,Rhexis,687,1385,0.0,27.96,687,1385,1.0,majority
+v840_f1412_Lphase_c0,840,2,Phacoemulsification,5,Phacoemulsificiation,1412,3527,0.0,84.64,1412,3527,1.0,majority
+v880_f4992_Lphase_c0,880,3,Irrigation and aspiration,6,Irrigation and aspiration,4992,5883,0.0,35.68,4992,5883,1.0,majority
+v784_f19560_Lphase_c0,784,4,Lens implantation,8,Lens implant setting-up,19560,20464,0.0,36.2,19560,20464,1.0,majority
+v799_f1121_Lphase_c0,799,1,Rhexis,3,Rhexis,1121,2197,0.0,43.08,1121,2197,1.0,majority
+v738_f3910_Lphase_c0,738,2,Phacoemulsification,5,Phacoemulsificiation,3910,10064,0.0,246.2,3910,10064,1.0,majority
+v760_f13477_Lphase_c0,760,3,Irrigation and aspiration,9,Viscous agent removal,13477,15831,0.0,94.2,13477,15831,1.0,majority
+v880_f6548_Lphase_c0,880,4,Lens implantation,8,Lens implant setting-up,6548,7062,0.0,20.6,6548,7062,1.0,majority
+v801_f868_Lphase_c0,801,1,Rhexis,3,Rhexis,868,1534,0.0,26.68,868,1534,1.0,majority
+v849_f2015_Lphase_c0,849,2,Phacoemulsification,5,Phacoemulsificiation,2015,3737,0.0,68.92,2015,3737,1.0,majority
+v801_f6579_Lphase_c0,801,3,Irrigation and aspiration,6,Irrigation and aspiration,6579,8130,0.0,62.08,6579,8130,1.0,majority
+v889_f7408_Lphase_c0,889,4,Lens implantation,8,Lens implant setting-up,7408,8304,0.0,35.88,7408,8304,1.0,majority
+v868_f918_Lphase_c0,868,1,Rhexis,3,Rhexis,918,1732,0.0,32.6,918,1732,1.0,majority
+v786_f4967_Lphase_c0,786,2,Phacoemulsification,5,Phacoemulsificiation,4967,9793,0.0,193.08,4967,9793,1.0,majority
+v279_f12196_Lphase_c0,279,3,Irrigation and aspiration,9,Viscous agent removal,12196,13905,0.0,68.4,12196,13905,1.0,majority
+v771_f6653_Lphase_c0,771,4,Lens implantation,8,Lens implant setting-up,6653,7382,0.0,29.2,6653,7382,1.0,majority
+v902_f898_Lphase_c0,902,1,Rhexis,3,Rhexis,898,1695,0.0,31.92,898,1695,1.0,majority
+v751_f2359_Lphase_c0,751,2,Phacoemulsification,5,Phacoemulsificiation,2359,3862,0.0,60.16,2359,3862,1.0,majority
+v925_f14553_Lphase_c0,925,3,Irrigation and aspiration,6,Irrigation and aspiration,14553,15853,0.0,52.04,14553,15853,1.0,majority
+v835_f4211_Lphase_c0,835,4,Lens implantation,8,Lens implant setting-up,4211,4555,0.0,13.8,4211,4555,1.0,majority
+v784_f1446_Lphase_c0,784,1,Rhexis,3,Rhexis,1446,3798,0.0,94.12,1446,3798,1.0,majority
+v270_f3543_Lphase_c0,270,2,Phacoemulsification,5,Phacoemulsificiation,3543,12677,0.0,365.4,3543,12677,1.0,majority
+v821_f5298_Lphase_c0,821,3,Irrigation and aspiration,9,Viscous agent removal,5298,6513,0.0,48.64,5298,6513,1.0,majority
+v850_f5095_Lphase_c0,850,4,Lens implantation,8,Lens implant setting-up,5095,5631,0.0,21.48,5095,5631,1.0,majority
+v892_f639_Lphase_c0,892,1,Rhexis,3,Rhexis,639,1249,0.0,24.44,639,1249,1.0,majority
+v884_f2127_Lphase_c0,884,2,Phacoemulsification,5,Phacoemulsificiation,2127,4547,0.0,96.84,2127,4547,1.0,majority
+v867_f4940_Lphase_c0,867,3,Irrigation and aspiration,6,Irrigation and aspiration,4940,6342,0.0,56.12,4940,6342,1.0,majority
+v886_f7544_Lphase_c0,886,4,Lens implantation,8,Lens implant setting-up,7544,8033,0.0,19.6,7544,8033,1.0,majority
+v785_f1733_Lphase_c0,785,1,Rhexis,3,Rhexis,1733,3700,0.0,78.72,1733,3700,1.0,majority
+v906_f3036_Lphase_c0,906,2,Phacoemulsification,5,Phacoemulsificiation,3036,8681,0.0,225.84,3036,8681,1.0,majority
+v895_f6808_Lphase_c0,895,3,Irrigation and aspiration,9,Viscous agent removal,6808,7926,0.0,44.76,6808,7926,1.0,majority
+v278_f9918_Lphase_c0,278,4,Lens implantation,8,Lens implant setting-up,9918,10742,0.0,33.0,9918,10742,1.0,majority
+v278_f1664_Lphase_c0,278,1,Rhexis,3,Rhexis,1664,3102,0.0,57.56,1664,3102,1.0,majority
+v784_f4814_Lphase_c0,784,2,Phacoemulsification,5,Phacoemulsificiation,4814,10720,0.0,236.28,4814,10720,1.0,majority
+v882_f5835_Lphase_c0,882,3,Irrigation and aspiration,6,Irrigation and aspiration,5835,6828,0.0,39.76,5835,6828,1.0,majority
+v785_f17742_Lphase_c0,785,4,Lens implantation,8,Lens implant setting-up,17742,18460,0.0,28.76,17742,18460,1.0,majority
+v806_f369_Lphase_c0,806,1,Rhexis,3,Rhexis,369,1462,0.0,43.76,369,1462,1.0,majority
+v908_f3022_Lphase_c0,908,2,Phacoemulsification,5,Phacoemulsificiation,3022,8506,0.0,219.4,3022,8506,1.0,majority
+v899_f7194_Lphase_c0,899,3,Irrigation and aspiration,9,Viscous agent removal,7194,8260,0.0,42.68,7194,8260,1.0,majority
+v871_f7398_Lphase_c0,871,4,Lens implantation,8,Lens implant setting-up,7398,7893,0.0,19.84,7398,7893,1.0,majority
+v880_f1319_Lphase_c0,880,1,Rhexis,3,Rhexis,1319,1999,0.0,27.24,1319,1999,1.0,majority
+v850_f1487_Lphase_c0,850,2,Phacoemulsification,5,Phacoemulsificiation,1487,3048,0.0,62.48,1487,3048,1.0,majority
+v356_f4237_Lphase_c0,356,3,Irrigation and aspiration,6,Irrigation and aspiration,4237,5070,0.0,33.36,4237,5070,1.0,majority
+v788_f10506_Lphase_c0,788,4,Lens implantation,8,Lens implant setting-up,10506,11335,0.0,33.2,10506,11335,1.0,majority
+v835_f788_Lphase_c0,835,1,Rhexis,3,Rhexis,788,1316,0.0,21.16,788,1316,1.0,majority
+v863_f1874_Lphase_c0,863,2,Phacoemulsification,5,Phacoemulsificiation,1874,4564,0.0,107.64,1874,4564,1.0,majority
+v898_f6841_Lphase_c0,898,3,Irrigation and aspiration,9,Viscous agent removal,6841,7423,0.0,23.32,6841,7423,1.0,majority
+v354_f8496_Lphase_c0,354,4,Lens implantation,8,Lens implant setting-up,8496,8943,0.0,17.92,8496,8943,1.0,majority
+v802_f965_Lphase_c0,802,1,Rhexis,3,Rhexis,965,1470,0.0,20.24,965,1470,1.0,majority
+v801_f1978_Lphase_c0,801,2,Phacoemulsification,5,Phacoemulsificiation,1978,6578,0.0,184.04,1978,6578,1.0,majority
+v932_f12755_Lphase_c0,932,3,Irrigation and aspiration,6,Irrigation and aspiration,12755,14859,0.0,84.2,12755,14859,1.0,majority
+v867_f6989_Lphase_c0,867,4,Lens implantation,8,Lens implant setting-up,6989,7605,0.0,24.68,6989,7605,1.0,majority
+v279_f515_Lphase_c0,279,1,Rhexis,3,Rhexis,515,1527,0.0,40.52,515,1527,1.0,majority
+v781_f5716_Lphase_c0,781,2,Phacoemulsification,5,Phacoemulsificiation,5716,17880,0.0,486.6,5716,17880,1.0,majority
+v934_f13916_Lphase_c0,934,3,Irrigation and aspiration,9,Viscous agent removal,13916,15442,0.0,61.08,13916,15442,1.0,majority
+v817_f4579_Lphase_c0,817,4,Lens implantation,8,Lens implant setting-up,4579,4934,0.0,14.24,4579,4934,1.0,majority
+v825_f2969_Lphase_c0,825,1,Rhexis,3,Rhexis,2969,5334,0.0,94.64,2969,5334,1.0,majority
+v804_f1564_Lphase_c0,804,2,Phacoemulsification,5,Phacoemulsificiation,1564,4322,0.0,110.36,1564,4322,1.0,majority
+v354_f7140_Lphase_c0,354,3,Irrigation and aspiration,6,Irrigation and aspiration,7140,7703,0.0,22.56,7140,7703,1.0,majority
+v891_f8067_Lphase_c0,891,4,Lens implantation,8,Lens implant setting-up,8067,8702,0.0,25.44,8067,8702,1.0,majority
+v271_f2280_Lphase_c0,271,1,Rhexis,3,Rhexis,2280,3683,0.0,56.16,2280,3683,1.0,majority
+v354_f2589_Lphase_c0,354,2,Phacoemulsification,5,Phacoemulsificiation,2589,7139,0.0,182.04,2589,7139,1.0,majority
+v892_f5833_Lphase_c0,892,3,Irrigation and aspiration,9,Viscous agent removal,5833,6677,0.0,33.8,5833,6677,1.0,majority
+v786_f12313_Lphase_c0,786,4,Lens implantation,8,Lens implant setting-up,12313,13275,0.0,38.52,12313,13275,1.0,majority
+v840_f392_Lphase_c0,840,1,Rhexis,3,Rhexis,392,955,0.0,22.56,392,955,1.0,majority
+v931_f8233_Lphase_c0,931,2,Phacoemulsification,5,Phacoemulsificiation,8233,14604,0.0,254.88,8233,14604,1.0,majority
+v739_f15293_Lphase_c0,739,3,Irrigation and aspiration,6,Irrigation and aspiration,15293,16027,0.0,29.4,15293,16027,1.0,majority
+v738_f12586_Lphase_c0,738,4,Lens implantation,8,Lens implant setting-up,12586,13293,0.0,28.32,12586,13293,1.0,majority
+v889_f2185_Lphase_c0,889,1,Rhexis,3,Rhexis,2185,2994,0.0,32.4,2185,2994,1.0,majority
+v882_f4158_Lphase_c0,882,2,Phacoemulsification,5,Phacoemulsificiation,4158,5834,0.0,67.08,4158,5834,1.0,majority
+v835_f4556_Lphase_c0,835,3,Irrigation and aspiration,9,Viscous agent removal,4556,5342,0.0,31.48,4556,5342,1.0,majority
+v279_f11345_Lphase_c0,279,4,Lens implantation,8,Lens implant setting-up,11345,12195,0.0,34.04,11345,12195,1.0,majority
+v884_f852_Lphase_c0,884,1,Rhexis,3,Rhexis,852,1366,0.0,20.6,852,1366,1.0,majority
+v866_f2025_Lphase_c0,866,2,Phacoemulsification,5,Phacoemulsificiation,2025,3892,0.0,74.72,2025,3892,1.0,majority
+v817_f3663_Lphase_c0,817,3,Irrigation and aspiration,6,Irrigation and aspiration,3663,4211,0.0,21.96,3663,4211,1.0,majority
+v745_f8746_Lphase_c0,745,4,Lens implantation,8,Lens implant setting-up,8746,9547,0.0,32.08,8746,9547,1.0,majority
+v738_f1212_Lphase_c0,738,1,Rhexis,3,Rhexis,1212,2495,0.0,51.36,1212,2495,1.0,majority
+v871_f3903_Lphase_c0,871,2,Phacoemulsification,5,Phacoemulsificiation,3903,5816,0.0,76.56,3903,5816,1.0,majority
+v865_f7804_Lphase_c0,865,3,Irrigation and aspiration,9,Viscous agent removal,7804,8690,0.0,35.48,7804,8690,1.0,majority
+v932_f16171_Lphase_c0,932,4,Lens implantation,8,Lens implant setting-up,16171,17266,0.0,43.84,16171,17266,1.0,majority
+v760_f731_Lphase_c0,760,1,Rhexis,3,Rhexis,731,2570,0.0,73.6,731,2570,1.0,majority
+v788_f3970_Lphase_c0,788,2,Phacoemulsification,5,Phacoemulsificiation,3970,7603,0.0,145.36,3970,7603,1.0,majority
+v861_f7521_Lphase_c0,861,3,Irrigation and aspiration,6,Irrigation and aspiration,7521,9758,0.0,89.52,7521,9758,1.0,majority
+v899_f6709_Lphase_c0,899,4,Lens implantation,8,Lens implant setting-up,6709,7193,0.0,19.4,6709,7193,1.0,majority
+v739_f2005_Lphase_c0,739,1,Rhexis,3,Rhexis,2005,3906,0.0,76.08,2005,3906,1.0,majority
+v867_f2384_Lphase_c0,867,2,Phacoemulsification,5,Phacoemulsificiation,2384,4939,0.0,102.24,2384,4939,1.0,majority
+v738_f13294_Lphase_c0,738,3,Irrigation and aspiration,9,Viscous agent removal,13294,14308,0.0,40.6,13294,14308,1.0,majority
+v806_f5316_Lphase_c0,806,4,Lens implantation,8,Lens implant setting-up,5316,5834,0.0,20.76,5316,5834,1.0,majority
+v901_f889_Lphase_c0,901,1,Rhexis,3,Rhexis,889,1489,0.0,24.04,889,1489,1.0,majority
+v890_f3515_Lphase_c0,890,2,Phacoemulsification,5,Phacoemulsificiation,3515,6207,0.0,107.72,3515,6207,1.0,majority
+v884_f4548_Lphase_c0,884,3,Irrigation and aspiration,6,Irrigation and aspiration,4548,5303,0.0,30.24,4548,5303,1.0,majority
+v751_f5240_Lphase_c0,751,4,Lens implantation,8,Lens implant setting-up,5240,5925,0.0,27.44,5240,5925,1.0,majority
+v871_f2325_Lphase_c0,871,1,Rhexis,3,Rhexis,2325,3047,0.0,28.92,2325,3047,1.0,majority
+v865_f2383_Lphase_c0,865,2,Phacoemulsification,5,Phacoemulsificiation,2383,4823,0.0,97.64,2383,4823,1.0,majority
+v845_f5270_Lphase_c0,845,3,Irrigation and aspiration,9,Viscous agent removal,5270,6088,0.0,32.76,5270,6088,1.0,majority
+v294_f13782_Lphase_c0,294,4,Lens implantation,8,Lens implant setting-up,13782,14640,0.0,34.36,13782,14640,1.0,majority
+v929_f1379_Lphase_c0,929,1,Rhexis,3,Rhexis,1379,2868,0.0,59.6,1379,2868,1.0,majority
+v925_f6516_Lphase_c0,925,2,Phacoemulsification,5,Phacoemulsificiation,6516,12105,0.0,223.6,6516,12105,1.0,majority
+v292_f6668_Lphase_c0,292,3,Irrigation and aspiration,6,Irrigation and aspiration,6668,8636,0.0,78.76,6668,8636,1.0,majority
+v868_f7085_Lphase_c0,868,4,Lens implantation,8,Lens implant setting-up,7085,7519,0.0,17.4,7085,7519,1.0,majority
+v269_f1228_Lphase_c0,269,1,Rhexis,3,Rhexis,1228,2117,0.0,35.6,1228,2117,1.0,majority
+v934_f4419_Lphase_c0,934,2,Phacoemulsification,5,Phacoemulsificiation,4419,9698,0.0,211.2,4419,9698,1.0,majority
+v778_f19788_Lphase_c0,778,3,Irrigation and aspiration,9,Viscous agent removal,19788,21553,0.0,70.64,19788,21553,1.0,majority
+v808_f4601_Lphase_c0,808,4,Lens implantation,8,Lens implant setting-up,4601,4942,0.0,13.68,4601,4942,1.0,majority
+v827_f1750_Lphase_c0,827,1,Rhexis,3,Rhexis,1750,3833,0.0,83.36,1750,3833,1.0,majority
+v734_f2029_Lphase_c0,734,2,Phacoemulsification,5,Phacoemulsificiation,2029,3369,0.0,53.64,2029,3369,1.0,majority
+v808_f3482_Lphase_c0,808,3,Irrigation and aspiration,6,Irrigation and aspiration,3482,4148,0.0,26.68,3482,4148,1.0,majority
+v865_f7178_Lphase_c0,865,4,Lens implantation,8,Lens implant setting-up,7178,7803,0.0,25.04,7178,7803,1.0,majority
+v734_f611_Lphase_c0,734,1,Rhexis,3,Rhexis,611,1520,0.0,36.4,611,1520,1.0,majority
+v830_f4211_Lphase_c0,830,2,Phacoemulsification,5,Phacoemulsificiation,4211,8190,0.0,159.2,4211,8190,1.0,majority
+v829_f12117_Lphase_c0,829,3,Irrigation and aspiration,9,Viscous agent removal,12117,14619,0.0,100.12,12117,14619,1.0,majority
+v895_f6293_Lphase_c0,895,4,Lens implantation,8,Lens implant setting-up,6293,6807,0.0,20.6,6293,6807,1.0,majority
+v788_f1553_Lphase_c0,788,1,Rhexis,3,Rhexis,1553,3179,0.0,65.08,1553,3179,1.0,majority
+v760_f3817_Lphase_c0,760,2,Phacoemulsification,5,Phacoemulsificiation,3817,9982,0.0,246.64,3817,9982,1.0,majority
+v797_f4253_Lphase_c0,797,3,Irrigation and aspiration,6,Irrigation and aspiration,4253,5311,0.0,42.36,4253,5311,1.0,majority
+v907_f17573_Lphase_c0,907,4,Lens implantation,8,Lens implant setting-up,17573,18662,0.0,43.6,17573,18662,1.0,majority
+v934_f1149_Lphase_c0,934,1,Rhexis,3,Rhexis,1149,3400,0.0,90.08,1149,3400,1.0,majority
+v808_f1521_Lphase_c0,808,2,Phacoemulsification,5,Phacoemulsificiation,1521,3481,0.0,78.44,1521,3481,1.0,majority
+v850_f5632_Lphase_c0,850,3,Irrigation and aspiration,9,Viscous agent removal,5632,6757,0.0,45.04,5632,6757,1.0,majority
+v760_f12570_Lphase_c0,760,4,Lens implantation,8,Lens implant setting-up,12570,13476,0.0,36.28,12570,13476,1.0,majority
+v850_f563_Lphase_c0,850,1,Rhexis,3,Rhexis,563,1121,0.0,22.36,563,1121,1.0,majority
+v278_f4174_Lphase_c0,278,2,Phacoemulsification,5,Phacoemulsificiation,4174,8328,0.0,166.2,4174,8328,1.0,majority
+v853_f2862_Lphase_c0,853,3,Irrigation and aspiration,6,Irrigation and aspiration,2862,3753,0.0,35.68,2862,3753,1.0,majority
+v280_f9258_Lphase_c0,280,4,Lens implantation,8,Lens implant setting-up,9258,9976,0.0,28.76,9258,9976,1.0,majority
+v821_f316_Lphase_c0,821,1,Rhexis,3,Rhexis,316,1102,0.0,31.48,316,1102,1.0,majority
+v271_f4520_Lphase_c0,271,2,Phacoemulsification,5,Phacoemulsificiation,4520,10280,0.0,230.44,4520,10280,1.0,majority
+v880_f7063_Lphase_c0,880,3,Irrigation and aspiration,9,Viscous agent removal,7063,8000,0.0,37.52,7063,8000,1.0,majority
+v928_f14043_Lphase_c0,928,4,Lens implantation,8,Lens implant setting-up,14043,14697,0.0,26.2,14043,14697,1.0,majority
+v857_f1156_Lphase_c0,857,1,Rhexis,3,Rhexis,1156,1669,0.0,20.56,1156,1669,1.0,majority
+v750_f3453_Lphase_c0,750,2,Phacoemulsification,5,Phacoemulsificiation,3453,6808,0.0,134.24,3453,6808,1.0,majority
+v799_f4786_Lphase_c0,799,3,Irrigation and aspiration,6,Irrigation and aspiration,4786,5822,0.0,41.48,4786,5822,1.0,majority
+v902_f10677_Lphase_c0,902,4,Lens implantation,8,Lens implant setting-up,10677,11375,0.0,27.96,10677,11375,1.0,majority
+v887_f1120_Lphase_c0,887,1,Rhexis,3,Rhexis,1120,1658,0.0,21.56,1120,1658,1.0,majority
+v932_f7351_Lphase_c0,932,2,Phacoemulsification,5,Phacoemulsificiation,7351,12754,0.0,216.16,7351,12754,1.0,majority
+v906_f13140_Lphase_c0,906,3,Irrigation and aspiration,9,Viscous agent removal,13140,14664,0.0,61.0,13140,14664,1.0,majority
+v356_f5791_Lphase_c0,356,4,Lens implantation,8,Lens implant setting-up,5791,6657,0.0,34.68,5791,6657,1.0,majority
+v768_f1141_Lphase_c0,768,1,Rhexis,3,Rhexis,1141,1561,0.0,16.84,1141,1561,1.0,majority
+v802_f1873_Lphase_c0,802,2,Phacoemulsification,5,Phacoemulsificiation,1873,3502,0.0,65.2,1873,3502,1.0,majority
+v863_f4565_Lphase_c0,863,3,Irrigation and aspiration,6,Irrigation and aspiration,4565,5853,0.0,51.56,4565,5853,1.0,majority
+v931_f17052_Lphase_c0,931,4,Lens implantation,8,Lens implant setting-up,17052,17570,0.0,20.76,17052,17570,1.0,majority
+v745_f8_Lphase_c0,745,1,Rhexis,3,Rhexis,8,472,0.0,18.6,8,472,1.0,majority
+v817_f1634_Lphase_c0,817,2,Phacoemulsification,5,Phacoemulsificiation,1634,3662,0.0,81.16,1634,3662,1.0,majority
+v926_f14388_Lphase_c0,926,3,Irrigation and aspiration,9,Viscous agent removal,14388,15701,0.0,52.56,14388,15701,1.0,majority
+v892_f5405_Lphase_c0,892,4,Lens implantation,8,Lens implant setting-up,5405,5832,0.0,17.12,5405,5832,1.0,majority
+v890_f1136_Lphase_c0,890,1,Rhexis,3,Rhexis,1136,2252,0.0,44.68,1136,2252,1.0,majority
+v778_f5547_Lphase_c0,778,2,Phacoemulsification,5,Phacoemulsificiation,5547,13761,0.0,328.6,5547,13761,1.0,majority
+v845_f3901_Lphase_c0,845,3,Irrigation and aspiration,6,Irrigation and aspiration,3901,4547,0.0,25.88,3901,4547,1.0,majority
+v829_f11554_Lphase_c0,829,4,Lens implantation,8,Lens implant setting-up,11554,12116,0.0,22.52,11554,12116,1.0,majority
+v906_f1235_Lphase_c0,906,1,Rhexis,3,Rhexis,1235,2198,0.0,38.56,1235,2198,1.0,majority
+v898_f1746_Lphase_c0,898,2,Phacoemulsification,5,Phacoemulsificiation,1746,4273,0.0,101.12,1746,4273,1.0,majority
+v745_f9548_Lphase_c0,745,3,Irrigation and aspiration,9,Viscous agent removal,9548,11129,0.0,63.28,9548,11129,1.0,majority
+v925_f16888_Lphase_c0,925,4,Lens implantation,8,Lens implant setting-up,16888,17716,0.0,33.16,16888,17716,1.0,majority
+v796_f1113_Lphase_c0,796,1,Rhexis,3,Rhexis,1113,1730,0.0,24.72,1113,1730,1.0,majority
+v764_f5540_Lphase_c0,764,2,Phacoemulsification,5,Phacoemulsificiation,5540,12139,0.0,264.0,5540,12139,1.0,majority
+v788_f7604_Lphase_c0,788,3,Irrigation and aspiration,6,Irrigation and aspiration,7604,9490,0.0,75.48,7604,9490,1.0,majority
+v801_f8585_Lphase_c0,801,4,Lens implantation,8,Lens implant setting-up,8585,9306,0.0,28.88,8585,9306,1.0,majority
+v807_f909_Lphase_c0,807,1,Rhexis,3,Rhexis,909,1618,0.0,28.4,909,1618,1.0,majority
+v835_f1764_Lphase_c0,835,2,Phacoemulsification,5,Phacoemulsificiation,1764,3192,0.0,57.16,1764,3192,1.0,majority
+v882_f8033_Lphase_c0,882,3,Irrigation and aspiration,9,Viscous agent removal,8033,9251,0.0,48.76,8033,9251,1.0,majority
+v857_f7127_Lphase_c0,857,4,Lens implantation,8,Lens implant setting-up,7127,7533,0.0,16.28,7127,7533,1.0,majority
+v280_f764_Lphase_c0,280,1,Rhexis,3,Rhexis,764,2184,0.0,56.84,764,2184,1.0,majority
+v902_f2271_Lphase_c0,902,2,Phacoemulsification,5,Phacoemulsificiation,2271,8560,0.0,251.6,2271,8560,1.0,majority
+v825_f12457_Lphase_c0,825,3,Irrigation and aspiration,6,Irrigation and aspiration,12457,13321,0.0,34.6,12457,13321,1.0,majority
+v855_f11284_Lphase_c0,855,4,Lens implantation,8,Lens implant setting-up,11284,11897,0.0,24.56,11284,11897,1.0,majority
+v907_f1554_Lphase_c0,907,1,Rhexis,3,Rhexis,1554,3462,0.0,76.36,1554,3462,1.0,majority
+v928_f4940_Lphase_c0,928,2,Phacoemulsification,5,Phacoemulsificiation,4940,10940,0.0,240.04,4940,10940,1.0,majority
+v278_f10743_Lphase_c0,278,3,Irrigation and aspiration,9,Viscous agent removal,10743,13367,0.0,105.0,10743,13367,1.0,majority
+v934_f13129_Lphase_c0,934,4,Lens implantation,8,Lens implant setting-up,13129,13915,0.0,31.48,13129,13915,1.0,majority
+v909_f2281_Lphase_c0,909,1,Rhexis,3,Rhexis,2281,3466,0.0,47.44,2281,3466,1.0,majority
+v806_f1923_Lphase_c0,806,2,Phacoemulsification,5,Phacoemulsificiation,1923,3833,0.0,76.44,1923,3833,1.0,majority
+v804_f4323_Lphase_c0,804,3,Irrigation and aspiration,6,Irrigation and aspiration,4323,4898,0.0,23.04,4323,4898,1.0,majority
+v861_f11163_Lphase_c0,861,4,Lens implantation,8,Lens implant setting-up,11163,12116,0.0,38.16,11163,12116,1.0,majority
+v841_f545_Lphase_c0,841,1,Rhexis,3,Rhexis,545,1015,0.0,18.84,545,1015,1.0,majority
+v861_f2799_Lphase_c0,861,2,Phacoemulsification,5,Phacoemulsificiation,2799,7520,0.0,188.88,2799,7520,1.0,majority
+v809_f7032_Lphase_c0,809,3,Irrigation and aspiration,9,Viscous agent removal,7032,7860,0.0,33.16,7032,7860,1.0,majority
+v797_f5709_Lphase_c0,797,4,Lens implantation,8,Lens implant setting-up,5709,6261,0.0,22.12,5709,6261,1.0,majority
+v866_f798_Lphase_c0,866,1,Rhexis,3,Rhexis,798,1495,0.0,27.92,798,1495,1.0,majority
+v770_f1727_Lphase_c0,770,2,Phacoemulsification,5,Phacoemulsificiation,1727,3294,0.0,62.72,1727,3294,1.0,majority
+v796_f4348_Lphase_c0,796,3,Irrigation and aspiration,6,Irrigation and aspiration,4348,5105,0.0,30.32,4348,5105,1.0,majority
+v827_f20254_Lphase_c0,827,4,Lens implantation,8,Lens implant setting-up,20254,21013,0.0,30.4,20254,21013,1.0,majority
+v922_f458_Lphase_c0,922,1,Rhexis,3,Rhexis,458,1230,0.0,30.92,458,1230,1.0,majority
+v828_f6777_Lphase_c0,828,2,Phacoemulsification,5,Phacoemulsificiation,6777,11446,0.0,186.8,6777,11446,1.0,majority
+v768_f6544_Lphase_c0,768,3,Irrigation and aspiration,9,Viscous agent removal,6544,7396,0.0,34.12,6544,7396,1.0,majority
+v830_f11008_Lphase_c0,830,4,Lens implantation,8,Lens implant setting-up,11008,11576,0.0,22.76,11008,11576,1.0,majority
+v270_f2108_Lphase_c0,270,1,Rhexis,3,Rhexis,2108,2984,0.0,35.08,2108,2984,1.0,majority
+v797_f1969_Lphase_c0,797,2,Phacoemulsification,5,Phacoemulsificiation,1969,4252,0.0,91.36,1969,4252,1.0,majority
+v899_f4965_Lphase_c0,899,3,Irrigation and aspiration,6,Irrigation and aspiration,4965,6234,0.0,50.8,4965,6234,1.0,majority
+v799_f6692_Lphase_c0,799,4,Lens implantation,8,Lens implant setting-up,6692,7072,0.0,15.24,6692,7072,1.0,majority
+v933_f3640_Lphase_c0,933,1,Rhexis,3,Rhexis,3640,5319,0.0,67.2,3640,5319,1.0,majority
+v292_f2390_Lphase_c0,292,2,Phacoemulsification,5,Phacoemulsificiation,2390,6667,0.0,171.12,2390,6667,1.0,majority
+v868_f7520_Lphase_c0,868,3,Irrigation and aspiration,9,Viscous agent removal,7520,9353,0.0,73.36,7520,9353,1.0,majority
+v768_f6164_Lphase_c0,768,4,Lens implantation,8,Lens implant setting-up,6164,6543,0.0,15.2,6164,6543,1.0,majority
+v830_f1242_Lphase_c0,830,1,Rhexis,3,Rhexis,1242,3579,0.0,93.52,1242,3579,1.0,majority
+v895_f2578_Lphase_c0,895,2,Phacoemulsification,5,Phacoemulsificiation,2578,4875,0.0,91.92,2578,4875,1.0,majority
+v835_f3193_Lphase_c0,835,3,Irrigation and aspiration,6,Irrigation and aspiration,3193,3882,0.0,27.6,3193,3882,1.0,majority
+v900_f5551_Lphase_c0,900,4,Lens implantation,8,Lens implant setting-up,5551,6009,0.0,18.36,5551,6009,1.0,majority
+v828_f1002_Lphase_c0,828,1,Rhexis,3,Rhexis,1002,4452,0.0,138.04,1002,4452,1.0,majority
+v739_f5965_Lphase_c0,739,2,Phacoemulsification,5,Phacoemulsificiation,5965,12211,0.0,249.88,5965,12211,1.0,majority
+v801_f9307_Lphase_c0,801,3,Irrigation and aspiration,9,Viscous agent removal,9307,10486,0.0,47.2,9307,10486,1.0,majority
+v802_f4857_Lphase_c0,802,4,Lens implantation,8,Lens implant setting-up,4857,5300,0.0,17.76,4857,5300,1.0,majority
+v834_f387_Lphase_c0,834,1,Rhexis,3,Rhexis,387,1054,0.0,26.72,387,1054,1.0,majority
+v889_f3807_Lphase_c0,889,2,Phacoemulsification,5,Phacoemulsificiation,3807,6208,0.0,96.08,3807,6208,1.0,majority
+v865_f4824_Lphase_c0,865,3,Irrigation and aspiration,6,Irrigation and aspiration,4824,6745,0.0,76.88,4824,6745,1.0,majority
+v764_f15024_Lphase_c0,764,4,Lens implantation,8,Lens implant setting-up,15024,15795,0.0,30.88,15024,15795,1.0,majority
+v925_f1310_Lphase_c0,925,1,Rhexis,3,Rhexis,1310,4298,0.0,119.56,1310,4298,1.0,majority
+v845_f1764_Lphase_c0,845,2,Phacoemulsification,5,Phacoemulsificiation,1764,3900,0.0,85.48,1764,3900,1.0,majority
+v855_f11898_Lphase_c0,855,3,Irrigation and aspiration,9,Viscous agent removal,11898,13262,0.0,54.6,11898,13262,1.0,majority
+v807_f6131_Lphase_c0,807,4,Lens implantation,8,Lens implant setting-up,6131,6544,0.0,16.56,6131,6544,1.0,majority
+v764_f2216_Lphase_c0,764,1,Rhexis,3,Rhexis,2216,4362,0.0,85.88,2216,4362,1.0,majority
+v887_f2654_Lphase_c0,887,2,Phacoemulsification,5,Phacoemulsificiation,2654,5054,0.0,96.04,2654,5054,1.0,majority
+v886_f5969_Lphase_c0,886,3,Irrigation and aspiration,6,Irrigation and aspiration,5969,6980,0.0,40.48,5969,6980,1.0,majority
+v270_f15923_Lphase_c0,270,4,Lens implantation,8,Lens implant setting-up,15923,17083,0.0,46.44,15923,17083,1.0,majority
+v882_f3099_Lphase_c0,882,1,Rhexis,3,Rhexis,3099,3747,0.0,25.96,3099,3747,1.0,majority
+v799_f2615_Lphase_c0,799,2,Phacoemulsification,5,Phacoemulsificiation,2615,4785,0.0,86.84,2615,4785,1.0,majority
+v749_f12573_Lphase_c0,749,3,Irrigation and aspiration,9,Viscous agent removal,12573,14866,0.0,91.76,12573,14866,1.0,majority
+v890_f7852_Lphase_c0,890,4,Lens implantation,8,Lens implant setting-up,7852,8385,0.0,21.36,7852,8385,1.0,majority
+v898_f468_Lphase_c0,898,1,Rhexis,3,Rhexis,468,1086,0.0,24.76,468,1086,1.0,majority
+v929_f3651_Lphase_c0,929,2,Phacoemulsification,5,Phacoemulsificiation,3651,8350,0.0,188.0,3651,8350,1.0,majority
+v834_f3381_Lphase_c0,834,3,Irrigation and aspiration,6,Irrigation and aspiration,3381,4316,0.0,37.44,3381,4316,1.0,majority
+v834_f4714_Lphase_c0,834,4,Lens implantation,8,Lens implant setting-up,4714,5126,0.0,16.52,4714,5126,1.0,majority
+v749_f3416_Lphase_c0,749,1,Rhexis,3,Rhexis,3416,4440,0.0,41.0,3416,4440,1.0,majority
+v356_f2196_Lphase_c0,356,2,Phacoemulsification,5,Phacoemulsificiation,2196,4236,0.0,81.64,2196,4236,1.0,majority
+v849_f5957_Lphase_c0,849,3,Irrigation and aspiration,9,Viscous agent removal,5957,6897,0.0,37.64,5957,6897,1.0,majority
+v804_f5597_Lphase_c0,804,4,Lens implantation,8,Lens implant setting-up,5597,5986,0.0,15.6,5597,5986,1.0,majority
+v899_f654_Lphase_c0,899,1,Rhexis,3,Rhexis,654,1441,0.0,31.52,654,1441,1.0,majority
+v785_f5060_Lphase_c0,785,2,Phacoemulsification,5,Phacoemulsificiation,5060,14887,0.0,393.12,5060,14887,1.0,majority
+v770_f3295_Lphase_c0,770,3,Irrigation and aspiration,6,Irrigation and aspiration,3295,4204,0.0,36.4,3295,4204,1.0,majority
+v821_f4793_Lphase_c0,821,4,Lens implantation,8,Lens implant setting-up,4793,5297,0.0,20.2,4793,5297,1.0,majority
+v908_f844_Lphase_c0,908,1,Rhexis,3,Rhexis,844,1892,0.0,41.96,844,1892,1.0,majority
+v841_f1501_Lphase_c0,841,2,Phacoemulsification,5,Phacoemulsificiation,1501,3510,0.0,80.4,1501,3510,1.0,majority
+v863_f8701_Lphase_c0,863,3,Irrigation and aspiration,9,Viscous agent removal,8701,9209,0.0,20.36,8701,9209,1.0,majority
+v908_f12138_Lphase_c0,908,4,Lens implantation,8,Lens implant setting-up,12138,12969,0.0,33.28,12138,12969,1.0,majority
+v771_f1348_Lphase_c0,771,1,Rhexis,3,Rhexis,1348,1915,0.0,22.72,1348,1915,1.0,majority
+v827_f5505_Lphase_c0,827,2,Phacoemulsification,5,Phacoemulsificiation,5505,13450,0.0,317.84,5505,13450,1.0,majority
+v871_f5817_Lphase_c0,871,3,Irrigation and aspiration,6,Irrigation and aspiration,5817,6897,0.0,43.24,5817,6897,1.0,majority
+v866_f5384_Lphase_c0,866,4,Lens implantation,8,Lens implant setting-up,5384,5858,0.0,19.0,5384,5858,1.0,majority
+v926_f1073_Lphase_c0,926,1,Rhexis,3,Rhexis,1073,3249,0.0,87.08,1073,3249,1.0,majority
+v825_f6114_Lphase_c0,825,2,Phacoemulsification,5,Phacoemulsificiation,6114,9731,0.0,144.72,6114,9731,1.0,majority
+v354_f10846_Lphase_c0,354,3,Irrigation and aspiration,9,Viscous agent removal,10846,11105,0.0,10.4,10846,11105,1.0,majority
+v863_f6563_Lphase_c0,863,4,Lens implantation,8,Lens implant setting-up,6563,7246,0.0,27.36,6563,7246,1.0,majority
+v867_f1212_Lphase_c0,867,1,Rhexis,3,Rhexis,1212,1877,0.0,26.64,1212,1877,1.0,majority
+v796_f2307_Lphase_c0,796,2,Phacoemulsification,5,Phacoemulsificiation,2307,4347,0.0,81.64,2307,4347,1.0,majority
+v841_f3511_Lphase_c0,841,3,Irrigation and aspiration,6,Irrigation and aspiration,3511,4290,0.0,31.2,3511,4290,1.0,majority
+v739_f16410_Lphase_c0,739,4,Lens implantation,8,Lens implant setting-up,16410,17545,0.0,45.44,16410,17545,1.0,majority
+v886_f2690_Lphase_c0,886,1,Rhexis,3,Rhexis,2690,3198,0.0,20.36,2690,3198,1.0,majority
+v807_f2262_Lphase_c0,807,2,Phacoemulsification,5,Phacoemulsificiation,2262,4400,0.0,85.56,2262,4400,1.0,majority
+v269_f9482_Lphase_c0,269,3,Irrigation and aspiration,9,Viscous agent removal,9482,14137,0.0,186.24,9482,14137,1.0,majority
+v292_f9605_Lphase_c0,292,4,Lens implantation,8,Lens implant setting-up,9605,10606,0.0,40.08,9605,10606,1.0,majority
+v931_f16630_Lphase_c0,931,1,Rhexis,3,Rhexis,16630,17051,0.0,16.88,16630,17051,1.0,majority
+v855_f5146_Lphase_c0,855,2,Phacoemulsification,5,Phacoemulsificiation,5146,9081,0.0,157.44,5146,9081,1.0,majority
+v908_f11282_Lphase_c0,908,3,Irrigation and aspiration,6,Irrigation and aspiration,11282,11794,0.0,20.52,11282,11794,1.0,majority
+v845_f4900_Lphase_c0,845,4,Lens implantation,8,Lens implant setting-up,4900,5269,0.0,14.8,4900,5269,1.0,majority
+v895_f1033_Lphase_c0,895,1,Rhexis,3,Rhexis,1033,1910,0.0,35.12,1033,1910,1.0,majority
+v901_f2010_Lphase_c0,901,2,Phacoemulsification,5,Phacoemulsificiation,2010,3991,0.0,79.28,2010,3991,1.0,majority
+v853_f6624_Lphase_c0,853,3,Irrigation and aspiration,9,Viscous agent removal,6624,7660,0.0,41.48,6624,7660,1.0,majority
+v853_f4071_Lphase_c0,853,4,Lens implantation,8,Lens implant setting-up,4071,6623,0.0,102.12,4071,6623,1.0,majority
+v781_f2894_Lphase_c0,781,1,Rhexis,3,Rhexis,2894,4287,0.0,55.76,2894,4287,1.0,majority
+v853_f1584_Lphase_c0,853,2,Phacoemulsification,5,Phacoemulsificiation,1584,2861,0.0,51.12,1584,2861,1.0,majority
+v887_f5055_Lphase_c0,887,3,Irrigation and aspiration,6,Irrigation and aspiration,5055,5710,0.0,26.24,5055,5710,1.0,majority
+v734_f4873_Lphase_c0,734,4,Lens implantation,8,Lens implant setting-up,4873,5254,0.0,15.28,4873,5254,1.0,majority
+v891_f1412_Lphase_c0,891,1,Rhexis,3,Rhexis,1412,2275,0.0,34.56,1412,2275,1.0,majority
+v771_f2374_Lphase_c0,771,2,Phacoemulsification,5,Phacoemulsificiation,2374,3978,0.0,64.2,2374,3978,1.0,majority
+v841_f5345_Lphase_c0,841,3,Irrigation and aspiration,9,Viscous agent removal,5345,6488,0.0,45.76,5345,6488,1.0,majority
+v749_f11949_Lphase_c0,749,4,Lens implantation,8,Lens implant setting-up,11949,12572,0.0,24.96,11949,12572,1.0,majority
+v786_f1624_Lphase_c0,786,1,Rhexis,3,Rhexis,1624,3606,0.0,79.32,1624,3606,1.0,majority
+v294_f3087_Lphase_c0,294,2,Phacoemulsification,5,Phacoemulsificiation,3087,9602,0.0,260.64,3087,9602,1.0,majority
+v855_f9082_Lphase_c0,855,3,Irrigation and aspiration,6,Irrigation and aspiration,9082,10742,0.0,66.44,9082,10742,1.0,majority
+v909_f15440_Lphase_c0,909,4,Lens implantation,8,Lens implant setting-up,15440,16109,0.0,26.8,15440,16109,1.0,majority
+v932_f2380_Lphase_c0,932,1,Rhexis,3,Rhexis,2380,5465,0.0,123.44,2380,5465,1.0,majority
+v809_f3095_Lphase_c0,809,2,Phacoemulsification,5,Phacoemulsificiation,3095,4723,0.0,65.16,3095,4723,1.0,majority
+v292_f10607_Lphase_c0,292,3,Irrigation and aspiration,9,Viscous agent removal,10607,13243,0.0,105.48,10607,13243,1.0,majority
+v269_f8683_Lphase_c0,269,4,Lens implantation,8,Lens implant setting-up,8683,9481,0.0,31.96,8683,9481,1.0,majority
+v845_f682_Lphase_c0,845,1,Rhexis,3,Rhexis,682,1091,0.0,16.4,682,1091,1.0,majority
+v886_f3856_Lphase_c0,886,2,Phacoemulsification,5,Phacoemulsificiation,3856,5968,0.0,84.52,3856,5968,1.0,majority
+v909_f9408_Lphase_c0,909,3,Irrigation and aspiration,6,Irrigation and aspiration,9408,11282,0.0,75.0,9408,11282,1.0,majority
+v933_f12525_Lphase_c0,933,4,Lens implantation,8,Lens implant setting-up,12525,13370,0.0,33.84,12525,13370,1.0,majority
+v778_f1692_Lphase_c0,778,1,Rhexis,3,Rhexis,1692,2614,0.0,36.92,1692,2614,1.0,majority
+v892_f1807_Lphase_c0,892,2,Phacoemulsification,5,Phacoemulsificiation,1807,4043,0.0,89.48,1807,4043,1.0,majority
+v827_f21014_Lphase_c0,827,3,Irrigation and aspiration,9,Viscous agent removal,21014,23817,0.0,112.16,21014,23817,1.0,majority
+v796_f5510_Lphase_c0,796,4,Lens implantation,8,Lens implant setting-up,5510,6011,0.0,20.08,5510,6011,1.0,majority
+v900_f844_Lphase_c0,900,1,Rhexis,3,Rhexis,844,1702,0.0,34.36,844,1702,1.0,majority
+v911_f4054_Lphase_c0,911,2,Phacoemulsification,5,Phacoemulsificiation,4054,8017,0.0,158.56,4054,8017,1.0,majority
+v749_f11189_Lphase_c0,749,3,Irrigation and aspiration,6,Irrigation and aspiration,11189,11725,0.0,21.48,11189,11725,1.0,majority
+v882_f7448_Lphase_c0,882,4,Lens implantation,8,Lens implant setting-up,7448,8032,0.0,23.4,7448,8032,1.0,majority
+v828_f4874_Lphase_c0,828,1,Rhexis,3,Rhexis,4874,6089,0.0,48.64,4874,6089,1.0,majority
+v909_f4461_Lphase_c0,909,2,Phacoemulsification,5,Phacoemulsificiation,4461,9407,0.0,197.88,4461,9407,1.0,majority
+v804_f5987_Lphase_c0,804,3,Irrigation and aspiration,9,Viscous agent removal,5987,7021,0.0,41.4,5987,7021,1.0,majority
+v778_f19117_Lphase_c0,778,4,Lens implantation,8,Lens implant setting-up,19117,19787,0.0,26.84,19117,19787,1.0,majority
+v931_f1120_Lphase_c0,931,1,Rhexis,3,Rhexis,1120,7005,0.0,235.44,1120,7005,1.0,majority
+v827_f14064_Lphase_c0,827,2,Phacoemulsification,5,Phacoemulsificiation,14064,15881,0.0,72.72,14064,15881,1.0,majority
+v929_f8351_Lphase_c0,929,3,Irrigation and aspiration,6,Irrigation and aspiration,8351,9567,0.0,48.68,8351,9567,1.0,majority
+v907_f13510_Lphase_c0,907,4,Lens implantation,8,Lens implant setting-up,13510,14055,0.0,21.84,13510,14055,1.0,majority
+v778_f2774_Lphase_c0,778,1,Rhexis,3,Rhexis,2774,3251,0.0,19.12,2774,3251,1.0,majority
+v931_f17571_Lphase_c0,931,3,Irrigation and aspiration,9,Viscous agent removal,17571,19876,0.0,92.24,17571,19876,1.0,majority
+v909_f12383_Lphase_c0,909,4,Lens implantation,8,Lens implant setting-up,12383,13035,0.0,26.12,12383,13035,1.0,majority
+v738_f10239_Lphase_c0,738,3,Irrigation and aspiration,6,Irrigation and aspiration,10239,12144,0.0,76.24,10239,12144,1.0,majority
+v280_f9977_Lphase_c0,280,3,Irrigation and aspiration,9,Viscous agent removal,9977,11884,0.0,76.32,9977,11884,1.0,majority
+v764_f12140_Lphase_c0,764,3,Irrigation and aspiration,6,Irrigation and aspiration,12140,14059,0.0,76.8,12140,14059,1.0,majority
+v909_f16110_Lphase_c0,909,3,Irrigation and aspiration,9,Viscous agent removal,16110,18066,0.0,78.28,16110,18066,1.0,majority
+v806_f3834_Lphase_c0,806,3,Irrigation and aspiration,6,Irrigation and aspiration,3834,4843,0.0,40.4,3834,4843,1.0,majority
+v808_f4943_Lphase_c0,808,3,Irrigation and aspiration,9,Viscous agent removal,4943,5936,0.0,39.76,4943,5936,1.0,majority
+v889_f6209_Lphase_c0,889,3,Irrigation and aspiration,6,Irrigation and aspiration,6209,6850,0.0,25.68,6209,6850,1.0,majority
+v771_f7383_Lphase_c0,771,3,Irrigation and aspiration,9,Viscous agent removal,7383,9323,0.0,77.64,7383,9323,1.0,majority
+v907_f10495_Lphase_c0,907,3,Irrigation and aspiration,6,Irrigation and aspiration,10495,12408,0.0,76.56,10495,12408,1.0,majority
+v785_f20985_Lphase_c0,785,3,Irrigation and aspiration,9,Viscous agent removal,20985,21510,0.0,21.04,20985,21510,1.0,majority
+v928_f12801_Lphase_c0,928,3,Irrigation and aspiration,6,Irrigation and aspiration,12801,13657,0.0,34.28,12801,13657,1.0,majority
+v786_f13276_Lphase_c0,786,3,Irrigation and aspiration,9,Viscous agent removal,13276,14674,0.0,55.96,13276,14674,1.0,majority
+v829_f8877_Lphase_c0,829,3,Irrigation and aspiration,6,Irrigation and aspiration,8877,10241,0.0,54.6,8877,10241,1.0,majority
+v834_f5127_Lphase_c0,834,3,Irrigation and aspiration,9,Viscous agent removal,5127,5895,0.0,30.76,5127,5895,1.0,majority
+v784_f10721_Lphase_c0,784,3,Irrigation and aspiration,6,Irrigation and aspiration,10721,14279,0.0,142.36,10721,14279,1.0,majority
+v784_f20465_Lphase_c0,784,3,Irrigation and aspiration,9,Viscous agent removal,20465,22458,0.0,79.76,20465,22458,1.0,majority
+v785_f14888_Lphase_c0,785,3,Irrigation and aspiration,6,Irrigation and aspiration,14888,16643,0.0,70.24,14888,16643,1.0,majority
+v781_f23879_Lphase_c0,781,3,Irrigation and aspiration,9,Viscous agent removal,23879,25342,0.0,58.56,23879,25342,1.0,majority
+v828_f11447_Lphase_c0,828,3,Irrigation and aspiration,6,Irrigation and aspiration,11447,13664,0.0,88.72,11447,13664,1.0,majority
+v891_f8703_Lphase_c0,891,3,Irrigation and aspiration,9,Viscous agent removal,8703,9661,0.0,38.36,8703,9661,1.0,majority
+v892_f4044_Lphase_c0,892,3,Irrigation and aspiration,6,Irrigation and aspiration,4044,4796,0.0,30.12,4044,4796,1.0,majority
+v796_f6012_Lphase_c0,796,3,Irrigation and aspiration,9,Viscous agent removal,6012,6929,0.0,36.72,6012,6929,1.0,majority
+v868_f5141_Lphase_c0,868,3,Irrigation and aspiration,6,Irrigation and aspiration,5141,6381,0.0,49.64,5141,6381,1.0,majority
+v866_f5859_Lphase_c0,866,3,Irrigation and aspiration,9,Viscous agent removal,5859,6943,0.0,43.4,5859,6943,1.0,majority
+v902_f10133_Lphase_c0,902,3,Irrigation and aspiration,6,Irrigation and aspiration,10133,10450,0.0,12.72,10133,10450,1.0,majority
+v901_f5765_Lphase_c0,901,3,Irrigation and aspiration,9,Viscous agent removal,5765,6682,0.0,36.72,5765,6682,1.0,majority
+v926_f10338_Lphase_c0,926,3,Irrigation and aspiration,6,Irrigation and aspiration,10338,12968,0.0,105.24,10338,12968,1.0,majority
+v925_f17717_Lphase_c0,925,3,Irrigation and aspiration,9,Viscous agent removal,17717,19787,0.0,82.84,17717,19787,1.0,majority
+v895_f4876_Lphase_c0,895,3,Irrigation and aspiration,6,Irrigation and aspiration,4876,5748,0.0,34.92,4876,5748,1.0,majority
+v788_f11336_Lphase_c0,788,3,Irrigation and aspiration,9,Viscous agent removal,11336,13534,0.0,87.96,11336,13534,1.0,majority
+v781_f18209_Lphase_c0,781,3,Irrigation and aspiration,6,Irrigation and aspiration,18209,21272,0.0,122.56,18209,21272,1.0,majority
+v270_f17084_Lphase_c0,270,3,Irrigation and aspiration,9,Viscous agent removal,17084,19724,0.0,105.64,17084,19724,1.0,majority
+v934_f9699_Lphase_c0,934,3,Irrigation and aspiration,6,Irrigation and aspiration,9699,11191,0.0,59.72,9699,11191,1.0,majority
+v799_f7073_Lphase_c0,799,3,Irrigation and aspiration,9,Viscous agent removal,7073,7927,0.0,34.2,7073,7927,1.0,majority
+v279_f6940_Lphase_c0,279,3,Irrigation and aspiration,6,Irrigation and aspiration,6940,10135,0.0,127.84,6940,10135,1.0,majority
+v750_f9281_Lphase_c0,750,3,Irrigation and aspiration,9,Viscous agent removal,9281,10151,0.0,34.84,9281,10151,1.0,majority
+v933_f10324_Lphase_c0,933,3,Irrigation and aspiration,6,Irrigation and aspiration,10324,11598,0.0,51.0,10324,11598,1.0,majority
+v802_f5301_Lphase_c0,802,3,Irrigation and aspiration,9,Viscous agent removal,5301,6193,0.0,35.72,5301,6193,1.0,majority
+v830_f8191_Lphase_c0,830,3,Irrigation and aspiration,6,Irrigation and aspiration,8191,10174,0.0,79.36,8191,10174,1.0,majority
+v922_f8343_Lphase_c0,922,3,Irrigation and aspiration,9,Viscous agent removal,8343,9777,0.0,57.4,8343,9777,1.0,majority
+v906_f11816_Lphase_c0,906,3,Irrigation and aspiration,6,Irrigation and aspiration,11816,12236,0.0,16.84,11816,12236,1.0,majority
+v764_f15796_Lphase_c0,764,3,Irrigation and aspiration,9,Viscous agent removal,15796,17983,0.0,87.52,15796,17983,1.0,majority
+v751_f3863_Lphase_c0,751,3,Irrigation and aspiration,6,Irrigation and aspiration,3863,4706,0.0,33.76,3863,4706,1.0,majority
+v840_f5700_Lphase_c0,840,3,Irrigation and aspiration,9,Viscous agent removal,5700,6812,0.0,44.52,5700,6812,1.0,majority
+v840_f3528_Lphase_c0,840,3,Irrigation and aspiration,6,Irrigation and aspiration,3528,4696,0.0,46.76,3528,4696,1.0,majority
+v797_f6262_Lphase_c0,797,3,Irrigation and aspiration,9,Viscous agent removal,6262,7620,0.0,54.36,6262,7620,1.0,majority
+v807_f4401_Lphase_c0,807,3,Irrigation and aspiration,6,Irrigation and aspiration,4401,5607,0.0,48.28,4401,5607,1.0,majority
+v861_f12117_Lphase_c0,861,3,Irrigation and aspiration,9,Viscous agent removal,12117,14295,0.0,87.16,12117,14295,1.0,majority
+v786_f9794_Lphase_c0,786,3,Irrigation and aspiration,6,Irrigation and aspiration,9794,11696,0.0,76.12,9794,11696,1.0,majority
+v739_f17546_Lphase_c0,739,3,Irrigation and aspiration,9,Viscous agent removal,17546,20269,0.0,108.96,17546,20269,1.0,majority
+v734_f3370_Lphase_c0,734,3,Irrigation and aspiration,6,Irrigation and aspiration,3370,4244,0.0,35.0,3370,4244,1.0,majority
+v933_f13371_Lphase_c0,933,3,Irrigation and aspiration,9,Viscous agent removal,13371,16693,0.0,132.92,13371,16693,1.0,majority
+v271_f10281_Lphase_c0,271,3,Irrigation and aspiration,6,Irrigation and aspiration,10281,11946,0.0,66.64,10281,11946,1.0,majority
+v356_f6658_Lphase_c0,356,3,Irrigation and aspiration,9,Viscous agent removal,6658,7738,0.0,43.24,6658,7738,1.0,majority
+v857_f6627_Lphase_c0,857,3,Irrigation and aspiration,6,Irrigation and aspiration,6627,6827,0.0,8.04,6627,6827,1.0,majority
+v886_f8034_Lphase_c0,886,3,Irrigation and aspiration,9,Viscous agent removal,8034,8935,0.0,36.08,8034,8935,1.0,majority
+v802_f3503_Lphase_c0,802,3,Irrigation and aspiration,6,Irrigation and aspiration,3503,4371,0.0,34.76,3503,4371,1.0,majority
+v902_f11376_Lphase_c0,902,3,Irrigation and aspiration,9,Viscous agent removal,11376,13315,0.0,77.6,11376,13315,1.0,majority
+v900_f4260_Lphase_c0,900,3,Irrigation and aspiration,6,Irrigation and aspiration,4260,5194,0.0,37.4,4260,5194,1.0,majority
+v751_f5926_Lphase_c0,751,3,Irrigation and aspiration,9,Viscous agent removal,5926,6954,0.0,41.16,5926,6954,1.0,majority
+v771_f3979_Lphase_c0,771,3,Irrigation and aspiration,6,Irrigation and aspiration,3979,5728,0.0,70.0,3979,5728,1.0,majority
+v867_f7606_Lphase_c0,867,3,Irrigation and aspiration,9,Viscous agent removal,7606,8764,0.0,46.36,7606,8764,1.0,majority
+v866_f3893_Lphase_c0,866,3,Irrigation and aspiration,6,Irrigation and aspiration,3893,4983,0.0,43.64,3893,4983,1.0,majority
+v817_f4935_Lphase_c0,817,3,Irrigation and aspiration,9,Viscous agent removal,4935,5736,0.0,32.08,4935,5736,1.0,majority
+v898_f4274_Lphase_c0,898,3,Irrigation and aspiration,6,Irrigation and aspiration,4274,5668,0.0,55.8,4274,5668,1.0,majority
+v857_f7534_Lphase_c0,857,3,Irrigation and aspiration,9,Viscous agent removal,7534,8233,0.0,28.0,7534,8233,1.0,majority
+v280_f7261_Lphase_c0,280,3,Irrigation and aspiration,6,Irrigation and aspiration,7261,8641,0.0,55.24,7261,8641,1.0,majority
+v828_f15117_Lphase_c0,828,3,Irrigation and aspiration,9,Viscous agent removal,15117,16597,0.0,59.24,15117,16597,1.0,majority
+v922_f4851_Lphase_c0,922,3,Irrigation and aspiration,6,Irrigation and aspiration,4851,5686,0.0,33.44,4851,5686,1.0,majority
+v770_f4981_Lphase_c0,770,3,Irrigation and aspiration,9,Viscous agent removal,4981,5859,0.0,35.16,4981,5859,1.0,majority
+v270_f12678_Lphase_c0,270,3,Irrigation and aspiration,6,Irrigation and aspiration,12678,14425,0.0,69.92,12678,14425,1.0,majority
+v890_f8386_Lphase_c0,890,3,Irrigation and aspiration,9,Viscous agent removal,8386,9263,0.0,35.12,8386,9263,1.0,majority
+v827_f18963_Lphase_c0,827,3,Irrigation and aspiration,6,Irrigation and aspiration,18963,19902,0.0,37.6,18963,19902,1.0,majority
+v911_f13005_Lphase_c0,911,3,Irrigation and aspiration,9,Viscous agent removal,13005,15297,0.0,91.72,13005,15297,1.0,majority
+v809_f4724_Lphase_c0,809,3,Irrigation and aspiration,6,Irrigation and aspiration,4724,5898,0.0,47.0,4724,5898,1.0,majority
+v884_f6604_Lphase_c0,884,3,Irrigation and aspiration,9,Viscous agent removal,6604,7406,0.0,32.12,6604,7406,1.0,majority
+v931_f14605_Lphase_c0,931,3,Irrigation and aspiration,6,Irrigation and aspiration,14605,15513,0.0,36.36,14605,15513,1.0,majority
+v830_f11577_Lphase_c0,830,3,Irrigation and aspiration,9,Viscous agent removal,11577,13527,0.0,78.04,11577,13527,1.0,majority
+v901_f3992_Lphase_c0,901,3,Irrigation and aspiration,6,Irrigation and aspiration,3992,4732,0.0,29.64,3992,4732,1.0,majority
+v294_f14641_Lphase_c0,294,3,Irrigation and aspiration,9,Viscous agent removal,14641,16432,0.0,71.68,14641,16432,1.0,majority
+v821_f3278_Lphase_c0,821,3,Irrigation and aspiration,6,Irrigation and aspiration,3278,4277,0.0,40.0,3278,4277,1.0,majority
+v928_f14698_Lphase_c0,928,3,Irrigation and aspiration,9,Viscous agent removal,14698,16509,0.0,72.48,14698,16509,1.0,majority
+v911_f11514_Lphase_c0,911,3,Irrigation and aspiration,6,Irrigation and aspiration,11514,11901,0.0,15.52,11514,11901,1.0,majority
+v889_f8305_Lphase_c0,889,3,Irrigation and aspiration,9,Viscous agent removal,8305,9377,0.0,42.92,8305,9377,1.0,majority
+v760_f9983_Lphase_c0,760,3,Irrigation and aspiration,6,Irrigation and aspiration,9983,11733,0.0,70.04,9983,11733,1.0,majority
+v825_f14799_Lphase_c0,825,3,Irrigation and aspiration,9,Viscous agent removal,14799,16777,0.0,79.16,14799,16777,1.0,majority
+v849_f3738_Lphase_c0,849,3,Irrigation and aspiration,6,Irrigation and aspiration,3738,5093,0.0,54.24,3738,5093,1.0,majority
+v900_f6010_Lphase_c0,900,3,Irrigation and aspiration,9,Viscous agent removal,6010,6595,0.0,23.44,6010,6595,1.0,majority
+v925_f12106_Lphase_c0,925,3,Irrigation and aspiration,6,Irrigation and aspiration,12106,14023,0.0,76.72,12106,14023,1.0,majority
+v863_f7247_Lphase_c0,863,3,Irrigation and aspiration,9,Viscous agent removal,7247,8290,0.0,41.76,7247,8290,1.0,majority
+v739_f12212_Lphase_c0,739,3,Irrigation and aspiration,6,Irrigation and aspiration,12212,14672,0.0,98.44,12212,14672,1.0,majority
+v354_f8944_Lphase_c0,354,3,Irrigation and aspiration,9,Viscous agent removal,8944,10143,0.0,48.0,8944,10143,1.0,majority
+v825_f9732_Lphase_c0,825,3,Irrigation and aspiration,6,Irrigation and aspiration,9732,11763,0.0,81.28,9732,11763,1.0,majority
+v785_f18461_Lphase_c0,785,3,Irrigation and aspiration,9,Viscous agent removal,18461,20153,0.0,67.72,18461,20153,1.0,majority
+v908_f8507_Lphase_c0,908,3,Irrigation and aspiration,6,Irrigation and aspiration,8507,10146,0.0,65.6,8507,10146,1.0,majority
+v925_f20515_Lphase_c0,925,3,Irrigation and aspiration,9,Viscous agent removal,20515,20858,0.0,13.76,20515,20858,1.0,majority
+v749_f8795_Lphase_c0,749,3,Irrigation and aspiration,6,Irrigation and aspiration,8795,10341,0.0,61.88,8795,10341,1.0,majority
+v928_f10941_Lphase_c0,928,3,Irrigation and aspiration,6,Irrigation and aspiration,10941,12129,0.0,47.56,10941,12129,1.0,majority
+v784_f15096_Lphase_c0,784,3,Irrigation and aspiration,6,Irrigation and aspiration,15096,16581,0.0,59.44,15096,16581,1.0,majority
+v902_f8561_Lphase_c0,902,3,Irrigation and aspiration,6,Irrigation and aspiration,8561,9718,0.0,46.32,8561,9718,1.0,majority
+v934_f11783_Lphase_c0,934,3,Irrigation and aspiration,6,Irrigation and aspiration,11783,12483,0.0,28.04,11783,12483,1.0,majority
+v906_f8682_Lphase_c0,906,3,Irrigation and aspiration,6,Irrigation and aspiration,8682,11379,0.0,107.92,8682,11379,1.0,majority
+v857_f5751_Lphase_c0,857,3,Irrigation and aspiration,6,Irrigation and aspiration,5751,6358,0.0,24.32,5751,6358,1.0,majority
+v270_f15415_Lphase_c0,270,3,Irrigation and aspiration,6,Irrigation and aspiration,15415,15694,0.0,11.2,15415,15694,1.0,majority
+v827_f15882_Lphase_c0,827,3,Irrigation and aspiration,6,Irrigation and aspiration,15882,18286,0.0,96.2,15882,18286,1.0,majority
+v911_f8018_Lphase_c0,911,3,Irrigation and aspiration,6,Irrigation and aspiration,8018,10134,0.0,84.68,8018,10134,1.0,majority
+v784_f17329_Lphase_c0,784,3,Irrigation and aspiration,6,Irrigation and aspiration,17329,18511,0.0,47.32,17329,18511,1.0,majority

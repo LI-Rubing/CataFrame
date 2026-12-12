@@ -17,7 +17,7 @@ from run import get_args
 assert set(SELECTORS) == {'uniform', 'uniform_ends', 'sharpness_uniform', 'hist_coverage',
                           'dinov2_coverage', 'dafs_cached', 'focus_blip_hf', 'blip_topk_hf',
                           'bolt_blip_hf', *(f'random_s{s}' for s in range(5)),
-                          'motion_max', 'motion_min', 'oracle'}
+                          'motion_max', 'motion_min', 'oracle', 'hist_diff', 'bolt_clip'}
 assert get_args(['--model_revision', 'test']).model_revision == 'test'
 for folder in ('focus', 'dafs'):
     root = ROOT / 'third_party' / folder
@@ -33,7 +33,7 @@ for name in SELECTORS:
 rng = np.random.default_rng(42)
 frames = [rng.integers(0, 256, (32, 32, 3), dtype=np.uint8) for _ in range(50)]
 for name in ('uniform', 'uniform_ends', 'sharpness_uniform', 'hist_coverage', 'dinov2_coverage',
-             *(f'random_s{s}' for s in range(5))):
+             'hist_diff', *(f'random_s{s}' for s in range(5))):
     selector = get_selector(name)
     if name == 'dinov2_coverage':
         # Exercise only its coverage policy, not the encoder.
@@ -89,6 +89,27 @@ for bad in (np.nan, np.inf, -np.inf):
     except ValueError:
         pass
 assert inverse_transform_indices([0, .1, .2, .8, 1], 2) == [3, 4]
+# hist_diff: the picture changes colour at frames 15 and 35, otherwise still
+from frame_selectors.hist_diff import HistDiffSelector, histogram_changes
+cuts = [np.full((40, 40, 3), (200, 40, 40) if i < 15 else (40, 200, 40) if i < 35 else (40, 40, 200),
+                np.uint8) for i in range(50)]
+assert set(np.flatnonzero(histogram_changes(cuts) > 0.5)) == {15, 35}
+hd = HistDiffSelector()
+assert hd.select(cuts, 2) == [15, 35]                          # both changes
+assert 15 in hd.select(cuts, 4) and 35 in hd.select(cuts, 4)   # + midpoints fill the rest
+still = [np.full((40, 40, 3), 90, np.uint8)] * 50
+assert hd.select(still, 4) == check_selection(hd.select(still, 4), 50, 4)
+# bolt_clip: the sampling rule on given relevance scores (the CLIP encoder needs the GPU host)
+from frame_selectors.bolt_clip import BoltClipSelector
+bc = BoltClipSelector()
+bc.relevance = lambda frames, query: np.r_[np.zeros(30), np.ones(20)]
+for k in (2, 4, 6):
+    out = check_selection(bc.select(frames, k, ['a', 'b']), 50, k)
+    assert min(out) >= 30, out                                  # only from the relevant part
+try:
+    bc.select(frames, 2); raise AssertionError('query required')
+except ValueError:
+    pass
 # motion: a moving bright square on a still background, the rest of the clip static
 from frame_selectors.motion import MotionSelector
 from frame_selectors.oracle import OracleSelector
@@ -139,4 +160,4 @@ except RuntimeError:
 else:
     raise AssertionError('Expected local model execution rejection')
 assert 'torch' not in sys.modules
-print('PASS: registered methods incl. bolt, random seeds, motion and oracle; vendored hashes; CPU/DINO policy; FOCUS/BLIP synthetic scoring; revision CLI; local execution blocked; no torch imported')
+print('PASS: registered methods incl. bolt, bolt_clip, hist_diff, random seeds, motion and oracle; vendored hashes; CPU/DINO policy; FOCUS/BLIP synthetic scoring; revision CLI; local execution blocked; no torch imported')

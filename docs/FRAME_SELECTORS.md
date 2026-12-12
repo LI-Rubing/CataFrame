@@ -58,7 +58,9 @@ python analyze.py --split val --label_set rel4 --clip_len 0 --list_tag ctx25
 ```
 
 Run test only once, after val, with `--split test`. The BLIP-based methods and
-`dafs_cached` (at most 64 candidates) are not part of experiment 1.
+`dafs_cached` (at most 64 candidates) are not part of experiment 1. The complete experiment
+(all methods, the ctx0 and 10-second controls, the position hint and video input) is one
+Slurm script; see `docs/EXPERIMENT1.md`.
 
 ## Methods
 
@@ -75,6 +77,8 @@ Run test only once, after val, with `--split test`. The BLIP-based methods and
 | `bolt_blip_hf` | BOLT inverse transform sampling over the same BLIP scores | BLIP ITM large |
 | `random_s0` … `random_s4` | K random frames, one seed per name (chance reference) | None |
 | `motion_max` / `motion_min` | Per equal temporal interval, the frame with the most / least residual motion (Farneback flow minus a SIFT + RANSAC homography) | None |
+| `hist_diff` | Largest HSV colour-histogram change from the previous candidate (Bhattacharyya), at least n/(2K) apart; uniform midpoints fill up | None |
+| `bolt_clip` | BOLT as in the paper: CLIP ViT-L/14 relevance (max over the class descriptions) + the inverse transform sampling of `bolt_blip_hf` | CLIP ViT-L/14 |
 | `oracle` | Upper bound, analysis only: scores ≤ 32 candidates one at a time and keeps the K with the highest probability of the **true** class | The experiment's VLM |
 
 All query-aware selectors receive descriptions of **all** classes, never the true

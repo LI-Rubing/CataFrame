@@ -18,7 +18,8 @@ The question becomes "which phase takes up most of this segment" (column `questi
 Precedents: SSN augments every proposal with context before and after it (d/2 per side) to
 judge it in context (Zhao et al., ICCV 2017); untrimmed video classification labels a video by
 the activity that fills most of it (ActivityNet, Caba Heilbron et al., CVPR 2015).
-The list tag defaults to ctx{100 C}, e.g. ctx25.
+The list tag defaults to ctx{100 C}, e.g. ctx25. --context 0 gives the control ctx0: exactly the
+segment (no margin), asked the same way, to measure what the neighbouring phases change.
 Rows are ordered round-robin over phases, so `run.py --limit N` stays phase-balanced.
 """
 import argparse
@@ -91,14 +92,15 @@ def candidate_clips(seg: pd.DataFrame, fps_of: dict, clip_len: float, stride: fl
 
 
 def whole_phase_clips(seg: pd.DataFrame, fps_of: dict, margin: float = 0.0,
-                      min_sec: float = 0.0, context: float = 0.0, n_frames_of=None):
+                      min_sec: float = 0.0, context=None, n_frames_of=None):
     """One clip per segment: the whole segment minus `margin` seconds at both ends, or, with
-    context > 0, the whole segment plus context x its length on both sides (no margin).
+    a context (not None), the whole segment plus context x its length on both sides (no
+    margin; context 0 = exactly the segment).
     Returns (DataFrame, skipped-per-phase): segments shorter than `min_sec` are skipped."""
     rows, skipped = [], defaultdict(int)
     for r in seg.itertuples(index=False):
         fps = fps_of[r.video_id]
-        if context > 0:
+        if context is not None:
             pad = int(round(context * (r.end_frame - r.start_frame + 1)))
             first = max(0, r.start_frame - pad)
             last = min(int(n_frames_of[r.video_id]) - 1, r.end_frame + pad)
@@ -112,7 +114,7 @@ def whole_phase_clips(seg: pd.DataFrame, fps_of: dict, margin: float = 0.0,
             continue
         row = {"video_id": r.video_id, "phase_id": r.phase_id,
                "phase_name": r.phase_name, "start_frame": first, "end_frame": last}
-        if context > 0:
+        if context is not None:
             row.update({"target_start_frame": r.start_frame, "target_end_frame": r.end_frame,
                         "target_share": round(core / (last - first + 1), 4)})
         rows.append(row)
@@ -155,9 +157,10 @@ def main():
                         "0 = all candidates (no sampling, classes not balanced)")
     p.add_argument("--min_phase_sec", type=float, default=5.0,
                    help="whole phase mode: skip segments shorter than this after the margin")
-    p.add_argument("--context", type=float, default=0.0,
+    p.add_argument("--context", type=float, default=None,
                    help="whole phase mode: add this fraction of the segment's length before "
-                        "and after it (0.25 -> target is 2/3 of the clip); see above")
+                        "and after it (0.25 -> target is 2/3 of the clip; 0 -> exactly the "
+                        "segment, asked the same way); see above")
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
     p.add_argument("--list_tag", default="",
                    help="added to the file name, to keep several lists side by side (e.g. n100)")
@@ -166,7 +169,7 @@ def main():
     p.add_argument("--force", action="store_true", help="overwrite an existing clip list")
     args = parse_args(p)
     stride = args.stride or args.clip_len
-    if args.context > 0:
+    if args.context is not None:
         if not is_whole_phase(args.clip_len):
             raise SystemExit("--context needs --clip_len 0 (whole phase segments)")
         args.list_tag = args.list_tag or f"ctx{round(args.context * 100)}"
@@ -214,7 +217,7 @@ def main():
     per_class = []
     length = "whole phase segments" if whole else (f"clip_len={fmt_num(args.clip_len)}s "
                                                     f"stride={fmt_num(stride)}s")
-    edge = (f"context={fmt_num(args.context)} x length per side" if args.context > 0
+    edge = (f"context={fmt_num(args.context)} x length per side" if args.context is not None
             else f"margin={fmt_num(args.margin_sec)}s")
     print(f"\nsplit={args.split} label_set={args.label_set} {length} {edge}")
     print(f"{'class <- phase':<40}{'segments':>9}{'too_short':>10}{'candidates':>11}"
@@ -249,7 +252,7 @@ def main():
     # round-robin over classes so that --limit N keeps classes balanced
     clips = pd.concat(per_class).sort_values(["rank", "class_id"], kind="stable")
     clips["clip_len_sec"] = float(args.clip_len)
-    ctx = f"_c{round(args.context * 100)}" if args.context > 0 else ""
+    ctx = f"_c{round(args.context * 100)}" if args.context is not None else ""
     clips["clip_id"] = [f"v{v}_f{s}_L{len_tag(args.clip_len)}{ctx}"
                         for v, s in zip(clips.video_id, clips.start_frame)]
     cols = ["clip_id", "video_id", "class_id", "class_name", "phase_id", "phase_name",
@@ -258,7 +261,7 @@ def main():
         clips["duration_sec"] = [round((e - s + 1) / fps_of[v], 2) for v, s, e in
                                  zip(clips.video_id, clips.start_frame, clips.end_frame)]
         cols.append("duration_sec")
-    if args.context > 0:  # the target phase inside the clip, and what the model is asked
+    if args.context is not None:  # the target phase inside the clip, and what the model is asked
         clips["question"] = "majority"
         cols += ["target_start_frame", "target_end_frame", "target_share", "question"]
     clips = clips[cols]

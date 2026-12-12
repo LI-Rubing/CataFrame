@@ -22,6 +22,10 @@ McNemar (exact binomial on the clips where exactly one of the two is right) is t
 paired test (McNemar, 1947; Dietterich, 1998); it treats clips as independent, so read it
 together with the bootstrap CI. Holm (1979) adjusts the p-values of the primary comparisons:
 every selector vs uniform at every K, except uniform_ends, the random seeds and the oracle.
+Input variants (run.py --position_hint / --as_video, named e.g. uniform+pos, uniform+video) are
+reference rows: compared with plain uniform at the same K, never in the Holm family, not in
+metric_vs_k.png. For the oracle, any_correct is the share of clips where at least one scored
+frame alone is classified correctly.
 
 --pred chooses which prediction is scored: gen (the generated answer), prob (most probable
 option), cal_grey (default, bias-corrected with grey images; the plan's main result) or
@@ -49,9 +53,15 @@ def is_random(name: str) -> bool:
     return name.startswith("random_s")
 
 
+def is_variant(name: str) -> bool:
+    """Another input of the same frames (uniform+pos, uniform+video): a reference row."""
+    return "+" in name
+
+
 def order_key(name: str):
     rank = {"text_only": 0, "uniform": 1, "uniform_ends": 2}.get(name, 3)
-    return (rank + (1 if is_random(name) else 0) + (2 if name == "oracle" else 0), name)
+    return (rank + (1 if is_random(name) else 0) + (2 if name == "oracle" else 0)
+            + (4 if is_variant(name) else 0), name)
 
 
 def predictions(df, kind, priors):
@@ -221,9 +231,13 @@ def main():
             msel = runs[sel, k].loc[common, "selected_indices"]
             row["same_as_uniform"] = float(np.mean(
                 [len(set(a) & set(b)) / max(len(a), 1) for a, b in zip(msel, usel)]))
+        if "select_details" in d and d["select_details"].notna().any():
+            row["any_correct"] = float(np.mean([bool(x and x.get("any_correct"))
+                                                for x in d["select_details"]]))
         rows.append(row)
     table = pd.DataFrame(rows)
     primary = (~table.selector.isin(NOT_PRIMARY) & ~table.selector.map(is_random)
+               & ~table.selector.map(is_variant)
                & table.get("mcnemar_p", pd.Series(np.nan, index=table.index)).notna())
     table["primary"] = primary
     table["mcnemar_p_holm"] = np.nan
@@ -238,7 +252,7 @@ def main():
 
     show = ["selector", "k", "accuracy", "acc_lo", "acc_hi", "macro_f1", "f1_lo", "f1_hi"]
     show += [c for c in ("d_f1", "d_f1_lo", "d_f1_hi", "mcnemar_p", "mcnemar_p_holm",
-                         "same_as_uniform", "select_ms_median") if c in table]
+                         "same_as_uniform", "select_ms_median", "any_correct") if c in table]
     print(f"{name}: {len(common)} clips from {ref['video_id'].nunique()} videos, "
           f"{args.n_boot} video-level bootstrap resamples")
     print(table[show].to_string(index=False, float_format=lambda x: f"{x:.3f}"))
@@ -270,8 +284,8 @@ def plot_vs_k(table, args, path, title):
     txt = table[table.selector == "text_only"]
     if not txt.empty:
         ax.axhline(txt[m].iloc[0], color="0.4", ls=":", label="text only")
-    for sel, g in table[~table.selector.map(is_random) & (table.selector != "text_only")] \
-            .groupby("selector", sort=False):
+    base = ~table.selector.map(is_random) & ~table.selector.map(is_variant)
+    for sel, g in table[base & (table.selector != "text_only")].groupby("selector", sort=False):
         g = g.sort_values("k")
         style = dict(lw=2.5, color="black") if sel == "uniform" else (
             dict(ls="--", color="tab:red") if sel == "oracle" else {})
@@ -344,7 +358,7 @@ def length_table(preds, ref, y, args, path):
         long_[m] = dur[m] > np.median(dur[m])
     rows = []
     for (s, k), pred in preds.items():
-        if s == "text_only":
+        if s.startswith("text_only"):
             continue
         right = pred == y
         rows.append({"selector": s, "k": k,
