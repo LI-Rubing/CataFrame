@@ -7,21 +7,30 @@ import numpy as np
 class FrameSelector(Protocol):
     name: str
 
-    def select(self, frames: list[np.ndarray], k: int) -> list[int]:
+    def select(self, frames: list[np.ndarray], k: int,
+               query: list[str] | None = None) -> list[int]:
         """
-        frames: all candidate frames of one clip (RGB, HxWx3, uint8), in temporal order
+        frames: all candidate frames of one clip (RGB, HxWx3, uint8), in temporal order.
+                Do not modify them: the same arrays are sent to the VLM afterwards.
         k:      number of frames to select
+        query:  the descriptions of ALL classes in the prompt (the same for every clip), for
+                query-aware methods such as BOLT. It never says which class is correct.
+                Other methods ignore it.
         returns indices into `frames`, length k, sorted ascending, no duplicates
                 (if len(frames) < k, return all indices)
 
-        A selector sees only the pixels: never labels, phase names, or the clip's
-        position in the video.
+        A selector sees only the pixels and the query: never labels, the correct phase, or
+        the clip's position in the video.
         """
         ...
 
 
 def check_selection(idx, n_frames: int, k: int) -> list[int]:
     """Validate a selector's output (called by run.py for every clip)."""
+    idx = list(idx)
+    if any(isinstance(i, (bool, np.bool_)) or not isinstance(i, (int, np.integer))
+           for i in idx):
+        raise ValueError(f"indices must be integers: {idx!r}")
     idx = [int(i) for i in idx]
     expected = min(k, n_frames)
     if len(idx) != expected:

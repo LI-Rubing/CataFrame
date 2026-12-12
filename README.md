@@ -136,10 +136,21 @@ python run.py --split val --label_set rel4 --k 4 --model Qwen/Qwen3-VL-8B-Instru
 ## Adding a frame selection method
 
 1. Copy `frame_selectors/_template.py` to e.g. `frame_selectors/histogram.py`, implement
-   `select(frames, k) -> list[int]` (RGB uint8 frames in temporal order; return k sorted,
-   distinct indices; look only at pixels).
+   `select(frames, k, query=None) -> list[int]` (RGB uint8 frames in temporal order; return k
+   sorted, distinct indices; look only at pixels). `query` holds the prompt's descriptions of all
+   classes, for query-aware methods; other methods ignore it.
 2. Register it in `frame_selectors/__init__.py`: `SELECTORS["histogram"] = HistogramSelector`.
-3. `python run.py --selector histogram --k 4 ...` then `python evaluate.py`.
+3. Test it without a GPU: `python check_selectors.py --selectors histogram`. It checks the
+   output, measures the selection time and saves pictures of the selected frames in
+   `results/selector_check/`.
+4. `python run.py --selector histogram --k 4 ...` then `python evaluate.py`.
+
+Put hyperparameters in the method's name (`motion_max_w5`), because result files are named after
+it. You never have to clear the selection cache by hand. Selections are recomputed when the method's
+file (or a file in `frame_selectors/` that it imports at the top), its instance attributes, the
+class descriptions or the frame extraction settings change, and `run.py` then refuses to add to a result file made with the old version: rename or delete that
+file. If a method's settings live outside the instance, or its attributes are not JSON-compatible,
+add a method `cache_parameters()` that returns all settings as a dictionary.
 
 The package is called `frame_selectors/` rather than `selectors/` (as in SPEC.md) because a
 top-level `selectors` package shadows Python's standard-library `selectors` module, which
@@ -155,6 +166,7 @@ top-level `selectors` package shadows Python's standard-library `selectors` modu
 | `meta/clips_{split}_len{L}.csv` | fixed clip list |
 | `cache/frames/{clip_id}/` | candidate frames (JPEG) + `meta.json` with original frame numbers |
 | `results/{split}/{selector}_k{K}_len{L}_{model}.jsonl` | one record per clip |
+| `results/selector_check/` | pictures of selected frames from `check_selectors.py` |
 | `results/{split}/eval/` | per-phase metrics and confusion matrix per result file |
 | `results/summary.csv` | one row per setting: accuracy, macro-F1, invalid rate, latency, baselines |
 
@@ -169,9 +181,9 @@ top-level `selectors` package shadows Python's standard-library `selectors` modu
   (val accuracy ≈ 0.10, same as text-only). fp16 and fp32 give identical outputs and the model
   does describe the images correctly, so this is model behaviour, not a pipeline bug. This is
   why the main label set became `rel4`.
-- `rel4`, 8B, uniform, val (64 clips), prompt v2: accuracy 0.375 / 0.391 / 0.438 for
-  K = 2 / 4 / 6 (text-only 0.25). Irrigation and aspiration is almost always predicted as
-  Phacoemulsification. Note that val is small (SE ≈ 6 points).
+- `rel4`, 8B, uniform (the version now called `uniform_ends`), val (64 clips), prompt v2:
+  accuracy 0.375 / 0.391 / 0.438 for K = 2 / 4 / 6 (text-only 0.25). Irrigation and aspiration
+  is almost always predicted as Phacoemulsification. Note that val is small (SE ≈ 6 points).
 - Multi-GPU loading (`device_map="auto"`) needs `psutil`.
 
 ## Prompt
