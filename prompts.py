@@ -99,6 +99,15 @@ def build_query(label_set: str = "all10") -> list[str]:
     return [DESCRIPTIONS[label_set][cid] for cid, _, _ in classes(label_set)]
 
 
+def n_scored_options(label_set: str):
+    """Number of options to score by their first token; None if that is impossible.
+
+    "10" starts with the same token as "1", so all10 is judged by the generated text only.
+    """
+    n = len(classes(label_set))
+    return n if n <= 9 else None
+
+
 def parse_output(text: str, label_set: str = "all10"):
     """First integer in 1..n_options in the output -> class_id; None if invalid."""
     cls = classes(label_set)

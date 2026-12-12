@@ -49,28 +49,44 @@ class VLM:
         content.append({"type": "text", "text": prompt})
         return [{"role": "user", "content": content}]
 
+    def option_token_ids(self, n: int) -> list[int]:
+        """Token ids of the answers "1".."n"; each must be exactly one token."""
+        ids = [self.processor.tokenizer.encode(str(i), add_special_tokens=False)
+               for i in range(1, n + 1)]
+        if any(len(t) != 1 for t in ids):
+            raise ValueError(f"options 1..{n} are not single tokens: {ids}")
+        return [t[0] for t in ids]
+
     @torch.inference_mode()
-    def _generate(self, conversations):
+    def _generate(self, conversations, option_ids=None):
+        """Returns (texts, probs). probs[i]: softmax over the option tokens at the first
+        generated position; None without option_ids."""
         inputs = self.processor.apply_chat_template(
             conversations, tokenize=True, add_generation_prompt=True,
             return_dict=True, return_tensors="pt", padding=True,
         ).to(self.model.device)
         out = self.model.generate(**inputs, max_new_tokens=self.max_new_tokens,
-                                  do_sample=False, temperature=None, top_p=None, top_k=None)
-        new = out[:, inputs["input_ids"].shape[1]:]
-        return [t.strip() for t in
-                self.processor.batch_decode(new, skip_special_tokens=True)]
+                                  do_sample=False, temperature=None, top_p=None, top_k=None,
+                                  return_dict_in_generate=True,
+                                  output_logits=option_ids is not None)
+        new = out.sequences[:, inputs["input_ids"].shape[1]:]
+        texts = [t.strip() for t in
+                 self.processor.batch_decode(new, skip_special_tokens=True)]
+        probs = [None] * len(texts)
+        if option_ids is not None:
+            probs = out.logits[0][:, option_ids].float().softmax(-1).tolist()
+        return texts, probs
 
-    def generate(self, batch):
+    def generate(self, batch, option_ids=None):
         """batch: list of (images: list[PIL.Image], prompt: str).
 
-        Returns (outputs, latency_per_item_sec, used_batch_size).
+        Returns (outputs, probs, latency_per_item_sec, used_batch_size).
         On CUDA OOM the batch is retried one item at a time.
         """
         convs = [self._messages(ims, p) for ims, p in batch]
         t0 = time.time()
         try:
-            outs = self._generate(convs)
+            outs, probs = self._generate(convs, option_ids)
             bs = len(convs)
         except torch.cuda.OutOfMemoryError:
             if len(convs) == 1:
@@ -78,8 +94,10 @@ class VLM:
             print(f"\n  OOM with batch={len(convs)}, falling back to batch=1")
             torch.cuda.empty_cache()
             t0 = time.time()
-            outs = [self._generate([c])[0] for c in convs]
+            parts = [self._generate([c], option_ids) for c in convs]
+            outs = [t for texts, _ in parts for t in texts]
+            probs = [p for _, ps in parts for p in ps]
             bs = 1
         if torch.cuda.is_available():
             torch.cuda.synchronize()
-        return outs, (time.time() - t0) / len(convs), bs
+        return outs, probs, (time.time() - t0) / len(convs), bs
