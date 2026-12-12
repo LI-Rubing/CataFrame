@@ -49,26 +49,39 @@ How E1 is read, decided before test:
 
 ## How to run (telecom, Slurm)
 
+On the login node:
+
 ```bash
 git pull
-python scripts/exp1/download_models.py        # once, on the login node
-sbatch scripts/exp1/run_exp1.sh smoke         # every setting on 2 val samples (~30 min)
-# log: logs/exp1_<job>.log must end with "EXP1 smoke: ALL STEPS DONE"
-sbatch scripts/exp1/run_exp1.sh val           # all val samples; earlier val results are reused
+python scripts/exp1/download_models.py        # once
+bash scripts/exp1/submit_exp1.sh smoke        # one GPU job: every setting on 2 val samples
+# its log, logs/exp1_<job>.log, must end with "EXP1 smoke part all: ALL STEPS DONE"
+bash scripts/exp1/submit_exp1.sh val          # 7 jobs, see below
 python scripts/exp1/summary.py --split val --results_dir results_exp1   # look at it together
-sbatch scripts/exp1/run_exp1.sh test          # ONCE
+bash scripts/exp1/submit_exp1.sh test         # ONCE
 python scripts/exp1/summary.py --split test --results_dir results_exp1
 ```
 
-Re-submitting the same command continues where it stopped. Results go to `results_exp1/`
-(the smoke run to `results_smoke/`), so they never mix with older runs in `results/`; for
-`summary.py` add `--results_dir results_exp1`. To reuse the first val run of ctx25, copy it
-before the val job: `mkdir -p results_exp1/val && cp results/val/*ctx25* results_exp1/val/`. Disk: test candidates take about
-2.5 GB (ctx25) + 1.6 GB (ctx0).
+`submit_exp1.sh val|test` submits: `prep` (CPU partition: extracts the candidate frames) ->
+parts 1-5 (one A40 each, all at the same time once prep succeeded) -> `analyze` (CPU, once
+all parts ended; writes results_exp1/analysis/ and prints the summary). The parts:
 
-The oracle stores whether any single frame alone is classified correctly (`any_correct`).
-Oracle selections made before this was added (the first val run) lack it; delete
-`cache/selections/oracle` and `results/val/oracle_*ctx25*` to get it on val too.
+| Part | Runs |
+|---|---|
+| 1 | E1 uniform, uniform_ends, random_s0-s4, text-only |
+| 2 | E1 sharpness_uniform, hist_coverage, hist_diff, motion_max, motion_min |
+| 3 | E1 dinov2_coverage, bolt_clip, oracle |
+| 4 | E2 ctx0 and 10-second clips |
+| 5 | E3 position hint, E4 video input and 16 frames |
+
+Each part writes its own result files, so they cannot clash. A part that stopped (time limit
+of 24 h, an error) is re-submitted alone and continues where it stopped:
+`sbatch -p A40 --gres=gpu:1 scripts/exp1/run_exp1.sh test 3`, then the analysis:
+`sbatch -p CPU scripts/exp1/run_exp1.sh test analyze`. Other partitions:
+`GPU_PARTITION=A100 CPU_PARTITION=CPU bash scripts/exp1/submit_exp1.sh val`.
+
+Results go to `results_exp1/` (the smoke run to `results_smoke/`), apart from older runs in
+`results/`. Disk: test candidates take about 2.5 GB (ctx25) + 1.6 GB (ctx0).
 
 Optional, after test: E5 model scale (Qwen3-VL-2B / 4B, uniform and the best method,
 `--model`), and E6 how many samples a conclusion needs (resampling of E1, no model runs;

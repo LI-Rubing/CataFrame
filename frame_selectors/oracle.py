@@ -42,7 +42,9 @@ class OracleSelector:
         self.last_details = None
 
     def cache_parameters(self):
-        return {"max_scored": self.max_scored}
+        # "details": selections cached since run.py stores last_details (any_correct); older
+        # cached selections lack it, so they get another key and are not reused
+        return {"max_scored": self.max_scored, "details": 1}
 
     def scored_indices(self, n: int) -> list[int]:
         step = max(1, math.ceil(n / self.max_scored))
