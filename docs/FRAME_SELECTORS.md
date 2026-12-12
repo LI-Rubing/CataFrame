@@ -51,6 +51,7 @@ The fixed lists are `meta/clips_{val,test}_lenphase_rel4_ctx25.csv`. They were m
 ```bash
 python extract_frames.py --split val --label_set rel4 --clip_len 0 --list_tag ctx25
 python sweep.py --split val --label_set rel4 --clip_len 0 --list_tag ctx25 --ks 2 4 6 \
+  --model Qwen/Qwen3-VL-8B-Instruct \
   --selectors uniform sharpness_uniform hist_coverage motion_max motion_min dinov2_coverage oracle \
   --text_only
 python analyze.py --split val --label_set rel4 --clip_len 0 --list_tag ctx25
