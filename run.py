@@ -5,8 +5,9 @@
         --model Qwen/Qwen3-VL-8B-Instruct
     python run.py --split test --text_only
 
-Results: results/{split}/{selector}_k{K}_len{L}_{model_short}.jsonl (one line per clip,
-written as soon as the clip is done). Re-running skips clip_ids already in the file.
+Results: results/{split}/{selector}_k{K}_len{L}[_{label_set}][_{list_tag}]_{model_short}.jsonl
+(one line per clip, written as soon as the clip is done). Re-running skips clip_ids already in
+the file.
 Frames must have been cached with extract_frames.py first.
 
 Each record also stores (label sets with at most 9 classes, e.g. rel4; otherwise null):
@@ -25,10 +26,9 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from common import (clips_path, fmt_num, frame_dir, is_cached, model_short, parse_args,
-                    seed_everything)
+from common import (clips_path, fmt_num, frame_dir, is_cached, list_suffix, model_short,
+                    parse_args, seed_everything)
 from frame_selectors import check_selection, get_selector, selector_key
-from label_sets import suffix
 from prompts import (PROMPT_VERSION, build_prompt, build_query, build_text_only_prompt,
                      n_scored_options, parse_output)
 
@@ -36,7 +36,7 @@ from prompts import (PROMPT_VERSION, build_prompt, build_query, build_text_only_
 def result_path(args) -> str:
     L = fmt_num(args.clip_len)
     ms = model_short(args.model, args.quant)
-    sx = suffix(args.label_set)
+    sx = list_suffix(args.label_set, args.list_tag)
     name = (f"textonly_len{L}{sx}_{ms}" if args.text_only
             else f"{args.selector}_k{args.k}_len{L}{sx}_{ms}")
     return os.path.join(args.results_dir, args.split, name + ".jsonl")
@@ -107,6 +107,7 @@ def main():
     p.add_argument("--k", type=int, default=4)
     p.add_argument("--clip_len", type=float, default=10)
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
+    p.add_argument("--list_tag", default="", help="which clip list, e.g. n100 (see README)")
     p.add_argument("--model", default="Qwen/Qwen3-VL-2B-Instruct")
     p.add_argument("--quant", default="none", choices=["none", "4bit", "8bit"])
     p.add_argument("--batch_size", type=int, default=1)
@@ -121,7 +122,8 @@ def main():
     args = parse_args(p)
     seed_everything(args.seed)
 
-    clips = pd.read_csv(clips_path(args.meta_dir, args.split, args.clip_len, args.label_set))
+    clips = pd.read_csv(clips_path(args.meta_dir, args.split, args.clip_len, args.label_set,
+                                   args.list_tag))
     if "class_id" not in clips:  # clip lists made before label sets existed (all10)
         clips["class_id"] = clips["phase_id"]
     if args.limit:
@@ -171,7 +173,7 @@ def main():
     base = {"selector": "text_only" if args.text_only else args.selector,
             "k": 0 if args.text_only else args.k, "clip_len_sec": args.clip_len,
             "model": args.model, "quant": args.quant, "prompt_version": PROMPT_VERSION,
-            "label_set": args.label_set, "selector_key": key}
+            "label_set": args.label_set, "list_tag": args.list_tag, "selector_key": key}
 
     def record(c, raw, probs, latency, idx=None, frame_numbers=None, select_sec=None,
                frame_cache_id=None, cf_probs=None):

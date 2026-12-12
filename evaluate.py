@@ -65,6 +65,7 @@ def mean_priors(dfs, meta_dir):
     found = {}
     for path, df in dfs.items():
         if (split_of(path) == "val" and (df["selector"] == "uniform").all() and has_probs(df)
+                and (df["list_tag"] == "").all()
                 and setting(df) is not None and is_full_val(df, meta_dir)):
             found.setdefault(setting(df), []).append((path, df))
     for files in found.values():
@@ -98,6 +99,8 @@ def load(path):
     if "label_set" not in df:
         df["label_set"] = "all10"
     df["label_set"] = df["label_set"].fillna("all10")
+    if "list_tag" not in df:
+        df["list_tag"] = ""
     if "class_id" not in df:
         df["class_id"] = df["phase_id"]
     pred_col = "pred_class_id" if "pred_class_id" in df else "pred_phase_id"
@@ -149,6 +152,7 @@ def evaluate_file(path, df, priors):
     first = df.iloc[0]
     row = {
         "split": split_of(path), "label_set": label_set,
+        "list_tag": first["list_tag"],
         "selector": first["selector"], "k": int(first["k"]),
         "clip_len": first["clip_len_sec"], "model": first["model"].split("/")[-1],
         "quant": first["quant"], "prompt_version": ",".join(sorted(df.prompt_version.unique())),
@@ -224,17 +228,18 @@ def main():
             print("   no cal_mean: it needs `uniform` results on the full val list for the same "
                   "K, model and prompt")
 
-    summary = pd.DataFrame(rows).sort_values(["split", "label_set", "clip_len", "model",
-                                              "selector", "k"])
+    summary = pd.DataFrame(rows).sort_values(["split", "label_set", "list_tag", "clip_len",
+                                              "model", "selector", "k"])
     out = os.path.join(args.results_dir, "summary.csv")
     summary.to_csv(out, index=False, float_format="%.4f")
-    cols = ["split", "label_set", "selector", "k", "clip_len", "model", "quant", "n_clips", "accuracy",
-            "macro_f1", "invalid_rate", "mean_latency_sec", "random_acc", "majority_acc"]
+    cols = ["split", "label_set", "list_tag", "selector", "k", "clip_len", "model", "quant",
+            "n_clips", "accuracy", "macro_f1", "invalid_rate", "mean_latency_sec", "random_acc",
+            "majority_acc"]
     print("\n== summary")
     cols += [c for c in ("prob_agreement", "cal_grey_accuracy", "cal_grey_macro_f1",
                          "cal_mean_accuracy", "cal_mean_macro_f1") if c in summary]
     print(summary[cols].to_string(index=False, float_format=lambda x: f"{x:.3f}"))
-    if summary.groupby(["split", "label_set"]).n_clips.nunique().max() > 1:
+    if summary.groupby(["split", "label_set", "list_tag"]).n_clips.nunique().max() > 1:
         print("NOTE: result files cover different numbers of clips (--limit); "
               "compare rows only at equal n_clips.")
     print(f"saved {out}")

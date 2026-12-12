@@ -2,7 +2,8 @@
 
     python make_clips.py --split val --clip_len 10 --clips_per_phase 10
 Outputs: {meta_dir}/splits.json (created once, then reused)
-         {meta_dir}/clips_{split}_len{L}.csv (created once; use --force to regenerate)
+         {meta_dir}/clips_{split}_len{L}[_{label_set}][_{list_tag}].csv
+         (created once; use --force to regenerate)
 
 A clip is a fixed-length window lying entirely inside one contiguous same-phase
 segment, so it has exactly one phase label.
@@ -110,6 +111,8 @@ def main():
     p.add_argument("--clips_per_phase", type=int, default=10,
                    help="clips per CLASS; a merged class takes equal shares from its phases")
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
+    p.add_argument("--list_tag", default="",
+                   help="added to the file name, to keep several lists side by side (e.g. n100)")
     p.add_argument("--n_val_videos", type=int, default=10)
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--force", action="store_true", help="overwrite an existing clip list")
@@ -136,7 +139,7 @@ def main():
         print(f"  {name}: videos per surgeon {cnt}")
 
     # ---- clip list (fixed once created) ----
-    out = clips_path(args.meta_dir, args.split, args.clip_len, args.label_set)
+    out = clips_path(args.meta_dir, args.split, args.clip_len, args.label_set, args.list_tag)
     if os.path.exists(out) and not args.force:
         print(f"{out} already exists; it is fixed and shared. Use --force to regenerate.")
         return
@@ -178,7 +181,7 @@ def main():
 
     # round-robin over classes so that --limit N keeps classes balanced
     clips = pd.concat(per_class).sort_values(["rank", "class_id"], kind="stable")
-    clips["clip_len_sec"] = args.clip_len
+    clips["clip_len_sec"] = float(args.clip_len)
     clips["clip_id"] = [f"v{v}_f{s}_L{fmt_num(args.clip_len)}"
                         for v, s in zip(clips.video_id, clips.start_frame)]
     clips = clips[["clip_id", "video_id", "class_id", "class_name", "phase_id", "phase_name",
