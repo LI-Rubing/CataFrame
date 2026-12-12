@@ -16,8 +16,10 @@ import numpy as np
 class ClassScorer:
     """Asks the loaded VLM (run.py creates it)."""
 
-    def __init__(self, vlm, label_set: str, option_ids: list[int], batch_size: int = 8):
+    def __init__(self, vlm, label_set: str, option_ids: list[int], batch_size: int = 8,
+                 question: str = "single"):
         self.vlm, self.label_set, self.option_ids = vlm, label_set, option_ids
+        self.question = question
         self.batch_size = batch_size
         self.n_classes = len(option_ids)
         self.reset()
@@ -30,7 +32,8 @@ class ClassScorer:
 
         from prompts import build_prompt
         _check(frame_sets)
-        batch = [([Image.fromarray(f) for f in fs], build_prompt(len(fs), self.label_set))
+        batch = [([Image.fromarray(f) for f in fs],
+                  build_prompt(len(fs), self.label_set, self.question))
                  for fs in frame_sets]
         probs, sec = self.vlm.option_probs(batch, self.option_ids, self.batch_size)
         self.calls += len(frame_sets)

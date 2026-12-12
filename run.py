@@ -6,8 +6,8 @@
     python run.py --split test --text_only
 
 Results: results/{split}/{selector}_k{K}_len{L}[_{label_set}][_{list_tag}]_{model_short}.jsonl
-(one line per clip, written as soon as the clip is done). Re-running skips clip_ids already in
-the file.
+(L = 'phase' for whole phase segments, --clip_len 0). One line per clip, written as soon as
+the clip is done. Re-running skips clip_ids already in the file.
 Frames must have been cached with extract_frames.py first.
 
 Each record also stores (label sets with at most 9 classes, e.g. rel4; otherwise null):
@@ -29,16 +29,17 @@ import numpy as np
 import pandas as pd
 from PIL import Image
 
-from common import (clips_path, fmt_num, frame_dir, is_cached, list_suffix, load_results,
+from common import (clips_path, frame_dir, is_cached, len_tag, list_suffix, load_results,
                     model_short, parse_args, seed_everything)
-from frame_selectors import check_selection, get_selector, selector_key, uses_model
+from frame_selectors import check_selection, get_selector, selector_key, uses_label, uses_model
 from frame_selectors.scorer import ClassScorer
-from prompts import (PROMPT_VERSION, build_prompt, build_query, build_text_only_prompt,
+from label_sets import class_ids
+from prompts import (QUESTIONS, build_prompt, build_query, build_text_only_prompt, prompt_version,
                      n_scored_options, parse_output)
 
 
 def result_path(args) -> str:
-    L = fmt_num(args.clip_len)
+    L = len_tag(args.clip_len)
     ms = model_short(args.model, args.quant)
     sx = list_suffix(args.label_set, args.list_tag)
     name = (f"textonly_len{L}{sx}_{ms}" if args.text_only
@@ -77,8 +78,11 @@ def load_frames(cache_dir: str, clip_id: str):
 
 
 def select_cached(selector, key, cache_dir, clip_id, frames, k, query, frame_cache_id,
-                  scorer=None):
+                  scorer=None, label=None):
     """Reuse a selection only for the same selector, query and candidate frames.
+
+    label (0-based position of the true class in the prompt) is passed only to selectors
+    with uses_label (the oracle upper bound, analysis only).
 
     Returns (indices, info): info holds select_sec and, for selectors that use the model,
     select_model_calls and select_model_images.
@@ -93,8 +97,9 @@ def select_cached(selector, key, cache_dir, clip_id, frames, k, query, frame_cac
             return check_selection(r["indices"], len(frames), k), info
     if uses_model(selector):
         scorer.reset()
+        extra = {"label": label} if uses_label(selector) else {}
         t0 = time.perf_counter()
-        idx = selector.select(frames, k, query=query, scorer=scorer)
+        idx = selector.select(frames, k, query=query, scorer=scorer, **extra)
         info = {"select_sec": round(time.perf_counter() - t0, 6),
                 "select_model_calls": scorer.calls, "select_model_images": scorer.images}
     else:
@@ -117,7 +122,8 @@ def get_args(argv=None):
     p.add_argument("--split", default="val", choices=["val", "test"])
     p.add_argument("--selector", default="uniform")
     p.add_argument("--k", type=int, default=4)
-    p.add_argument("--clip_len", type=float, default=10)
+    p.add_argument("--clip_len", type=float, default=10,
+                   help="seconds; 0 = whole phase segments (see make_clips.py)")
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
     p.add_argument("--list_tag", default="", help="which clip list, e.g. n100 (see README)")
     p.add_argument("--model", default="Qwen/Qwen3-VL-2B-Instruct")
@@ -147,15 +153,22 @@ def run(args, get_vlm=load_vlm):
                                    args.list_tag))
     if "class_id" not in clips:  # clip lists made before label sets existed (all10)
         clips["class_id"] = clips["phase_id"]
+    # what the model is asked (prompts.QUESTIONS); lists from make_clips.py --context say
+    # "majority", older lists have no column and use the original question
+    questions = set(clips["question"]) if "question" in clips else {"single"}
+    if len(questions) != 1 or not questions <= set(QUESTIONS):
+        raise SystemExit(f"clip list has unknown or mixed questions {sorted(questions)}")
+    question = questions.pop()
     if args.limit:
         clips = clips.head(args.limit)
     out_path = result_path(args)
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     done = load_results(out_path)
     versions = {r.get("prompt_version") for r in done.values()}
-    if versions - {PROMPT_VERSION}:
+    pv = prompt_version(question)
+    if versions - {pv}:
         print(f"WARNING: {out_path} contains prompt versions {versions}, current is "
-              f"{PROMPT_VERSION}. Delete/rename the file to start fresh.")
+              f"{pv}. Delete/rename the file to start fresh.")
     if done and {r.get("model_revision") for r in done.values()} != {args.model_revision}:
         raise SystemExit(f"{out_path} uses another checkpoint revision; choose a fresh results directory")
     n_options = n_scored_options(args.label_set)
@@ -171,7 +184,7 @@ def run(args, get_vlm=load_vlm):
                              f"probabilities, which needs a label set with at most 9 classes "
                              f"(e.g. rel4), not {args.label_set!r}")
         key = selector_key(selector, query, {"model": args.model, "quant": args.quant,
-                                             "model_revision": args.model_revision, "prompt_version": PROMPT_VERSION})
+                                             "model_revision": args.model_revision, "prompt_version": pv})
         if done and {r.get("selector_key") for r in done.values()} != {key}:
             raise SystemExit(
                 f"{out_path} was made with a different version of selector {args.selector!r} "
@@ -200,7 +213,7 @@ def run(args, get_vlm=load_vlm):
     base = {"selector": "text_only" if args.text_only else args.selector,
             "k": 0 if args.text_only else args.k, "clip_len_sec": args.clip_len,
             "model": args.model, "model_revision": args.model_revision,
-            "quant": args.quant, "prompt_version": PROMPT_VERSION,
+            "quant": args.quant, "prompt_version": pv,
             "label_set": args.label_set, "list_tag": args.list_tag, "selector_key": key}
 
     def record(c, raw, probs, latency, idx=None, frame_numbers=None, sel_info=None,
@@ -229,15 +242,15 @@ def run(args, get_vlm=load_vlm):
         if args.text_only:
             # identical input for every clip -> one call, same answer for all clips
             outs, probs, latency, _ = vlm.generate(
-                [([], build_text_only_prompt(args.label_set))], option_ids)
+                [([], build_text_only_prompt(args.label_set, question))], option_ids)
             print(f"  text-only answer: {outs[0]!r} -> class {parse_output(outs[0], args.label_set)}")
             for c in todo.itertuples(index=False):
                 write(record(c, outs[0], probs[0], latency))
         else:
-            prompt = build_prompt(args.k, args.label_set)
+            prompt = build_prompt(args.k, args.label_set, question)
             rows = list(todo.itertuples(index=False))
             cf_probs = None
-            scorer = (ClassScorer(vlm, args.label_set, option_ids)
+            scorer = (ClassScorer(vlm, args.label_set, option_ids, question=question)
                       if uses_model(selector) else None)
             if option_ids:
                 size = Image.open(os.path.join(frame_dir(args.cache_dir, rows[0].clip_id),
@@ -246,6 +259,7 @@ def run(args, get_vlm=load_vlm):
                 cf_probs = vlm.generate([(grey, prompt)], option_ids)[1][0]
                 print("  content-free probabilities: "
                       + " ".join(f"{i}:{q:.3f}" for i, q in enumerate(cf_probs, 1)))
+            ids = class_ids(args.label_set)
             bs = args.batch_size
             i = 0
             while i < len(rows):
@@ -254,7 +268,8 @@ def run(args, get_vlm=load_vlm):
                 for c in chunk:
                     frames, meta = load_frames(args.cache_dir, c.clip_id)
                     idx, sec = select_cached(selector, key, args.cache_dir, c.clip_id, frames,
-                                             args.k, query, meta["frame_cache_id"], scorer)
+                                             args.k, query, meta["frame_cache_id"], scorer,
+                                             label=ids.index(int(c.class_id)))
                     sel.append((idx, [meta["frame_numbers"][j] for j in idx], sec,
                                 meta["frame_cache_id"]))
                     batch.append(([Image.fromarray(frames[j]) for j in idx], prompt))
