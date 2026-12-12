@@ -8,6 +8,10 @@ Rules (see base.py):
   - do not modify `frames` (copy a frame before drawing on it)
   - must be deterministic (seed any randomness with a fixed seed, e.g. 42)
   - load heavy models on the first call of select(), not in __init__
+  - to ask the VLM itself (e.g. HypoKFS): set `uses_model = True` and add a `scorer` argument,
+    select(frames, k, query=None, scorer=None); scorer.class_probs([[f1], [f2, f3]]) gives the
+    class probabilities for those frames (see scorer.py). Needs a label set with at most 9
+    classes (rel4).
 Test it without a GPU: python check_selectors.py --selectors my_method
 """
 import numpy as np
