@@ -3,9 +3,9 @@
 Effect of keyframe selection on zero-shot surgical phase recognition with a small VLM
 (Qwen3-VL-Instruct) on Cataract-101. See `SPEC.md` for the full specification.
 
-## Eight frame selectors (HAPI reproduction)
+## Frame selectors (HAPI reproduction)
 
-See [the runnable selector guide](docs/FRAME_SELECTORS.md) for all eight methods,
+See [the runnable selector guide](docs/FRAME_SELECTORS.md) for all methods,
 pinned dependencies/models, single-method commands and the complete 50-setting benchmark.
 Model execution requires the designated HAPI Linux CUDA host and
 `CATAFRAME_REMOTE_RUN=HAPI`.

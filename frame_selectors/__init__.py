@@ -25,6 +25,8 @@ from .appearance import HistCoverageSelector, SharpnessUniformSelector
 from .dinov2 import Dinov2CoverageSelector
 from .dafs_cached import DafsCachedSelector
 from .focus_adapter import FocusBlipAdapter, BlipTopKAdapter
+from .bolt import BoltBlipAdapter
+from .random_select import SEEDS as RANDOM_SEEDS, RandomSelector
 from .motion import MotionSelector
 from .oracle import OracleSelector
 
@@ -35,6 +37,8 @@ SELECTORS = {
     "dafs_cached": DafsCachedSelector,
     "focus_blip_hf": FocusBlipAdapter,
     "blip_topk_hf": BlipTopKAdapter,
+    "bolt_blip_hf": BoltBlipAdapter,
+    **{f"random_s{s}": functools.partial(RandomSelector, s) for s in RANDOM_SEEDS},
     "uniform": UniformSelector,
     "uniform_ends": UniformEndsSelector,
     "motion_max": functools.partial(MotionSelector, "max"),

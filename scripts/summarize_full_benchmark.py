@@ -5,7 +5,8 @@ import json
 from pathlib import Path
 
 METHODS = ('uniform', 'uniform_ends', 'sharpness_uniform', 'hist_coverage',
-           'dinov2_coverage', 'dafs_cached', 'focus_blip_hf', 'blip_topk_hf')
+           'dinov2_coverage', 'dafs_cached', 'focus_blip_hf', 'blip_topk_hf', 'bolt_blip_hf',
+           *(f'random_s{s}' for s in range(5)))
 REVISION = '0c351dd01ed87e9c1b53cbc748cba10e6187ff3b'
 
 
@@ -58,8 +59,10 @@ def main():
     p.add_argument('--output', type=Path, required=True, help='New directory; must not exist')
     args = p.parse_args()
     tables = audit(args.results, args.meta_dir)
+    n_records = sum(len(t) for t in tables.values())
     lines = ['# Full rel4 benchmark', '',
-             'Verified: 50 complete settings, 11600 records, frozen 8B revision and prompt.', '',
+             f'Verified: {len(tables)} complete settings, {n_records} records, '
+             'frozen 8B revision and prompt.', '',
              'Raw generated predictions; invalid outputs count as errors. FOCUS uses HF BLIP adaptation.', '']
     paired = []
     for split in ('val', 'test'):

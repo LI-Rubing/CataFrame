@@ -24,7 +24,8 @@ common=(--label_set rel4 --clip_len 10
   --quant none --batch_size 4 --max_new_tokens 10 --seed 42
   --results_dir "$CATAFRAME_BENCH_OUTPUT")
 methods=(uniform uniform_ends sharpness_uniform hist_coverage dinov2_coverage
-  dafs_cached focus_blip_hf blip_topk_hf)
+  dafs_cached focus_blip_hf blip_topk_hf bolt_blip_hf
+  random_s0 random_s1 random_s2 random_s3 random_s4)
 # Fixed settings on both splits; no fitting or prompt edits between them.
 "$CATAFRAME_PYTHON" -u sweep.py "${common[@]}" --split val \
   --selectors "${methods[@]}" --ks 2 4 6 --text_only
@@ -35,7 +36,9 @@ import csv, json, sys
 from pathlib import Path
 root = Path(sys.argv[1])
 methods = ['uniform', 'uniform_ends', 'sharpness_uniform', 'hist_coverage',
-           'dinov2_coverage', 'dafs_cached', 'focus_blip_hf', 'blip_topk_hf']
+           'dinov2_coverage', 'dafs_cached', 'focus_blip_hf', 'blip_topk_hf', 'bolt_blip_hf',
+           *(f'random_s{s}' for s in range(5))]
+n_settings = n_records = 0
 for split, suffix, count in [('val', '', 64), ('test', '_n100', 400)]:
     with open(f'meta/clips_{split}_len10_rel4{suffix}.csv') as stream:
         expected = {r['clip_id'] for r in csv.DictReader(stream)}
@@ -50,7 +53,9 @@ for split, suffix, count in [('val', '', 64), ('test', '_n100', 400)]:
         assert {r['clip_id'] for r in records} == expected, path
         assert all(r['model_revision'] == '0c351dd01ed87e9c1b53cbc748cba10e6187ff3b'
                    for r in records), path
-print('Verified all 50 settings and 11600 prediction records.', flush=True)
+        n_settings += 1
+        n_records += len(records)
+print(f'Verified all {n_settings} settings and {n_records} prediction records.', flush=True)
 PY
 "$CATAFRAME_PYTHON" evaluate.py --results_dir "$CATAFRAME_BENCH_OUTPUT"
 printf '\nFULL BENCHMARK COMPLETED: %s\n' "$CATAFRAME_BENCH_OUTPUT"

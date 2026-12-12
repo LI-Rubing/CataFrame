@@ -10,10 +10,13 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 from frame_selectors import SELECTORS, get_selector, selector_key, check_selection
 from frame_selectors.focus_adapter import FocusBlipAdapter, BlipTopKAdapter, require_remote_cuda
+from frame_selectors.bolt import BoltBlipAdapter, inverse_transform_indices
+from frame_selectors.uniform import midpoint_indices
 from run import get_args
 
 assert set(SELECTORS) == {'uniform', 'uniform_ends', 'sharpness_uniform', 'hist_coverage',
                           'dinov2_coverage', 'dafs_cached', 'focus_blip_hf', 'blip_topk_hf',
+                          'bolt_blip_hf', *(f'random_s{s}' for s in range(5)),
                           'motion_max', 'motion_min', 'oracle'}
 assert get_args(['--model_revision', 'test']).model_revision == 'test'
 for folder in ('focus', 'dafs'):
@@ -29,7 +32,8 @@ for name in SELECTORS:
 
 rng = np.random.default_rng(42)
 frames = [rng.integers(0, 256, (32, 32, 3), dtype=np.uint8) for _ in range(50)]
-for name in ('uniform', 'uniform_ends', 'sharpness_uniform', 'hist_coverage', 'dinov2_coverage'):
+for name in ('uniform', 'uniform_ends', 'sharpness_uniform', 'hist_coverage', 'dinov2_coverage',
+             *(f'random_s{s}' for s in range(5))):
     selector = get_selector(name)
     if name == 'dinov2_coverage':
         # Exercise only its coverage policy, not the encoder.
@@ -53,11 +57,38 @@ class Scores:
         self.forward_batches += 1
         self.pair_evaluations += len(images) * len(query)
         return [float(f[0, 0, 0]) / 255 for f in images]
-for cls in (FocusBlipAdapter, BlipTopKAdapter):
+for cls in (FocusBlipAdapter, BlipTopKAdapter, BoltBlipAdapter):
     selector = cls(Scores())
     for k in (2, 4, 6):
         a = check_selection(selector.select(frames, k, ['a', 'b', 'c', 'd']), 50, k)
         assert a == selector.select(frames, k, ['a', 'b', 'c', 'd'])
+# random: seeds differ, clips differ, same clip and seed repeat
+other = [rng.integers(0, 256, (32, 32, 3), dtype=np.uint8) for _ in range(50)]
+picks = {s: get_selector(f'random_s{s}').select(frames, 4) for s in range(5)}
+assert len({tuple(p) for p in picks.values()}) == 5
+assert get_selector('random_s0').select(other, 4) != picks[0]
+assert get_selector('random_s0').select(frames, 4) == picks[0]
+assert len({selector_key(get_selector(f'random_s{s}'), ['a']) for s in range(5)}) == 5
+# BOLT inverse transform sampling
+for k in (1, 2, 4, 6):
+    assert inverse_transform_indices([0.3] * 50, k) == midpoint_indices(50, k)
+peak = [0.0] * 50; peak[20] = 1.0
+for k in (2, 4, 6):
+    out = check_selection(inverse_transform_indices(peak, k), 50, k)
+    assert 20 in out and max(out) - min(out) <= k, out   # all near the single relevant frame
+ramp = list(range(50))
+out = inverse_transform_indices(ramp, 4)
+assert out == sorted(out) and np.mean(out) > 25        # pulled towards high scores
+assert inverse_transform_indices(ramp, 4, alpha=0.0)[0] < out[0]   # alpha=0: less pull
+two = [0.0] * 50; two[5] = two[44] = 1.0
+assert inverse_transform_indices(two, 2) == [5, 44]   # one quantile per peak, no duplicate
+assert inverse_transform_indices(ramp, 60) == list(range(50))
+for bad in (np.nan, np.inf, -np.inf):
+    try:
+        inverse_transform_indices([0, .1, .2, .8, 1, bad], 2); raise AssertionError(bad)
+    except ValueError:
+        pass
+assert inverse_transform_indices([0, .1, .2, .8, 1], 2) == [3, 4]
 # motion: a moving bright square on a still background, the rest of the clip static
 from frame_selectors.motion import MotionSelector
 from frame_selectors.oracle import OracleSelector
@@ -108,4 +139,4 @@ except RuntimeError:
 else:
     raise AssertionError('Expected local model execution rejection')
 assert 'torch' not in sys.modules
-print('PASS: registered methods incl. motion and oracle; vendored hashes; CPU/DINO policy; FOCUS/BLIP synthetic scoring; revision CLI; local execution blocked; no torch imported')
+print('PASS: registered methods incl. bolt, random seeds, motion and oracle; vendored hashes; CPU/DINO policy; FOCUS/BLIP synthetic scoring; revision CLI; local execution blocked; no torch imported')

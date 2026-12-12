@@ -72,6 +72,8 @@ Run test only once, after val, with `--split test`. The BLIP-based methods and
 | `dafs_cached` | Official DAFS option-attention scoring/pooling over fixed candidates | Qwen3-VL 2B |
 | `focus_blip_hf` | Pinned FOCUS policy with Hugging Face BLIP ITM scores | BLIP ITM large |
 | `blip_topk_hf` | Top K over all candidates using the same BLIP scores | BLIP ITM large |
+| `bolt_blip_hf` | BOLT inverse transform sampling over the same BLIP scores | BLIP ITM large |
+| `random_s0` … `random_s4` | K random frames, one seed per name (chance reference) | None |
 | `motion_max` / `motion_min` | Per equal temporal interval, the frame with the most / least residual motion (Farneback flow minus a SIFT + RANSAC homography) | None |
 | `oracle` | Upper bound, analysis only: scores ≤ 32 candidates one at a time and keeps the K with the highest probability of the **true** class | The experiment's VLM |
 
@@ -80,6 +82,19 @@ class. The one exception is `oracle` (`uses_label`, see `frame_selectors/base.py
 the true class, so it is never ranked; it shows whether the bottleneck is the model (oracle
 close to uniform) or the selection (oracle far above every method). BLIP averages scores equally over class descriptions, each truncated to 35
 tokens. FOCUS seed is 42, fps 5, min_gap_sec 0, with upstream constructor defaults.
+
+`bolt_blip_hf` follows BOLT (Liu et al., CVPR 2025; official `select_frames.py`):
+min-max normalised scores raised to alpha = 2.5 (the paper's value for EgoSchema,
+LongVideoBench and NextQA), then the inverse CDF at K quantiles. It uses the BLIP scores of
+`blip_topk_hf` instead of CLIP ViT-L/14, so the two differ only in the sampling rule.
+Quantiles are (i + 0.5)/K (the official code's linspace(1/K, 1 - 1/K, K) repeats the same
+quantile for K = 2); equal scores therefore give the uniform midpoints. Repeated frames,
+which the official code keeps, are replaced by the nearest free frame. All settings were
+fixed before running and are not tuned.
+
+`random_s0` to `random_s4` draw K frames without replacement. The draw depends on the seed
+and on the clip (a hash of subsampled pixels, used only as a seed), so it differs between
+clips and repeats exactly on reruns. Their spread is the chance band for the other methods.
 
 FOCUS uses an HF BLIP adapter rather than the authors' LAVIS scorer: it is an
 adaptation, not a numerically verified reproduction. DAFS is adapted to fixed cached
