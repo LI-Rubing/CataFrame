@@ -9,7 +9,6 @@ Re-run after adding new result files: the summary table is rebuilt from all of t
 """
 import argparse
 import glob
-import json
 import os
 
 import matplotlib
@@ -19,7 +18,7 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import accuracy_score, confusion_matrix, f1_score, precision_recall_fscore_support
 
-from common import clips_path, parse_args
+from common import clips_path, load_results, parse_args
 from label_sets import class_ids, class_names
 
 INVALID = -1
@@ -93,9 +92,7 @@ def probability_versions(df, mean_prior):
 
 def load(path):
     """Load a result file. Records written before label sets existed use phase ids (all10)."""
-    with open(path) as f:
-        recs = [json.loads(l) for l in f if l.strip()]
-    df = pd.DataFrame(recs)
+    df = pd.DataFrame(load_results(path).values())
     if "label_set" not in df:
         df["label_set"] = "all10"
     df["label_set"] = df["label_set"].fillna("all10")
