@@ -283,3 +283,87 @@ descriptions (`v2-draft`) additionally stress the cues that separate Phacoemulsi
 Irrigation and aspiration: whether the lens nucleus is still there, and which handpiece is used. The team should
 review the descriptions and bump the version on every change. Tune the prompt only
 on `val`, never on `test`.
+
+
+我把最新版本拉下来了，和我上次推的 5500dd9 一样，这段时间没有别人改过。下面是逐章检查的结果，按你问的四类整理，行号都对应 main.tex。
+
+一、根本没写的
+位置	现状
+标题和作者（第 24–25 行）	标题只有 "CataFrame"，作者是空的。页眉写着 "Working draft"
+摘要（第 27 行）	还是 "Working paper draft…"，而且写着 "selection method … remain under development"，和现在的内容不符
+引言最后一段（第 55–56 行）	占位符，应该写主要发现和贡献列表
+6.7 Phase-centered 分类（第 836 行起）	只有方法描述，结果是 "[Results to be added.]"
+7 讨论	只有 4 条要点，外加我加的 Limitations 段
+8 结论	只有一句占位
+二、写了，但明显是早期版本，没跟上后来加的内容
+引言承诺的概念，正文没有兑现（第 51–53 行）
+引言说要用 "substitutability" 和 "retention value" 来分析证据，并说定义在第 4 章。但第 4 章一次都没出现这两个词。
+引言还说用了 "visual verification"，指的是 4.3 的 AI 视觉审查，这部分的状态还没定。
+第 3 章 Splits 和事实矛盾（第 128 行左右）
+原文写 "test videos are used only for final evaluation"。
+但 Limitations 写了 test91 在开发中被看过；6.4 的 transition 变体也是看着 test 结果调的。两处说法互相打架。
+第 3 章评估指标承诺了没做的东西（第 150 行）
+写了 "boundary diagnostics in further analysis"，但全文没有边界诊断。
+写了逐实例恢复（one-to-one match at IoU 0.25），但只在 4.1 的 val 上用过，test 上没有报告。
+4.4 小结只总结了前一半
+只有三条：压缩退化、相似度、变化帧覆盖边界。
+4.3 后半部分加的"视觉内容审查"结论没有写进小结。
+6.2 主表的 PRISM 没有讨论
+PRISM 是后来加的基线，表里有一行，但结果段只讨论了 VideoSum，完全没提 PRISM。
+6.2 说 "Edit and F1@10 remain auxiliary diagnostics"（第 554 行），但 test 上从来没有报告这两个指标。
+6.4 的 transition 变体没有定义
+"transition penalty"、"before/after retention around candidate transitions" 在方法章节里从没介绍过，读者不知道是什么。
+而且 "Before/after retention" 在 4 个指标上都超过了 Ours。审稿人一定会问：为什么不用它？现在只有一句"看过 test 所以不换"。
+第 5 章缺计算成本：删掉旧 6.7 之后，全文没有选帧耗时或显存的数字。
+三、写得有问题的
+位置	问题
+6.1 EFS（第 548 行）	没有引用，也没说 EFS 是什么方法的缩写，只写了 "a reimplementation of the original method"
+6.1 VideoSum	用脚注放 arXiv URL，没有进参考文献，和其他基线的引用方式不一致
+6.1 DINO clustering	写的是 "DINO-small features"，方法章节用的是 DINOv2-small，名字不一致
+主表标题（第 558 行）	还有 "Historical DINO, BLIP, QCA, and EFS runs retain documented sampling…"，上次去 AI 痕迹时漏了
+6.4 消融	没有配对区间，结论却写 "support"。6.2 和 6.3 都有区间，这里没有
+6.5 / 6.6（我们的）和主表	方法名不统一：主表叫 DINO clustering、BLIP Top-K；我们图里叫 DINOv2 coverage、BLIP top-k，是两套不同的实现。6.5 正文没有说明这一点
+第 5 章 "two-frame units"（第 484 行）	说是为了 "preserve the downstream processor's temporal grouping"，但没解释原因。其实是 Qwen 视频输入每两帧合成一组，应该明说
+第 5 章（第 481 行）	"The budget follows the existing approximately 0.25 fps protocol"，"existing" 指的是哪个协议，没交代
+4.1（第 276 行）	"since the model can still guess the typical surgical sequence" 是推测，没有证据支持
+4.3 视觉内容审查	由 AI 打标签，等你们决定是人工重标、抽查，还是降级处理
+四、AI 痕迹仍然很重的
+上次处理了 4、6 章的结果段，剩下的主要在下面几处：
+
+引言第 3–4 段（第 39–53 行）：
+抽象术语堆叠，比如 "Rather than attributing universal assumptions about frame redundancy to existing selectors, we treat representative selection objectives as controlled diagnostic probes"、"defined relative to the task, downstream model, and retained context"。
+读起来空泛，没有具体内容。
+第 3 章评估指标段（第 150 行）：
+一段话塞了任务拆分、指标定义和限定说明，例如 "provide complementary downstream evaluation evidence rather than complete measures of either capability"。
+是典型的 AI 长句。
+第 5 章方法的防御式否定句，几乎每段都有一句"不做什么"：
+"it does not predict surgical phases or require their boundaries"
+"Neither stage accesses ground-truth labels…"
+"A node is a compression unit and carries no predicted surgical phase label."
+"This signal … does not provide a surgical boundary annotation."
+合并成一句说明就够了。
+6.1 基线列表：
+每条都带限定，例如 "excludes KTV's token-pruning stage"、"Hugging Face/BLIP adaptation"。
+PRISM 那段还有 "official-code adaptation… adds an average of 34.16 frames beyond that set"。
+全文否定句：仍有约 40 处（not / does not / cannot），主要分布在引言、第 3 章和第 5 章。
+建议的分工
+我可以直接改：
+第三类的主表标题、DINO 名称、"existing"、"two-frame units" 的解释、4.1 的推测句；
+第二类的 Splits 矛盾、指标段承诺、4.4 小结、PRISM 讨论；
+第四类的引言、指标段、方法章节去 AI 化；
+起草摘要、引言结尾、讨论、结论。
+需要组员提供信息：
+EFS 是什么方法、引用哪篇；
+VideoSum 的正式文献；
+transition 变体的定义；
+6.4 的配对区间；
+选帧耗时；
+PR #6 的结果；
+4.3 的标注怎么处理；
+作者信息。
+要我先把"我可以直接改"的部分改掉吗？摘要、引言结尾、讨论和结论我会先用中文给你看草稿，确认后再写进论文。
+
+
+
+
+
