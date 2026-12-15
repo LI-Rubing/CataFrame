@@ -1,0 +1,124 @@
+# Reproduce the eight frame selectors
+
+Run model inference only on the designated HAPI Linux CUDA host. All selectors
+use the existing fixed clip lists; do not rebuild `meta/`. No training is used.
+
+## Setup
+
+On the remote host, use Python 3.11 and a CUDA 12.8 compatible PyTorch environment:
+
+```bash
+python -m pip install -r requirements-selectors.txt
+export CATAFRAME_REMOTE_RUN=HAPI
+export CUDA_VISIBLE_DEVICES=0  # choose a verified available GPU
+```
+
+Reuse model snapshots already in the remote Hugging Face cache where available.
+The model IDs and immutable revisions below must be preserved. In the internal
+HAPI environment, acquire missing snapshots through the existing HOPE Hub tooling;
+use the platform's documented procedure. No login credentials or models are bundled.
+With complete snapshots cached, `HF_HUB_OFFLINE=1` prevents network fetching.
+
+Prepare Cataract-101 at the paths in `configs/default.yaml`, or override the data
+paths as described in README. Extract the fixed candidate frames on the remote host:
+
+```bash
+python extract_frames.py --split val --label_set rel4
+python extract_frames.py --split test --label_set rel4 --list_tag n100
+```
+
+The setting is 10-second phase-interior clips, 5 fps, approximately 50 RGB candidates,
+448-pixel longest side, JPEG quality 90. Val has 64 clips; test n100 has 400 clips.
+This evaluates clip classification, not whole-video phase segmentation.
+
+## Methods
+
+| Registry name | Selection policy | Extra model |
+|---|---|---|
+| `uniform` | Equal-interval midpoints | None |
+| `uniform_ends` | Uniform positions including endpoints | None |
+| `sharpness_uniform` | Sharpest frame in each equal temporal interval | None |
+| `hist_coverage` | Histogram coverage with temporal intervals and clarity term | None |
+| `dinov2_coverage` | DINOv2 feature coverage with the same interval objective | DINOv2 small |
+| `dafs_cached` | Official DAFS option-attention scoring/pooling over fixed candidates | Qwen3-VL 2B |
+| `focus_blip_hf` | Pinned FOCUS policy with Hugging Face BLIP ITM scores | BLIP ITM large |
+| `blip_topk_hf` | Top K over all candidates using the same BLIP scores | BLIP ITM large |
+
+All query-aware selectors receive descriptions of **all** classes, never the true
+class. BLIP averages scores equally over class descriptions, each truncated to 35
+tokens. FOCUS seed is 42, fps 5, min_gap_sec 0, with upstream constructor defaults.
+
+FOCUS uses an HF BLIP adapter rather than the authors' LAVIS scorer: it is an
+adaptation, not a numerically verified reproduction. DAFS is adapted to fixed cached
+short clips, not its original long-video evaluation. Its settings are layer 14,
+144 pooled tokens/frame, one temporal unit per vision chunk, CUDA BF16, SDPA,
+stable NumPy ranking of temporal units, and a maximum of 64 candidate frames.
+FOCUS can underfill on very small candidate pools; the pipeline rejects this rather
+than padding the result. The evaluated approximately 50-frame pools passed validation.
+
+## Pinned models
+
+| Role | Model | Revision |
+|---|---|---|
+| Answerer, BF16, no quantization | `Qwen/Qwen3-VL-8B-Instruct` | `0c351dd01ed87e9c1b53cbc748cba10e6187ff3b` |
+| DAFS selector | `Qwen/Qwen3-VL-2B-Instruct` | `89644892e4d85e24eaac8bacfd4f463576704203` |
+| DINOv2 selector | `facebook/dinov2-small` | `ed25f3a31f01632728cabb09d1542f84ab7b0056` |
+| BLIP selector | `Salesforce/blip-itm-large-coco` | `19502f1e215844f7e48bd48473f86932486d3441` |
+
+## Run one method
+
+```bash
+python run.py --split val --label_set rel4 --selector sharpness_uniform --k 6 \
+  --model Qwen/Qwen3-VL-8B-Instruct \
+  --model_revision 0c351dd01ed87e9c1b53cbc748cba10e6187ff3b \
+  --quant none --batch_size 4 --results_dir results_selectors
+python evaluate.py --results_dir results_selectors
+```
+
+Change `--selector` to any name in the table. Use a fresh results directory when
+checkpoint, prompt or selection settings change. Cache identities include selector
+source/settings, query and candidate extraction settings. The DAFS source fingerprint
+and FOCUS source SHA are included too. Existing results from another checkpoint
+revision cannot be resumed into the same file.
+
+## Full benchmark (HAPI H20)
+
+Select a GPU with at least 30 GiB free memory. This runs 8 methods x K={2,4,6},
+plus text-only, on both splits: **50 settings and 11,600 prediction records**.
+The script enforces Transformers 5.5.4 and a single visible H20.
+
+```bash
+export CATAFRAME_GPU=0
+export CATAFRAME_PYTHON=/absolute/path/to/remote/venv/bin/python
+export CATAFRAME_BENCH_OUTPUT=results_selectors_full
+bash scripts/run_h20_full_benchmark.sh
+python scripts/summarize_full_benchmark.py results_selectors_full \
+  --output results_selectors_audit
+```
+
+JSONL predictions go to `{output}/{val,test}/`; `evaluate.py` writes summary.csv
+and evaluation plots. The audit checks clip identity, class labels, method/K,
+checkpoint revision, unique sorted selected indices, and matching candidate-cache IDs,
+then produces REPORT.md and paired.json. Report raw generated-answer accuracy and
+macro-F1 separately from the optional calibration columns.
+
+## CPU policy checks
+
+```bash
+python tests/validate_standalone_selectors.py
+python check_selectors.py --label_set rel4
+```
+
+The first command uses synthetic images/scores and never imports torch or loads a
+checkpoint. The second requires cached frames and defaults to the four CPU methods.
+Explicitly selecting a learned method requires the remote execution environment.
+
+## Third-party code
+
+`third_party/focus/` contains the unmodified FOCUS core at commit
+`d469757cd89976117467294fd1f177026d1a627d` (Apache-2.0).
+`third_party/dafs/` contains the unmodified Qwen dependency subset from DAFS commit
+`4725cd8875cd8ab63aefc911d0f91eb99bea2c54` (MIT).
+Each has its original LICENSE and SOURCE.json recording provenance and file hashes.
+The remaining upstream backends are not included. No model weights, videos, cached
+frames, prediction records or credentials are distributed in this change.

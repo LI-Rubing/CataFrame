@@ -1,0 +1,5 @@
+{
+  "model_path": "/absolute/path/to/Qwen3-VL-32B-Instruct",
+  "data_root": "/absolute/path/to/cataract-101",
+  "work_root": "/absolute/path/to/cataframe-output"
+}
