@@ -1,0 +1,9 @@
+# Frozen remote inference used Transformers 5.5.4; isolate these from the clip environment.
+-r requirements.txt
+scipy>=1.13
+transformers==5.5.4
+ruptures==1.1.10
+scikit-image
+# VideoSum v0.0.8 adapter: use a separate environment (sklearn-extra 0.3.0 needs NumPy 1.x).
+# numpy==1.26.4, scikit-learn-extra==0.3.0, numba, faiss-cpu, torch-fidelity
+# PRISM semantic stages additionally need open-clip-torch.

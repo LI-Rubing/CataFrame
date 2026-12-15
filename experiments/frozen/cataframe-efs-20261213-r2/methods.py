@@ -1,0 +1,325 @@
+from __future__ import annotations
+import math
+from dataclasses import dataclass
+from typing import Sequence
+import numpy as np
+import torch
+
+L = 3
+M_TARGET = 10
+ALPHA = 0.5
+LOCAL_WEIGHT = 0.5
+LOCAL_MMR_WEIGHT = 0.25
+SHUFFLE_BASE = 20261213
+MAX_LOCAL_FRAMES = 8
+
+
+def l2norm(x: np.ndarray) -> np.ndarray:
+    den = np.linalg.norm(x, axis=-1, keepdims=True)
+    return x / np.maximum(den, 1e-12)
+
+
+def temporal_similarity(global_features: np.ndarray, l: int = L) -> np.ndarray:
+    f = l2norm(np.asarray(global_features, dtype=np.float32))
+    n = len(f)
+    if n <= 2:
+        return np.ones(n, dtype=np.float64)
+    sim = np.ones(n, dtype=np.float64)
+    for i in range(n):
+        vals, weights = [], []
+        for j in range(max(0, i-l), min(n, i+l+1)):
+            if j == i:
+                continue
+            d = abs(i-j)
+            vals.append(float(np.dot(f[i], f[j])))
+            weights.append(1.0 - d/(l+1.0))
+        sim[i] = float(np.dot(vals, weights) / np.sum(weights)) if vals else 1.0
+    return sim
+
+
+def initial_event_spans(sim: np.ndarray) -> list[tuple[int, int]]:
+    n = len(sim)
+    if n == 0:
+        return []
+    boundaries = [i for i in range(1, n-1) if sim[i] < sim[i-1] and sim[i] <= sim[i+1]]
+    cuts = [0] + boundaries + [n]
+    return [(cuts[i], cuts[i+1]) for i in range(len(cuts)-1) if cuts[i+1] > cuts[i]]
+
+
+def aggregate_span(global_features: np.ndarray, span: tuple[int, int]) -> np.ndarray:
+    s, e = span
+    g = l2norm(np.asarray(global_features[s:e], dtype=np.float32))
+    return l2norm(g.mean(axis=0))
+
+
+def global_merge_cost(global_features: np.ndarray, a: tuple[int, int], b: tuple[int, int]) -> float:
+    ga, gb = aggregate_span(global_features, a), aggregate_span(global_features, b)
+    return float(np.clip(1.0 - np.dot(ga, gb), 0.0, 2.0))
+
+
+def _patch_distance_block(patches, src_ids: np.ndarray, rep_id: int, radius: int = 1):
+    # Deterministic quantile subsample bounds local-cost work for long candidate pools.
+    src_ids = np.asarray(src_ids, dtype=np.int64)
+    if len(src_ids) > MAX_LOCAL_FRAMES:
+        take = np.linspace(0, len(src_ids)-1, num=MAX_LOCAL_FRAMES)
+        src_ids = src_ids[np.unique(np.rint(take).astype(np.int64))]
+    import torch
+    if torch.is_tensor(patches):
+        _, h, w, d = patches.shape
+        rep = patches[rep_id].float()
+        padded = torch.nn.functional.pad(rep.permute(2,0,1)[None], (radius,radius,radius,radius), mode='replicate')[0].permute(1,2,0)
+        shifted=[]
+        for dy in range(-radius,radius+1):
+            for dx in range(-radius,radius+1):
+                y0,x0=radius+dy,radius+dx
+                shifted.append(padded[y0:y0+h,x0:x0+w].reshape(h*w,d))
+        rep_ns=torch.stack(shifted,dim=1)
+        src=patches[torch.as_tensor(src_ids,device=patches.device)].float().reshape(len(src_ids),h*w,d)
+        sims=torch.einsum('mpd,pkd->mpk',src,rep_ns).amax(dim=2)
+        dvals=torch.clamp((1.0-sims)/2.0,0.0,1.0)
+        return 0.5*torch.median(dvals,dim=1).values + 0.5*torch.quantile(dvals,0.90,dim=1)
+    _, h, w, d = patches.shape
+    rep = np.asarray(patches[rep_id], dtype=np.float32)
+    padded = np.pad(rep, ((radius,radius),(radius,radius),(0,0)), mode='edge')
+    shifted = []
+    for dy in range(-radius, radius+1):
+        for dx in range(-radius, radius+1):
+            y0, x0 = radius+dy, radius+dx
+            shifted.append(padded[y0:y0+h, x0:x0+w].reshape(h*w, d))
+    rep_ns = np.stack(shifted, axis=1)
+    src = np.asarray(patches[src_ids], dtype=np.float32).reshape(len(src_ids), h*w, d)
+    sims = np.einsum('mpd,pkd->mpk', src, rep_ns, optimize=True).max(axis=2)
+    dvals = np.clip((1.0 - sims)/2.0, 0.0, 1.0)
+    return 0.5*np.median(dvals, axis=1) + 0.5*np.quantile(dvals, 0.90, axis=1)
+
+
+def _patch_stats(patches, span):
+    import torch
+    s,e=span
+    if torch.is_tensor(patches):
+        x=patches[s:e].float(); return x.sum(dim=0), (x*x).sum(dim=0), e-s
+    x=np.asarray(patches[s:e],dtype=np.float32); return x.sum(axis=0),(x*x).sum(axis=0),e-s
+
+
+def local_merge_cost(global_features: np.ndarray, patches, events, i: int):
+    import torch
+    left,right=events[i],events[i+1];s,e=left['span'][0],right['span'][1];ids=np.arange(s,e)
+    g=l2norm(np.asarray(global_features[s:e],dtype=np.float32));center=l2norm(g.mean(axis=0,keepdims=True))[0];rep_id=int(ids[int(np.argmax(g@center))])
+    region_sum=left['patch_sum']+right['patch_sum'];region_sumsq=left['patch_sumsq']+right['patch_sumsq'];count=left['patch_count']+right['patch_count']
+    if torch.is_tensor(patches):
+        rep=patches[rep_id].float();mean=region_sum/count;mean_n=torch.nn.functional.normalize(mean,dim=-1)
+        # Mean squared distance from event frames to their region centroid, /2.
+        dispersion=torch.clamp((region_sumsq/count + (mean_n*mean_n).sum(dim=-1) - 2*(region_sum/count*mean_n).sum(dim=-1))/2.0,0,1)
+        padded=torch.nn.functional.pad(mean_n.permute(2,0,1)[None],(1,1,1,1),mode='replicate')[0].permute(1,2,0)
+        vals=[]
+        for y in range(4):
+            for x in range(4):
+                neigh=padded[y:y+3,x:x+3].reshape(9,-1)
+                best=(rep[y,x][None]*neigh).sum(dim=1).max()
+                coverage=torch.clamp((1-best)/2.0,0,1)
+                vals.append(0.5*coverage+0.5*dispersion[y,x])
+        vals=torch.stack(vals);loss=(0.5*torch.median(vals)+0.5*torch.quantile(vals,0.90)).item()
+        return float(loss),rep_id
+    rep=np.asarray(patches[rep_id],dtype=np.float32);mean=region_sum/count;mn=mean/np.maximum(np.linalg.norm(mean,axis=-1,keepdims=True),1e-12)
+    dispersion=np.clip((region_sumsq/count+(mn*mn).sum(-1)-2*(region_sum/count*mn).sum(-1))/2.0,0,1)
+    padded=np.pad(mn,((1,1),(1,1),(0,0)),mode='edge');vals=[]
+    for y in range(4):
+        for x in range(4):
+            neigh=padded[y:y+3,x:x+3].reshape(9,-1);best=float(np.max(neigh@rep[y,x]));coverage=np.clip((1-best)/2.0,0,1);vals.append(0.5*coverage+0.5*dispersion[y,x])
+    vals=np.asarray(vals);return float(0.5*np.median(vals)+0.5*np.quantile(vals,0.90)),rep_id
+
+
+def scramble_patches(patches, video_id: int):
+    n = len(patches); order = np.arange(n); rng = np.random.default_rng(SHUFFLE_BASE + int(video_id)); rng.shuffle(order)
+    if n > 1:
+        for i in range(n):
+            if order[i] == i:
+                j = (i+1) % n; order[i], order[j] = order[j], order[i]
+    if hasattr(patches, 'device'):
+        import torch
+        return patches[torch.as_tensor(order,device=patches.device,dtype=torch.long)]
+    return np.asarray(patches[order], dtype=np.float32)
+
+
+def partition_events(global_features: np.ndarray, patches, k: int, mode: str, video_id: int):
+    import torch
+    assert mode in {'paper','local','shuffled'}
+    n = len(global_features)
+    sim = temporal_similarity(global_features)
+    spans = initial_event_spans(sim)
+    f_all=l2norm(np.asarray(global_features,dtype=np.float32))
+    p=None if mode=='paper' else (patches.float() if torch.is_tensor(patches) else np.asarray(patches,dtype=np.float32))
+    if mode=='shuffled':p=scramble_patches(p,video_id)
+    events=[]
+    for i,sp in enumerate(spans):
+        vec_sum=f_all[sp[0]:sp[1]].sum(axis=0)
+        event={'id':i,'span':sp,'left':None,'right':None,'sum':vec_sum,'count':sp[1]-sp[0],'centroid':l2norm(vec_sum.reshape(1,-1))[0]}
+        if mode!='paper':
+            ps,pss,pc=_patch_stats(p,sp);event.update(patch_sum=ps,patch_sumsq=pss,patch_count=pc)
+        events.append(event)
+    trajectory = []
+    next_id = len(events)
+    target_m = max(1, min(M_TARGET, int(k), n))
+    def pair_cost(i):
+        a, b = events[i]['span'], events[i+1]['span']
+        gc = float(np.clip(1.0-np.dot(events[i]['centroid'],events[i+1]['centroid']),0.0,2.0))
+        if mode == 'paper':
+            lc, rep = 0.0, int(a[0])
+            total = gc
+        else:
+            lc, rep = local_merge_cost(global_features, p, events, i)
+            total = (1.0-LOCAL_WEIGHT)*gc + LOCAL_WEIGHT*lc
+        return (total, gc, lc, rep, a, b)
+
+    # Incremental adjacent-cost queue: after one merge only the two newly
+    # exposed boundaries need recomputation. Costs and tie-breaks are identical
+    # to a full rescan, but complexity avoids an O(N^2) patch recomputation.
+    costs = [pair_cost(i) for i in range(len(events)-1)] if len(events) > 1 else []
+    while len(events) > target_m:
+        total, gc, lc, rep, a, b = min(costs, key=lambda z: (z[0], z[1], z[4][0]))
+        i = next(k for k, z in enumerate(costs) if z[0] == total and z[1] == gc and z[4] == a and z[5] == b)
+        left, right = events[i], events[i+1]
+        vec_sum=left['sum']+right['sum'];count=left['count']+right['count']
+        merged={'id':next_id,'span':(a[0],b[1]),'left':left['id'],'right':right['id'],'sum':vec_sum,'count':count,'centroid':l2norm(vec_sum.reshape(1,-1))[0]}
+        if mode!='paper':merged.update(patch_sum=left['patch_sum']+right['patch_sum'],patch_sumsq=left['patch_sumsq']+right['patch_sumsq'],patch_count=left['patch_count']+right['patch_count'])
+        trajectory.append({
+            'merge_index': len(trajectory), 'left_id': left['id'], 'right_id': right['id'],
+            'new_id': next_id, 'source_span': [int(a[0]), int(b[1])],
+            'left_span': [int(a[0]), int(a[1])], 'right_span': [int(b[0]), int(b[1])],
+            'global_cost': float(gc), 'local_cost': float(lc),
+            'total_cost': float(total), 'representative_pool_position': int(rep),
+            'mode': mode,
+        })
+        events[i:i+2] = [merged]
+        next_id += 1
+        new_costs = costs[:max(0, i-1)]
+        if i > 0:
+            new_costs.append(pair_cost(i-1))
+        if i < len(events)-1:
+            new_costs.append(pair_cost(i))
+        new_costs.extend(costs[i+2:])
+        assert len(new_costs) == len(events)-1
+        costs = new_costs
+    return events, trajectory, sim
+
+def _local_mmr_novelty(patches, anchors):
+    """Robust same-region patch novelty relative to the initial BLIP anchors."""
+    import torch
+    ids=np.asarray(sorted(set(int(x) for x in anchors)),dtype=np.int64)
+    n=int(patches.shape[0]); dim=int(patches.shape[-1])
+    if torch.is_tensor(patches):
+        regions=patches.reshape(n,16,dim).float()
+        bank=regions[torch.as_tensor(ids,device=patches.device)].mean(dim=0)
+        bank=torch.nn.functional.normalize(bank,dim=-1)
+        cov=torch.einsum('nrd,rd->nr',regions,bank).clamp(-1.0,1.0)
+        nov=(1.0-cov)/2.0
+        out=0.5*torch.median(nov,dim=1).values+0.5*torch.quantile(nov,0.90,dim=1)
+        return out.detach().cpu().numpy().astype(np.float32)
+    regions=np.asarray(patches,dtype=np.float32).reshape(n,16,dim)
+    bank=regions[ids].mean(axis=0)
+    bank=bank/np.maximum(np.linalg.norm(bank,axis=-1,keepdims=True),1e-12)
+    cov=np.clip(np.einsum('nrd,rd->nr',regions,bank),-1.0,1.0)
+    nov=(1.0-cov)/2.0
+    return (0.5*np.median(nov,axis=1)+0.5*np.quantile(nov,0.90,axis=1)).astype(np.float32)
+
+
+def _unit_interval(x):
+    x=np.asarray(x,dtype=np.float32)
+    lo=float(np.min(x));hi=float(np.max(x))
+    return (x-lo)/(hi-lo) if hi>lo else np.zeros_like(x)
+
+
+def choose_final_frames_local_mmr(global_features: np.ndarray, patches, relevance: np.ndarray, events, k: int):
+    """EFS MMR with a fixed local patch-coverage tie-break.
+
+    The EFS-paper merge tree and event anchors are unchanged.  Within the same
+    20-interval adaptive-MMR sweep, eligible candidates are ranked by a fixed
+    blend of normalized BLIP relevance and robust same-region patch novelty
+    relative to the ten initial anchors. No GT or downstream score is used.
+    """
+    f = l2norm(np.asarray(global_features, dtype=np.float32))
+    rel = np.asarray(relevance, dtype=np.float64).reshape(-1)
+    anchors = []
+    for ev in events:
+        s, e = ev['span']
+        anchors.append(int(s + np.argmax(rel[s:e])))
+    anchors = sorted(set(anchors))
+    k = min(int(k), len(f))
+    if len(anchors) >= k:
+        return anchors[:k], {'anchor_count': len(anchors), 'threshold_layers': 0,
+                             'underfilled': False, 'local_mmr_weight': LOCAL_MMR_WEIGHT}
+    local_novelty=_unit_interval(_local_mmr_novelty(patches,anchors))
+    combined=(1.0-LOCAL_MMR_WEIGHT)*_unit_interval(rel)+LOCAL_MMR_WEIGHT*local_novelty
+    max_to_anchor = (f @ f[np.asarray(anchors,dtype=np.int64)].T).max(axis=1)
+    mu, sigma = float(max_to_anchor.mean()), float(max_to_anchor.std())
+    lo = float(np.clip(mu - ALPHA*sigma, 0.0, 1.0))
+    hi = float(np.clip(mu + ALPHA*sigma, 0.0, 1.0))
+    delta = (hi-lo)/20.0 if hi > lo else 1.0
+    selected = set(anchors)
+    ordered = sorted(range(len(rel)), key=lambda i: (-combined[i], -rel[i], i))
+    theta, layers = lo, 0
+    while len(selected) < k and theta <= hi + 1e-12:
+        selected_ids=np.asarray(sorted(selected),dtype=np.int64)
+        max_to_selected=(f @ f[selected_ids].T).max(axis=1)
+        for idx in ordered:
+            if len(selected) >= k:
+                break
+            if idx not in selected and float(max_to_selected[idx]) < theta:
+                selected.add(idx)
+        layers += 1
+        if hi - lo <= 1e-12 or theta >= hi - 1e-12:
+            break
+        theta = min(theta+delta, hi)
+    out = sorted(selected)
+    if len(out) % 2 == 1 and len(out) > 2:
+        out = out[:-1]
+    return out, {'anchor_count': len(anchors), 'theta_strict': lo, 'theta_loose': hi,
+                 'delta': delta, 'threshold_intervals': 20, 'threshold_layers': layers,
+                 'loose_bound_evaluated': layers > 0 and (hi - lo <= 1e-12 or theta >= hi - 1e-12),
+                 'local_mmr_weight': LOCAL_MMR_WEIGHT, 'local_region_grid':'4x4',
+                 'local_correspondence':'same spatial region; median+Q90 over 16 regions',
+                 'underfilled': len(out) < k}
+
+
+def choose_final_frames(global_features: np.ndarray, relevance: np.ndarray, events, k: int):
+    f = l2norm(np.asarray(global_features, dtype=np.float32))
+    rel = np.asarray(relevance, dtype=np.float64).reshape(-1)
+    anchors = []
+    for ev in events:
+        s, e = ev['span']
+        anchors.append(int(s + np.argmax(rel[s:e])))
+    anchors = sorted(set(anchors))
+    k = min(int(k), len(f))
+    if len(anchors) >= k:
+        return anchors[:k], {'anchor_count': len(anchors), 'threshold_layers': 0, 'underfilled': False}
+    init = np.asarray(anchors, dtype=np.int64)
+    max_to_anchor = (f @ f[init].T).max(axis=1)
+    mu, sigma = float(max_to_anchor.mean()), float(max_to_anchor.std())
+    lo = float(np.clip(mu - ALPHA*sigma, 0.0, 1.0))
+    hi = float(np.clip(mu + ALPHA*sigma, 0.0, 1.0))
+    delta = (hi-lo)/20.0 if hi > lo else 1.0
+    selected = set(anchors)
+    ordered = sorted(range(len(rel)), key=lambda i: (-rel[i], i))
+    theta, layers = lo, 0
+    while len(selected) < k and theta <= hi + 1e-12:
+        selected_ids=np.asarray(sorted(selected),dtype=np.int64)
+        max_to_selected=(f @ f[selected_ids].T).max(axis=1)
+        for idx in ordered:
+            if len(selected) >= k:
+                break
+            if idx not in selected and float(max_to_selected[idx]) < theta:
+                selected.add(idx)
+        layers += 1
+        # Preserve the fixed 20-interval strict-to-loose sweep.  The loose
+        # boundary is evaluated once; once reached, stop even if K remains
+        # underfilled.  The previous min(..., hi) update looped forever at hi.
+        if hi - lo <= 1e-12 or theta >= hi - 1e-12:
+            break
+        theta = min(theta+delta, hi)
+    out = sorted(selected)
+    if len(out) % 2 == 1 and len(out) > 2:
+        out = out[:-1]
+    return out, {'anchor_count': len(anchors), 'theta_strict': lo, 'theta_loose': hi,
+                 'delta': delta, 'threshold_intervals': 20, 'threshold_layers': layers,
+                 'loose_bound_evaluated': layers > 0 and (hi - lo <= 1e-12 or theta >= hi - 1e-12),
+                 'underfilled': len(out) < k}

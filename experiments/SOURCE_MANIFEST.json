@@ -1,0 +1,2956 @@
+{
+  "schema_version": 1,
+  "files": [
+    {
+      "file": "experiments/frozen/cataframe-baselines-test91-20261213-r1/assemble.py",
+      "source": "cataframe-baselines-test91-20261213-r1/assemble.py",
+      "source_sha256": "46ac8250924c80c4df3bea4a19202d2906b0453d091841bef760e59f6de21706",
+      "release_sha256": "362e09ce7f0d15c4eb46592f0b74da3251f9261167b1054656fff0a1cec8a1ca",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-baselines-test91-20261213-r1/audit_time_coverage.py",
+      "source": "cataframe-baselines-test91-20261213-r1/audit_time_coverage.py",
+      "source_sha256": "7c8b005d5035f49e2ab7569d96b3c9b9aaa81cfe8c97652c2697015cc39264fa",
+      "release_sha256": "7c8b005d5035f49e2ab7569d96b3c9b9aaa81cfe8c97652c2697015cc39264fa",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-cer-20261212-r1/common.py",
+      "source": "cataframe-cer-20261212-r1/common.py",
+      "source_sha256": "5681bd212451d65f76ac8554ca7ecbc327f4f3e6a42f9e91ed6571631e36f4c9",
+      "release_sha256": "eef4b085af9bc9203dbf3c4f2860019946c4e6b3ee0adc2375cb2b2cf8c8ef8a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-cer-20261212-r1/evaluate_pilot.py",
+      "source": "cataframe-cer-20261212-r1/evaluate_pilot.py",
+      "source_sha256": "6c50546c053de4ab5d98286b2e3a8bc0ebaca9acd043ab96beff5c4596f8abba",
+      "release_sha256": "6c50546c053de4ab5d98286b2e3a8bc0ebaca9acd043ab96beff5c4596f8abba",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-cer-20261212-r1/prepare_pilot.py",
+      "source": "cataframe-cer-20261212-r1/prepare_pilot.py",
+      "source_sha256": "d099b0f10833c42503b64157496b23ec4eca1743910c342fe2a3f776a9f34cc6",
+      "release_sha256": "9a084e44fa024fe4559a11520483f9625445d60bd20fd3eac8348ac6b6d11d0e",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-cer-20261212-r1/select_cer.py",
+      "source": "cataframe-cer-20261212-r1/select_cer.py",
+      "source_sha256": "4644993a8479b484270a995a0a9ba366b1dca8db1c8f1dcda73c1f41b99ac9a4",
+      "release_sha256": "8135df17914d92ae13c5f49e1670842c258f4104930e7f5afcf751a1760eaa8a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-cer-20261212-r1/worker.py",
+      "source": "cataframe-cer-20261212-r1/worker.py",
+      "source_sha256": "cad0359ba072ad9f366b3c1c271c315b32330a3758a2d43088e39546bfe467a4",
+      "release_sha256": "cad0359ba072ad9f366b3c1c271c315b32330a3758a2d43088e39546bfe467a4",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/audit_e3_cpu.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/audit_e3_cpu.py",
+      "source_sha256": "7de5a68e6cb99e41aa77c6d01ab13838a30465890ea395dad3b06bcc40a87be2",
+      "release_sha256": "0dd20d83c4a866d41b9e513b4a39f6759942c620b445c6edbb219163627e03db",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/build_e3.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/build_e3.py",
+      "source_sha256": "065248bc3856d102a3b6a102a7b08c5ed421467d2948b808034c01c693b15d2a",
+      "release_sha256": "065248bc3856d102a3b6a102a7b08c5ed421467d2948b808034c01c693b15d2a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/common.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/common.py",
+      "source_sha256": "5681bd212451d65f76ac8554ca7ecbc327f4f3e6a42f9e91ed6571631e36f4c9",
+      "release_sha256": "eef4b085af9bc9203dbf3c4f2860019946c4e6b3ee0adc2375cb2b2cf8c8ef8a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/visualize_e3.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/visualize_e3.py",
+      "source_sha256": "c61c9f71c55ff97876b4a9a77a4d1251663a99316bfe3b817ae4aa69982a0b11",
+      "release_sha256": "c61c9f71c55ff97876b4a9a77a4d1251663a99316bfe3b817ae4aa69982a0b11",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-pairs-20261213-r1/worker.py",
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/worker.py",
+      "source_sha256": "9a72898996e8f6bd2470fd013dc10e17e840f71585de9e16c1a304f15483f5a0",
+      "release_sha256": "9a72898996e8f6bd2470fd013dc10e17e840f71585de9e16c1a304f15483f5a0",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/audit_sparse_cpu.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/audit_sparse_cpu.py",
+      "source_sha256": "e0451efa524492f61f2204841f2a21d3f2ed0ed9add288a88cf7d17ffed0c022",
+      "release_sha256": "2c3026506d909ec034a3c6edd7308939ed726b42a19bc0ddeec8fcc604097747",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/build_sparse_e3.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/build_sparse_e3.py",
+      "source_sha256": "fcc11d8fbc7c5948e7bf7fb89440ad8e3bb43186f19d9fc49ab47eda7eba1174",
+      "release_sha256": "fcc11d8fbc7c5948e7bf7fb89440ad8e3bb43186f19d9fc49ab47eda7eba1174",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/common.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/common.py",
+      "source_sha256": "5681bd212451d65f76ac8554ca7ecbc327f4f3e6a42f9e91ed6571631e36f4c9",
+      "release_sha256": "eef4b085af9bc9203dbf3c4f2860019946c4e6b3ee0adc2375cb2b2cf8c8ef8a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/compile_results.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/compile_results.py",
+      "source_sha256": "d09e846ecf249c743e97ef6a7b74a5a5c9922f7a0f0246ead22127e6111f0978",
+      "release_sha256": "d09e846ecf249c743e97ef6a7b74a5a5c9922f7a0f0246ead22127e6111f0978",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/evaluate_sparse_e3.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/evaluate_sparse_e3.py",
+      "source_sha256": "19a1edc30a7ffad93f3f15635c4a149406edf737d51d44b883f82091900c2422",
+      "release_sha256": "19a1edc30a7ffad93f3f15635c4a149406edf737d51d44b883f82091900c2422",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/plot_alignment.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/plot_alignment.py",
+      "source_sha256": "8bc8afcdf482910124435974ea60fafc05b2a867f1bdc57c3108f06a15e0c743",
+      "release_sha256": "8bc8afcdf482910124435974ea60fafc05b2a867f1bdc57c3108f06a15e0c743",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/visualize_sparse.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/visualize_sparse.py",
+      "source_sha256": "f8b9b22f3e4ddba05b77a6f7ef6d318f30806c14d500871fd0a0f52e99a07638",
+      "release_sha256": "f8b9b22f3e4ddba05b77a6f7ef6d318f30806c14d500871fd0a0f52e99a07638",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e3-sparse-20261213-r1/worker.py",
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/worker.py",
+      "source_sha256": "9a72898996e8f6bd2470fd013dc10e17e840f71585de9e16c1a304f15483f5a0",
+      "release_sha256": "9a72898996e8f6bd2470fd013dc10e17e840f71585de9e16c1a304f15483f5a0",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/audit_e45_cpu.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/audit_e45_cpu.py",
+      "source_sha256": "b11dc392476a523ccef36fd56681f9c8e5ef6e6a254bd3574b2d61c9e21d80ad",
+      "release_sha256": "8f365c9a1be473231f80cf56450516b896316e1e12c859d862dfd5304bb7faf9",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/build_e45.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/build_e45.py",
+      "source_sha256": "df518040f0f383fbe9418f04f1d0489ef507a98b6c9ec7e92e3fe8bdce0197ec",
+      "release_sha256": "df518040f0f383fbe9418f04f1d0489ef507a98b6c9ec7e92e3fe8bdce0197ec",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/common.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/common.py",
+      "source_sha256": "5681bd212451d65f76ac8554ca7ecbc327f4f3e6a42f9e91ed6571631e36f4c9",
+      "release_sha256": "eef4b085af9bc9203dbf3c4f2860019946c4e6b3ee0adc2375cb2b2cf8c8ef8a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/evaluate_e45.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/evaluate_e45.py",
+      "source_sha256": "9939420424f0a0ae37c1b59001f6a5b1745c83691727120a9ef9c764ec8508ea",
+      "release_sha256": "9939420424f0a0ae37c1b59001f6a5b1745c83691727120a9ef9c764ec8508ea",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/plot_e45.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/plot_e45.py",
+      "source_sha256": "71e3803cf3d25235692c8a3ca356c2a6e8b524a95f583c1262d0682f6ba99f78",
+      "release_sha256": "71e3803cf3d25235692c8a3ca356c2a6e8b524a95f583c1262d0682f6ba99f78",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-e45-20261213-r1/worker.py",
+      "source": "cataframe-chapter3-e45-20261213-r1/worker.py",
+      "source_sha256": "9a72898996e8f6bd2470fd013dc10e17e840f71585de9e16c1a304f15483f5a0",
+      "release_sha256": "9a72898996e8f6bd2470fd013dc10e17e840f71585de9e16c1a304f15483f5a0",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-evidence-20261212-r1/common.py",
+      "source": "cataframe-chapter3-evidence-20261212-r1/common.py",
+      "source_sha256": "5681bd212451d65f76ac8554ca7ecbc327f4f3e6a42f9e91ed6571631e36f4c9",
+      "release_sha256": "eef4b085af9bc9203dbf3c4f2860019946c4e6b3ee0adc2375cb2b2cf8c8ef8a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-evidence-20261212-r1/evaluate_cpu.py",
+      "source": "cataframe-chapter3-evidence-20261212-r1/evaluate_cpu.py",
+      "source_sha256": "deb63ecc931bba6cabac5979b5f9125b97dba5eef86efd6ce8a67d4299f746bc",
+      "release_sha256": "deb63ecc931bba6cabac5979b5f9125b97dba5eef86efd6ce8a67d4299f746bc",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-evidence-20261212-r1/evaluate_cpu_v2.py",
+      "source": "cataframe-chapter3-evidence-20261212-r1/evaluate_cpu_v2.py",
+      "source_sha256": "ef8414cacc0466ccf8cb88c8efdfa8b40e8f8a7436f1dbd655b3ce8ba86c7fdf",
+      "release_sha256": "ef8414cacc0466ccf8cb88c8efdfa8b40e8f8a7436f1dbd655b3ce8ba86c7fdf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-evidence-20261212-r1/prepare_cpu.py",
+      "source": "cataframe-chapter3-evidence-20261212-r1/prepare_cpu.py",
+      "source_sha256": "8beddf94feaf68226be11eab8fec4aaffe936ddad4aca89033e98471215a55ce",
+      "release_sha256": "433b72757495f7eb712b2ee4185c3439d431689d0ab41ff90621153b6f266420",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-evidence-20261212-r1/report_E2_cpu.py",
+      "source": "cataframe-chapter3-evidence-20261212-r1/report_E2_cpu.py",
+      "source_sha256": "be9d98caac7805fe415d4e72c02f06e944e1371730decb98a42854c46cf9c045",
+      "release_sha256": "be9d98caac7805fe415d4e72c02f06e944e1371730decb98a42854c46cf9c045",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter3-evidence-20261212-r1/worker.py",
+      "source": "cataframe-chapter3-evidence-20261212-r1/worker.py",
+      "source_sha256": "cad0359ba072ad9f366b3c1c271c315b32330a3758a2d43088e39546bfe467a4",
+      "release_sha256": "cad0359ba072ad9f366b3c1c271c315b32330a3758a2d43088e39546bfe467a4",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-43-lowchange-20261213-r1/scripts/audit_old50_reuse.py",
+      "source": "cataframe-chapter4-43-lowchange-20261213-r1/scripts/audit_old50_reuse.py",
+      "source_sha256": "2f2882f4a311a692f28fffcdf57dfa53a55753f21d168080ee894ea987c178f6",
+      "release_sha256": "7090ae95b9658314aea81161d6f9390815d852f8bc3b0fd31faa47405437124a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-43-lowchange-20261213-r1/scripts/build_boundary_complement.py",
+      "source": "cataframe-chapter4-43-lowchange-20261213-r1/scripts/build_boundary_complement.py",
+      "source_sha256": "c5fbf5b36989af5bc518271ebcc2b9d0735fc7419b043478e34b6bdb1d7c91cf",
+      "release_sha256": "c5fbf5b36989af5bc518271ebcc2b9d0735fc7419b043478e34b6bdb1d7c91cf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-43-lowchange-20261213-r1/scripts/build_media.py",
+      "source": "cataframe-chapter4-43-lowchange-20261213-r1/scripts/build_media.py",
+      "source_sha256": "afc9866721f9e031068e0f05db210211b621b2e37aa7e9de25fa47f8f48b1e8c",
+      "release_sha256": "afc9866721f9e031068e0f05db210211b621b2e37aa7e9de25fa47f8f48b1e8c",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-43-lowchange-20261213-r1/scripts/sample_100.py",
+      "source": "cataframe-chapter4-43-lowchange-20261213-r1/scripts/sample_100.py",
+      "source_sha256": "fc3a298c0a43943e8d3040cc4ff616a1bfd8c68028161bfe95edc741ef64f8a1",
+      "release_sha256": "fc3a298c0a43943e8d3040cc4ff616a1bfd8c68028161bfe95edc741ef64f8a1",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-43-lowchange-20261213-r1/scripts/validate_c100.py",
+      "source": "cataframe-chapter4-43-lowchange-20261213-r1/scripts/validate_c100.py",
+      "source_sha256": "58a503d46c4224e49d176f7f071f75bd95234f24c33e163760365eaccc20b6a7",
+      "release_sha256": "5074bd458b7eb9c5edf97a988f4b1164efbc346db667950abe2be7635456b4d6",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/analyze_cpu.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/analyze_cpu.py",
+      "source_sha256": "56582786553fec795a32177f7fa1de13fdb72f7006420ce100a6e4e9f287f71d",
+      "release_sha256": "93232f41c0365a5b9b11c890f976daa7e86bcab39c581f0da5c7c7ae736da301",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/audit_sources_cpu.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/audit_sources_cpu.py",
+      "source_sha256": "36aa2e3014413eaa1ef5f7a67bc8f9c11a5670cdd12b89d3af74521aa3a7616f",
+      "release_sha256": "25d743b16d784fa135e5ed1e1b156fa365c56cd4625c207eda7b5e157ab0803f",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/diagnostic_worker.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/diagnostic_worker.py",
+      "source_sha256": "18a97a3e5afb9e30e0102d75ae612b4601574c7bbfb54456d8282a41b41b89fd",
+      "release_sha256": "d48e8a26f55d3430b61b572807d107c36169bc4cff6fa39560f788febdfbb5ee",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/make_blind_clips_cpu.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/make_blind_clips_cpu.py",
+      "source_sha256": "b757bd4d2fbd309bc1e6ff0163fafa3bb6f53b7ec1e462e51466e36570128b72",
+      "release_sha256": "b757bd4d2fbd309bc1e6ff0163fafa3bb6f53b7ec1e462e51466e36570128b72",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/prepare_diagnostic.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/prepare_diagnostic.py",
+      "source_sha256": "2819e1ed41cf6040526ecf256b2b676114532f39730f34369bdefe2417ab55ee",
+      "release_sha256": "81af1ba8bcc3ad14adafb41aa71fe815d63c029ec69ee3e6812460a3c8912740",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/processor_gate_cpu.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/processor_gate_cpu.py",
+      "source_sha256": "382cb963a727b333564525ae53c4b7b8e6be9bee2a6c8d86875de6416036a75c",
+      "release_sha256": "5124005c938e02a973f3f00afce7591a78c4b6103d3f0c562ab79e9f6fb87f00",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/provenance/E2_common.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/provenance/E2_common.py",
+      "source_sha256": "5681bd212451d65f76ac8554ca7ecbc327f4f3e6a42f9e91ed6571631e36f4c9",
+      "release_sha256": "eef4b085af9bc9203dbf3c4f2860019946c4e6b3ee0adc2375cb2b2cf8c8ef8a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/provenance/E2_evaluate_cpu_v2.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/provenance/E2_evaluate_cpu_v2.py",
+      "source_sha256": "ef8414cacc0466ccf8cb88c8efdfa8b40e8f8a7436f1dbd655b3ce8ba86c7fdf",
+      "release_sha256": "ef8414cacc0466ccf8cb88c8efdfa8b40e8f8a7436f1dbd655b3ce8ba86c7fdf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/provenance/E2_prepare_cpu.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/provenance/E2_prepare_cpu.py",
+      "source_sha256": "8beddf94feaf68226be11eab8fec4aaffe936ddad4aca89033e98471215a55ce",
+      "release_sha256": "433b72757495f7eb712b2ee4185c3439d431689d0ab41ff90621153b6f266420",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/provenance/E2_report_E2_cpu.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/provenance/E2_report_E2_cpu.py",
+      "source_sha256": "be9d98caac7805fe415d4e72c02f06e944e1371730decb98a42854c46cf9c045",
+      "release_sha256": "be9d98caac7805fe415d4e72c02f06e944e1371730decb98a42854c46cf9c045",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/provenance/cache_common.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/provenance/cache_common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/provenance/cache_feature_worker.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/provenance/cache_feature_worker.py",
+      "source_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "release_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/report_diagnostic.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/report_diagnostic.py",
+      "source_sha256": "39fa32a7c2ecabe54a6bc64663335c79cf4a76940b05d4da8fa7dd424adeecf4",
+      "release_sha256": "39fa32a7c2ecabe54a6bc64663335c79cf4a76940b05d4da8fa7dd424adeecf4",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/report_diagnostic_v2.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/report_diagnostic_v2.py",
+      "source_sha256": "30d514861c713131959911463751fe81821f347ada2ee3249f708614f013e0ee",
+      "release_sha256": "30d514861c713131959911463751fe81821f347ada2ee3249f708614f013e0ee",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/supplement_cpu.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/supplement_cpu.py",
+      "source_sha256": "3c376e21d7d927a1e4e6eee9d0931c12338913b00967c61ee982b97b1ea5fb03",
+      "release_sha256": "2a36b47916ecfe409570494e6694e3a9552e757226a4b1a92566c6a76f0ca179",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter4-evidence-20261213-r1/write_observations_cpu.py",
+      "source": "cataframe-chapter4-evidence-20261213-r1/write_observations_cpu.py",
+      "source_sha256": "14de1e81a3b64b0cd3ada60fe41c63e8baec3da77798a37ac48047c386b8446c",
+      "release_sha256": "14de1e81a3b64b0cd3ada60fe41c63e8baec3da77798a37ac48047c386b8446c",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-20261213-r1/common.py",
+      "source": "cataframe-chapter6-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-20261213-r1/evaluate.py",
+      "source": "cataframe-chapter6-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-20261213-r1/inference_worker.py",
+      "source": "cataframe-chapter6-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-20261213-r1/tree_selector.py",
+      "source": "cataframe-chapter6-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-chapter6-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-chapter6-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-chapter6-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-chapter6-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/common.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/cost_worker.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/cost_worker.py",
+      "source_sha256": "f96a6204ac0e5cad924fecb7a034b6faf214ab79c58d3ccc46346fb6b0bf2c61",
+      "release_sha256": "f96a6204ac0e5cad924fecb7a034b6faf214ab79c58d3ccc46346fb6b0bf2c61",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/report_cost.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/report_cost.py",
+      "source_sha256": "2ad921706f5324c8ab6debcbefec944d5ba610d15bae4364bfbb7bc82dd620c9",
+      "release_sha256": "2ad921706f5324c8ab6debcbefec944d5ba610d15bae4364bfbb7bc82dd620c9",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/selector.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/selector.py",
+      "source_sha256": "50d1a334994a9ef2931f97cbcb445dfb612bbdebcb249c4728bfc8a3fedeeb5c",
+      "release_sha256": "d6fb23afa9cb727c237744b8506489f08cc432f2cafdd32848de0db8b7496c9c",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/tree_selector.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-cost-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-chapter6-cost-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "91c54d15dc4b642d31601a317274b3b42308b55ac1af6b29faa007d90e74fe84",
+      "release_sha256": "9d6d51be4b0aea019442cdc62b7d9346f93e515380f5c2102f4e601fa70850b8",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/audit_test.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/audit_test.py",
+      "source_sha256": "4d2332755dcefb58960fa8d54b92a51f065d35698bda396736aab5ccefdfc581",
+      "release_sha256": "4d2332755dcefb58960fa8d54b92a51f065d35698bda396736aab5ccefdfc581",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/common.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/evaluate.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/inference_worker.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/report_test.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/report_test.py",
+      "source_sha256": "01621d797f2883a641e81a5e1fa20e1543c72c6650162c9bff2faa191924270f",
+      "release_sha256": "01621d797f2883a641e81a5e1fa20e1543c72c6650162c9bff2faa191924270f",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/selector.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/selector.py",
+      "source_sha256": "50d1a334994a9ef2931f97cbcb445dfb612bbdebcb249c4728bfc8a3fedeeb5c",
+      "release_sha256": "d6fb23afa9cb727c237744b8506489f08cc432f2cafdd32848de0db8b7496c9c",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/tree_selector.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-chapter6-efficiency-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-chapter6-efficiency-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-efs-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "a4f18e194dfde59d7f697f95c449452df5f4b3f1fcc5f6247ddb00eaf031a8e4",
+      "release_sha256": "a4f18e194dfde59d7f697f95c449452df5f4b3f1fcc5f6247ddb00eaf031a8e4",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/audit_test_uniform.py",
+      "source": "cataframe-efs-20261213-r1/audit_test_uniform.py",
+      "source_sha256": "91861372d38ae04d52b1e070b45ee4139d4b0a0deb04139dacfdcd1d7a02d484",
+      "release_sha256": "9e47c1c231687cefc9340e99ac0ad43b1d04b8b591007ce2638aa382cd18706c",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/common.py",
+      "source": "cataframe-efs-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/enqueue_ready.py",
+      "source": "cataframe-efs-20261213-r1/enqueue_ready.py",
+      "source_sha256": "1f06c7d2a398b6bb004cdfea478bd0505d13609df82c00cb64ca6aef65408e7d",
+      "release_sha256": "adc73ff95f5ace07eda31e489738bae50656b78f39e16b4691c15b0cd4632f80",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/evaluate.py",
+      "source": "cataframe-efs-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/feature_worker.py",
+      "source": "cataframe-efs-20261213-r1/feature_worker.py",
+      "source_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "release_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/inference_worker.py",
+      "source": "cataframe-efs-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/methods.py",
+      "source": "cataframe-efs-20261213-r1/methods.py",
+      "source_sha256": "959038292a0ec6e9ca7801fc2715e8b2bd5a42bd323288210c2264e3ed26d5e6",
+      "release_sha256": "959038292a0ec6e9ca7801fc2715e8b2bd5a42bd323288210c2264e3ed26d5e6",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/prepare_split.py",
+      "source": "cataframe-efs-20261213-r1/prepare_split.py",
+      "source_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "release_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/reuse_val_uniform.py",
+      "source": "cataframe-efs-20261213-r1/reuse_val_uniform.py",
+      "source_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "release_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/test_selector_equiv.py",
+      "source": "cataframe-efs-20261213-r1/test_selector_equiv.py",
+      "source_sha256": "3357e1bc3f1554008359e15142b9e2935641f5e54a8dffaf92d8f46694123943",
+      "release_sha256": "941bf69a9ab807e24873f12f14b8b85ef713d1db626f6ae0860fc73164743077",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-efs-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-efs-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-efs-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-efs-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/METHOD_SPEC.md",
+      "source": "cataframe-efs-20261213-r2/METHOD_SPEC.md",
+      "source_sha256": "eb75c247ff5f76bbc512683449851f04ae387a986f74f3b1d70d6dfe3404b525",
+      "release_sha256": "eb75c247ff5f76bbc512683449851f04ae387a986f74f3b1d70d6dfe3404b525",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/audit_test_uniform.py",
+      "source": "cataframe-efs-20261213-r2/audit_test_uniform.py",
+      "source_sha256": "91861372d38ae04d52b1e070b45ee4139d4b0a0deb04139dacfdcd1d7a02d484",
+      "release_sha256": "9e47c1c231687cefc9340e99ac0ad43b1d04b8b591007ce2638aa382cd18706c",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/common.py",
+      "source": "cataframe-efs-20261213-r2/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/enqueue_ready.py",
+      "source": "cataframe-efs-20261213-r2/enqueue_ready.py",
+      "source_sha256": "1f06c7d2a398b6bb004cdfea478bd0505d13609df82c00cb64ca6aef65408e7d",
+      "release_sha256": "adc73ff95f5ace07eda31e489738bae50656b78f39e16b4691c15b0cd4632f80",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/evaluate.py",
+      "source": "cataframe-efs-20261213-r2/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/feature_worker.py",
+      "source": "cataframe-efs-20261213-r2/feature_worker.py",
+      "source_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "release_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/inference_worker.py",
+      "source": "cataframe-efs-20261213-r2/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/materialize_reuse.py",
+      "source": "cataframe-efs-20261213-r2/materialize_reuse.py",
+      "source_sha256": "c59c5b3f52576b060b74d264f0079bb3d011552b76e2430f5dd716f75646ab75",
+      "release_sha256": "ec3a0bf507080ce684ad0ce51ad16c96ba2752e46bfaabca10780875092788ce",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/methods.py",
+      "source": "cataframe-efs-20261213-r2/methods.py",
+      "source_sha256": "aa8a70c8039847b9491cbba89a32d0e0b6b854d942c1e56d28b0df1ba3f08708",
+      "release_sha256": "aa8a70c8039847b9491cbba89a32d0e0b6b854d942c1e56d28b0df1ba3f08708",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/prepare_split.py",
+      "source": "cataframe-efs-20261213-r2/prepare_split.py",
+      "source_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "release_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/reuse_val_uniform.py",
+      "source": "cataframe-efs-20261213-r2/reuse_val_uniform.py",
+      "source_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "release_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/select_cached.py",
+      "source": "cataframe-efs-20261213-r2/select_cached.py",
+      "source_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "release_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/test_selector_equiv.py",
+      "source": "cataframe-efs-20261213-r2/test_selector_equiv.py",
+      "source_sha256": "3357e1bc3f1554008359e15142b9e2935641f5e54a8dffaf92d8f46694123943",
+      "release_sha256": "941bf69a9ab807e24873f12f14b8b85ef713d1db626f6ae0860fc73164743077",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/vendor/decode_source.py",
+      "source": "cataframe-efs-20261213-r2/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-efs-20261213-r2/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/vendor/evaluate_rel4.py",
+      "source": "cataframe-efs-20261213-r2/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r2/vendor/run_whole_video_v2.py",
+      "source": "cataframe-efs-20261213-r2/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/METHOD_SPEC.md",
+      "source": "cataframe-efs-20261213-r3/METHOD_SPEC.md",
+      "source_sha256": "53502e68d8944fdae96e6413188df37444a2903e9335b990b67613e789e42ef1",
+      "release_sha256": "e0ae300a1c95930a5ead7ea11eefd2202d1af00b8fc840cca191797430ea810a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/audit_test_uniform.py",
+      "source": "cataframe-efs-20261213-r3/audit_test_uniform.py",
+      "source_sha256": "91861372d38ae04d52b1e070b45ee4139d4b0a0deb04139dacfdcd1d7a02d484",
+      "release_sha256": "9e47c1c231687cefc9340e99ac0ad43b1d04b8b591007ce2638aa382cd18706c",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/common.py",
+      "source": "cataframe-efs-20261213-r3/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/enqueue_ready.py",
+      "source": "cataframe-efs-20261213-r3/enqueue_ready.py",
+      "source_sha256": "1f06c7d2a398b6bb004cdfea478bd0505d13609df82c00cb64ca6aef65408e7d",
+      "release_sha256": "adc73ff95f5ace07eda31e489738bae50656b78f39e16b4691c15b0cd4632f80",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/evaluate.py",
+      "source": "cataframe-efs-20261213-r3/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/feature_worker.py",
+      "source": "cataframe-efs-20261213-r3/feature_worker.py",
+      "source_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "release_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/inference_worker.py",
+      "source": "cataframe-efs-20261213-r3/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/materialize_reuse.py",
+      "source": "cataframe-efs-20261213-r3/materialize_reuse.py",
+      "source_sha256": "c59c5b3f52576b060b74d264f0079bb3d011552b76e2430f5dd716f75646ab75",
+      "release_sha256": "ec3a0bf507080ce684ad0ce51ad16c96ba2752e46bfaabca10780875092788ce",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/methods.py",
+      "source": "cataframe-efs-20261213-r3/methods.py",
+      "source_sha256": "29449ebc20e2810b8ac11a344036c18cffed0ef02e97a5586201c302c6bd001c",
+      "release_sha256": "a72109bfbdcc2d7612353ddefe1b7a4096f31d3a5ec02be0988be84eca05abd0",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/prepare_split.py",
+      "source": "cataframe-efs-20261213-r3/prepare_split.py",
+      "source_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "release_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/reuse_val_uniform.py",
+      "source": "cataframe-efs-20261213-r3/reuse_val_uniform.py",
+      "source_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "release_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/select_cached.py",
+      "source": "cataframe-efs-20261213-r3/select_cached.py",
+      "source_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "release_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/select_v3.py",
+      "source": "cataframe-efs-20261213-r3/select_v3.py",
+      "source_sha256": "95796c8d5e7d2e8b936890cd61fe32c38dbc524af1560512452c677366d40aae",
+      "release_sha256": "cb82d84a6220add793e61af78d065c077a8476fb4c03d3525177faa82df43889",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/test_selector_equiv.py",
+      "source": "cataframe-efs-20261213-r3/test_selector_equiv.py",
+      "source_sha256": "3357e1bc3f1554008359e15142b9e2935641f5e54a8dffaf92d8f46694123943",
+      "release_sha256": "941bf69a9ab807e24873f12f14b8b85ef713d1db626f6ae0860fc73164743077",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/vendor/decode_source.py",
+      "source": "cataframe-efs-20261213-r3/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-efs-20261213-r3/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/vendor/evaluate_rel4.py",
+      "source": "cataframe-efs-20261213-r3/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r3/vendor/run_whole_video_v2.py",
+      "source": "cataframe-efs-20261213-r3/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/METHOD_SPEC.md",
+      "source": "cataframe-efs-20261213-r4/METHOD_SPEC.md",
+      "source_sha256": "e449d20625fccc0cffb29ee0750d8eecf3a7275171f3ec67f04c60ca1be23849",
+      "release_sha256": "7a4721476ff6b67921cf45f294a4f586a8ba73946c7f9f29887a04db71ade468",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/audit_test_uniform.py",
+      "source": "cataframe-efs-20261213-r4/audit_test_uniform.py",
+      "source_sha256": "91861372d38ae04d52b1e070b45ee4139d4b0a0deb04139dacfdcd1d7a02d484",
+      "release_sha256": "9e47c1c231687cefc9340e99ac0ad43b1d04b8b591007ce2638aa382cd18706c",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/common.py",
+      "source": "cataframe-efs-20261213-r4/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/enqueue_ready.py",
+      "source": "cataframe-efs-20261213-r4/enqueue_ready.py",
+      "source_sha256": "1f06c7d2a398b6bb004cdfea478bd0505d13609df82c00cb64ca6aef65408e7d",
+      "release_sha256": "adc73ff95f5ace07eda31e489738bae50656b78f39e16b4691c15b0cd4632f80",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/evaluate.py",
+      "source": "cataframe-efs-20261213-r4/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/feature_worker.py",
+      "source": "cataframe-efs-20261213-r4/feature_worker.py",
+      "source_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "release_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/inference_worker.py",
+      "source": "cataframe-efs-20261213-r4/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/materialize_reuse.py",
+      "source": "cataframe-efs-20261213-r4/materialize_reuse.py",
+      "source_sha256": "c59c5b3f52576b060b74d264f0079bb3d011552b76e2430f5dd716f75646ab75",
+      "release_sha256": "ec3a0bf507080ce684ad0ce51ad16c96ba2752e46bfaabca10780875092788ce",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/methods.py",
+      "source": "cataframe-efs-20261213-r4/methods.py",
+      "source_sha256": "aac6ad7da6bcb8805158d1f164b7ab95e77c84dd0b22cc8dc147b3a287cec4e9",
+      "release_sha256": "5e1c25c5c282456a3e4e0e39d4c614edc299bc9e3d16f5e587c90225cafd6d58",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/prepare_split.py",
+      "source": "cataframe-efs-20261213-r4/prepare_split.py",
+      "source_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "release_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/reuse_val_uniform.py",
+      "source": "cataframe-efs-20261213-r4/reuse_val_uniform.py",
+      "source_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "release_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/select_cached.py",
+      "source": "cataframe-efs-20261213-r4/select_cached.py",
+      "source_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "release_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/select_v3.py",
+      "source": "cataframe-efs-20261213-r4/select_v3.py",
+      "source_sha256": "95796c8d5e7d2e8b936890cd61fe32c38dbc524af1560512452c677366d40aae",
+      "release_sha256": "cb82d84a6220add793e61af78d065c077a8476fb4c03d3525177faa82df43889",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/select_v4.py",
+      "source": "cataframe-efs-20261213-r4/select_v4.py",
+      "source_sha256": "2305e614d492cac49748695b3a714c55da40b061741c7f9cc87101c487cf0e67",
+      "release_sha256": "6c5009e7bc2604b3dd066f5b190c72b7e17181224773778c904e60d42b0c9cac",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/test_selector_equiv.py",
+      "source": "cataframe-efs-20261213-r4/test_selector_equiv.py",
+      "source_sha256": "3357e1bc3f1554008359e15142b9e2935641f5e54a8dffaf92d8f46694123943",
+      "release_sha256": "941bf69a9ab807e24873f12f14b8b85ef713d1db626f6ae0860fc73164743077",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/vendor/decode_source.py",
+      "source": "cataframe-efs-20261213-r4/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-efs-20261213-r4/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/vendor/evaluate_rel4.py",
+      "source": "cataframe-efs-20261213-r4/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r4/vendor/run_whole_video_v2.py",
+      "source": "cataframe-efs-20261213-r4/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/METHOD_SPEC.md",
+      "source": "cataframe-efs-20261213-r5/METHOD_SPEC.md",
+      "source_sha256": "37fd00bc016c70c7b3f01f46e4940789921734c83df533d0d9fa02f41ca9d488",
+      "release_sha256": "37fd00bc016c70c7b3f01f46e4940789921734c83df533d0d9fa02f41ca9d488",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/audit_test_uniform.py",
+      "source": "cataframe-efs-20261213-r5/audit_test_uniform.py",
+      "source_sha256": "91861372d38ae04d52b1e070b45ee4139d4b0a0deb04139dacfdcd1d7a02d484",
+      "release_sha256": "9e47c1c231687cefc9340e99ac0ad43b1d04b8b591007ce2638aa382cd18706c",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/audit_v5.py",
+      "source": "cataframe-efs-20261213-r5/audit_v5.py",
+      "source_sha256": "b1b4f28797d5fbdcc09d7025c4339b8e8cb1c6b66738ecd509cb0bcc0c8506e7",
+      "release_sha256": "65bcb27f29b8a941621c3274ed0826cb29a083c8fdfa8c979c4889e7dad677b5",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/common.py",
+      "source": "cataframe-efs-20261213-r5/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/enqueue_ready.py",
+      "source": "cataframe-efs-20261213-r5/enqueue_ready.py",
+      "source_sha256": "1f06c7d2a398b6bb004cdfea478bd0505d13609df82c00cb64ca6aef65408e7d",
+      "release_sha256": "adc73ff95f5ace07eda31e489738bae50656b78f39e16b4691c15b0cd4632f80",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/evaluate.py",
+      "source": "cataframe-efs-20261213-r5/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/feature_worker.py",
+      "source": "cataframe-efs-20261213-r5/feature_worker.py",
+      "source_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "release_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/freeze_v5.py",
+      "source": "cataframe-efs-20261213-r5/freeze_v5.py",
+      "source_sha256": "bf57da6fcbed005d70118f61984ec6208be5b08efbf5a60c21d4198c8ab4ac86",
+      "release_sha256": "bf57da6fcbed005d70118f61984ec6208be5b08efbf5a60c21d4198c8ab4ac86",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/inference_worker.py",
+      "source": "cataframe-efs-20261213-r5/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/materialize_reuse.py",
+      "source": "cataframe-efs-20261213-r5/materialize_reuse.py",
+      "source_sha256": "c59c5b3f52576b060b74d264f0079bb3d011552b76e2430f5dd716f75646ab75",
+      "release_sha256": "ec3a0bf507080ce684ad0ce51ad16c96ba2752e46bfaabca10780875092788ce",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/methods.py",
+      "source": "cataframe-efs-20261213-r5/methods.py",
+      "source_sha256": "bedea843730cf5892db4aaebeb8fed7bbe3d1983c350b3b4772163807f90de34",
+      "release_sha256": "bedea843730cf5892db4aaebeb8fed7bbe3d1983c350b3b4772163807f90de34",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/prepare_split.py",
+      "source": "cataframe-efs-20261213-r5/prepare_split.py",
+      "source_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "release_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/reuse_val_uniform.py",
+      "source": "cataframe-efs-20261213-r5/reuse_val_uniform.py",
+      "source_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "release_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/select_cached.py",
+      "source": "cataframe-efs-20261213-r5/select_cached.py",
+      "source_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "release_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/select_v3.py",
+      "source": "cataframe-efs-20261213-r5/select_v3.py",
+      "source_sha256": "95796c8d5e7d2e8b936890cd61fe32c38dbc524af1560512452c677366d40aae",
+      "release_sha256": "cb82d84a6220add793e61af78d065c077a8476fb4c03d3525177faa82df43889",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/select_v4.py",
+      "source": "cataframe-efs-20261213-r5/select_v4.py",
+      "source_sha256": "2305e614d492cac49748695b3a714c55da40b061741c7f9cc87101c487cf0e67",
+      "release_sha256": "6c5009e7bc2604b3dd066f5b190c72b7e17181224773778c904e60d42b0c9cac",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/select_v5.py",
+      "source": "cataframe-efs-20261213-r5/select_v5.py",
+      "source_sha256": "38d973cdb4c86d364caee4b1f4ccfe68414a43e8b36bf584eea54404718ce933",
+      "release_sha256": "88757786127e35e6101da7af3c633a4fbf92ec46c90d5617c2e851467135ad37",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/test_selector_equiv.py",
+      "source": "cataframe-efs-20261213-r5/test_selector_equiv.py",
+      "source_sha256": "3357e1bc3f1554008359e15142b9e2935641f5e54a8dffaf92d8f46694123943",
+      "release_sha256": "941bf69a9ab807e24873f12f14b8b85ef713d1db626f6ae0860fc73164743077",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/vendor/decode_source.py",
+      "source": "cataframe-efs-20261213-r5/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-efs-20261213-r5/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/vendor/evaluate_rel4.py",
+      "source": "cataframe-efs-20261213-r5/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r5/vendor/run_whole_video_v2.py",
+      "source": "cataframe-efs-20261213-r5/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/METHOD_SPEC.md",
+      "source": "cataframe-efs-20261213-r6/METHOD_SPEC.md",
+      "source_sha256": "f72610dcb7f5fc179f8d8adf7ae2e99c09cf2fbb8652b79bf65c3efba8f137c0",
+      "release_sha256": "f72610dcb7f5fc179f8d8adf7ae2e99c09cf2fbb8652b79bf65c3efba8f137c0",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/audit_test_uniform.py",
+      "source": "cataframe-efs-20261213-r6/audit_test_uniform.py",
+      "source_sha256": "91861372d38ae04d52b1e070b45ee4139d4b0a0deb04139dacfdcd1d7a02d484",
+      "release_sha256": "9e47c1c231687cefc9340e99ac0ad43b1d04b8b591007ce2638aa382cd18706c",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/audit_v6.py",
+      "source": "cataframe-efs-20261213-r6/audit_v6.py",
+      "source_sha256": "3b0df5aace6f6ef056ef2acd90b6d62bf9d02d0ff47b7f40b3bdb52743c56a7b",
+      "release_sha256": "88c021fd7524bd2459bbff2a26817773a1cd77b4141d2f3b8a6c949c99e59f48",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/common.py",
+      "source": "cataframe-efs-20261213-r6/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/enqueue_ready.py",
+      "source": "cataframe-efs-20261213-r6/enqueue_ready.py",
+      "source_sha256": "1f06c7d2a398b6bb004cdfea478bd0505d13609df82c00cb64ca6aef65408e7d",
+      "release_sha256": "adc73ff95f5ace07eda31e489738bae50656b78f39e16b4691c15b0cd4632f80",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/evaluate.py",
+      "source": "cataframe-efs-20261213-r6/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/feature_worker.py",
+      "source": "cataframe-efs-20261213-r6/feature_worker.py",
+      "source_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "release_sha256": "619159a7d5ff9bbf305a5092f772b71b65b2171a1ad0d43609f3b3395ade753a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/freeze_v6.py",
+      "source": "cataframe-efs-20261213-r6/freeze_v6.py",
+      "source_sha256": "52281b67c9e07b23b92f69eddf776834ceec587b6ce2b3876db99f8769793e91",
+      "release_sha256": "52281b67c9e07b23b92f69eddf776834ceec587b6ce2b3876db99f8769793e91",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/inference_worker.py",
+      "source": "cataframe-efs-20261213-r6/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/materialize_reuse.py",
+      "source": "cataframe-efs-20261213-r6/materialize_reuse.py",
+      "source_sha256": "c59c5b3f52576b060b74d264f0079bb3d011552b76e2430f5dd716f75646ab75",
+      "release_sha256": "ec3a0bf507080ce684ad0ce51ad16c96ba2752e46bfaabca10780875092788ce",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/methods.py",
+      "source": "cataframe-efs-20261213-r6/methods.py",
+      "source_sha256": "a821ca07e34e98ad4f3c565b8ddbfdcdd460f1058e644db531caaaccbd6d45cd",
+      "release_sha256": "a821ca07e34e98ad4f3c565b8ddbfdcdd460f1058e644db531caaaccbd6d45cd",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/prepare_split.py",
+      "source": "cataframe-efs-20261213-r6/prepare_split.py",
+      "source_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "release_sha256": "d21949e03bb83a9d3d4cb14d1edf198cabd84e637ec2f74097e8dcb747a34663",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/reuse_val_uniform.py",
+      "source": "cataframe-efs-20261213-r6/reuse_val_uniform.py",
+      "source_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "release_sha256": "76f9f6605516cfbad6cd21d15acf0b3dadeb30a129cb0868324aece87aa2d0b2",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/select_cached.py",
+      "source": "cataframe-efs-20261213-r6/select_cached.py",
+      "source_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "release_sha256": "42eacb8d1cf1b08fe10078dd9314abbc230fa774436b2753f66b12c90a8331cf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/select_v3.py",
+      "source": "cataframe-efs-20261213-r6/select_v3.py",
+      "source_sha256": "95796c8d5e7d2e8b936890cd61fe32c38dbc524af1560512452c677366d40aae",
+      "release_sha256": "cb82d84a6220add793e61af78d065c077a8476fb4c03d3525177faa82df43889",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/select_v4.py",
+      "source": "cataframe-efs-20261213-r6/select_v4.py",
+      "source_sha256": "2305e614d492cac49748695b3a714c55da40b061741c7f9cc87101c487cf0e67",
+      "release_sha256": "6c5009e7bc2604b3dd066f5b190c72b7e17181224773778c904e60d42b0c9cac",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/select_v6.py",
+      "source": "cataframe-efs-20261213-r6/select_v6.py",
+      "source_sha256": "563f04d82439002228244304a705a116a21cdb4b44704d2e11dcd77b4767be58",
+      "release_sha256": "c8496c4321278dabc1904944b35a57f918af3a2509029af2022328f063ad74e2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/test_selector_equiv.py",
+      "source": "cataframe-efs-20261213-r6/test_selector_equiv.py",
+      "source_sha256": "3357e1bc3f1554008359e15142b9e2935641f5e54a8dffaf92d8f46694123943",
+      "release_sha256": "941bf69a9ab807e24873f12f14b8b85ef713d1db626f6ae0860fc73164743077",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/vendor/decode_source.py",
+      "source": "cataframe-efs-20261213-r6/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-efs-20261213-r6/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/vendor/evaluate_rel4.py",
+      "source": "cataframe-efs-20261213-r6/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-efs-20261213-r6/vendor/run_whole_video_v2.py",
+      "source": "cataframe-efs-20261213-r6/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-ours-20261213-r1/audit_selections.py",
+      "source": "cataframe-prism-ours-20261213-r1/audit_selections.py",
+      "source_sha256": "a8c9f6fc3d23308b997409ec3bb48c7c29bf64b4eedd6031a7b0fd98b292dd0e",
+      "release_sha256": "a8c9f6fc3d23308b997409ec3bb48c7c29bf64b4eedd6031a7b0fd98b292dd0e",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-ours-20261213-r1/common.py",
+      "source": "cataframe-prism-ours-20261213-r1/common.py",
+      "source_sha256": "5681bd212451d65f76ac8554ca7ecbc327f4f3e6a42f9e91ed6571631e36f4c9",
+      "release_sha256": "eef4b085af9bc9203dbf3c4f2860019946c4e6b3ee0adc2375cb2b2cf8c8ef8a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-ours-20261213-r1/compile_results.py",
+      "source": "cataframe-prism-ours-20261213-r1/compile_results.py",
+      "source_sha256": "ac14804acb8812bfaf02550147e31e4837d2b869b51291db5e26203e613bd2aa",
+      "release_sha256": "ac14804acb8812bfaf02550147e31e4837d2b869b51291db5e26203e613bd2aa",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-ours-20261213-r1/evaluate_pilot.py",
+      "source": "cataframe-prism-ours-20261213-r1/evaluate_pilot.py",
+      "source_sha256": "adae5bcfeb985fc58c55b59fcaac34e315832a08f71a47c944cf0576baf1b256",
+      "release_sha256": "adae5bcfeb985fc58c55b59fcaac34e315832a08f71a47c944cf0576baf1b256",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-ours-20261213-r1/plot_results.py",
+      "source": "cataframe-prism-ours-20261213-r1/plot_results.py",
+      "source_sha256": "c6e1aaebfcd3b9645cae216ae428223d5cb78faa660e380db7021c725dbcd311",
+      "release_sha256": "c6e1aaebfcd3b9645cae216ae428223d5cb78faa660e380db7021c725dbcd311",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-ours-20261213-r1/select_methods.py",
+      "source": "cataframe-prism-ours-20261213-r1/select_methods.py",
+      "source_sha256": "5041016756362acce7d5402d7df6f2f7d156440f0e1083d3e213423ff3acfb82",
+      "release_sha256": "244a8b837e31a594529eeb911e4ef6dac583db1255d3e78400adee6b0b9ecd9f",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-ours-20261213-r1/worker.py",
+      "source": "cataframe-prism-ours-20261213-r1/worker.py",
+      "source_sha256": "9a72898996e8f6bd2470fd013dc10e17e840f71585de9e16c1a304f15483f5a0",
+      "release_sha256": "9a72898996e8f6bd2470fd013dc10e17e840f71585de9e16c1a304f15483f5a0",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-prism-rajpal-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "ac1e2e8078dc0d4a92cede5da5f1422917bccbb76efab4605672717c3abdff7a",
+      "release_sha256": "ac1e2e8078dc0d4a92cede5da5f1422917bccbb76efab4605672717c3abdff7a",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/audit_cpu.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/audit_cpu.py",
+      "source_sha256": "a0b6ef884778f5b6bd06f88c68c3c26776368352e634d3876d2e408bbff159bf",
+      "release_sha256": "a0b6ef884778f5b6bd06f88c68c3c26776368352e634d3876d2e408bbff159bf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/common.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/evaluate.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/fast_clip_transfer.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/fast_clip_transfer.py",
+      "source_sha256": "b3e9d97d748755cc666842756ef266cad846526192aec7ff5a2738bd6023a3f6",
+      "release_sha256": "b3e9d97d748755cc666842756ef266cad846526192aec7ff5a2738bd6023a3f6",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/inference_worker.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/prepare.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/prepare.py",
+      "source_sha256": "fb556fc4a0c8d91ed2a5649a5ce02c1f5f9d1051de55e5551c2e56b97a3922a8",
+      "release_sha256": "d5de1750f1cc34995b183ae522048f0fa55fd54bdd62f627ce56f20e469f703f",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/prism_selector.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/prism_selector.py",
+      "source_sha256": "be137ed798cde3ffad2dd920f0a9e1fd68b57f0096e78a70f5804e67566b233d",
+      "release_sha256": "be137ed798cde3ffad2dd920f0a9e1fd68b57f0096e78a70f5804e67566b233d",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/prism_worker.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/prism_worker.py",
+      "source_sha256": "f2456b8ba17bda0ac3b08a86ad00d6068c92fb57172eea545ec1a8beb0b74a98",
+      "release_sha256": "4fc263f9b80c6bb09a65e5fefc536d47dde9e2c35681519278443f8574d7f4eb",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/report.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/report.py",
+      "source_sha256": "b11f7b5b6bebd58d87c6d468873a9cbe09850ffcdf854de92d0c9cf0d471b7d4",
+      "release_sha256": "b11f7b5b6bebd58d87c6d468873a9cbe09850ffcdf854de92d0c9cf0d471b7d4",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-rajpal-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-prism-rajpal-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-prism-test91-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "26b455baf871b520345552adce4f77d697df4d8b573ced67783683562bfc5e33",
+      "release_sha256": "26b455baf871b520345552adce4f77d697df4d8b573ced67783683562bfc5e33",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/audit_cpu.py",
+      "source": "cataframe-prism-test91-20261213-r1/audit_cpu.py",
+      "source_sha256": "a0b6ef884778f5b6bd06f88c68c3c26776368352e634d3876d2e408bbff159bf",
+      "release_sha256": "a0b6ef884778f5b6bd06f88c68c3c26776368352e634d3876d2e408bbff159bf",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/common.py",
+      "source": "cataframe-prism-test91-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/evaluate.py",
+      "source": "cataframe-prism-test91-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/inference_worker.py",
+      "source": "cataframe-prism-test91-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/prepare_test.py",
+      "source": "cataframe-prism-test91-20261213-r1/prepare_test.py",
+      "source_sha256": "aa7b10f362a1f68aaa639897e8ee484d2d7f92e8704829948f7e83c7a83d2b42",
+      "release_sha256": "7d71a091024f35cd743b0de669aa56e00bbb21f89dc75fcc93587f7f453d3aca",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/prism_selector.py",
+      "source": "cataframe-prism-test91-20261213-r1/prism_selector.py",
+      "source_sha256": "be137ed798cde3ffad2dd920f0a9e1fd68b57f0096e78a70f5804e67566b233d",
+      "release_sha256": "be137ed798cde3ffad2dd920f0a9e1fd68b57f0096e78a70f5804e67566b233d",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/prism_worker.py",
+      "source": "cataframe-prism-test91-20261213-r1/prism_worker.py",
+      "source_sha256": "84910d1d316391a5e147cf450ea851ee70f0f43447705ba77d8df7a2c3dcc694",
+      "release_sha256": "182d20d76ec963f3ebcc20887a972bcebc05e581c37d5a4d49e57690a6df3aac",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/report.py",
+      "source": "cataframe-prism-test91-20261213-r1/report.py",
+      "source_sha256": "5a6dc456131aae6abe456fcdd970dd929dd831c5d808c54d7b52673159c92558",
+      "release_sha256": "5a6dc456131aae6abe456fcdd970dd929dd831c5d808c54d7b52673159c92558",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-prism-test91-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-prism-test91-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-prism-test91-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-prism-test91-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-prism-test91-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/code/cpu_audit.py",
+      "source": "cataframe-rel4-launch-20261212/code/cpu_audit.py",
+      "source_sha256": "31fcd16c0ce54e454112b2cde0e6a1179f581bf731253dc160a32ec44ee7b15d",
+      "release_sha256": "31fcd16c0ce54e454112b2cde0e6a1179f581bf731253dc160a32ec44ee7b15d",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/code/prepare.py",
+      "source": "cataframe-rel4-launch-20261212/code/prepare.py",
+      "source_sha256": "f09946a1e89750a8297d20154c3b193916e9c74cb66f9827efc590940100e396",
+      "release_sha256": "1ef876b7b41af19ac802ebf502f13bad6ea2e16513754352d7127e695e41824f",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/code/run_32b_selectors_val10.py",
+      "source": "cataframe-rel4-launch-20261212/code/run_32b_selectors_val10.py",
+      "source_sha256": "bab26382ca12be0a33e0ee624bf57f11cb0cf75b5844348af8694a295b52476f",
+      "release_sha256": "a5d204d6181878082798b1d14f5d710a02d833ed25c87413d13c5fc1c627ea91",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/code/run_val10_sota_selectors_v2.py",
+      "source": "cataframe-rel4-launch-20261212/code/run_val10_sota_selectors_v2.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/code/run_whole_video_v2.py",
+      "source": "cataframe-rel4-launch-20261212/code/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/code/selectors_impl.py",
+      "source": "cataframe-rel4-launch-20261212/code/selectors_impl.py",
+      "source_sha256": "d8286883c50b092d652e45e7b3ce420838daa2ba8edbba7a735e98d3dc794b92",
+      "release_sha256": "456c704c4d049fabf85dd1f648e5bbeb805629241018b9cb8b712671f0547acf",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/code/worker_rel4.py",
+      "source": "cataframe-rel4-launch-20261212/code/worker_rel4.py",
+      "source_sha256": "60b1b7fc90ee4a8dfb338e34583df2fe4d8f395eff0f4bd692037a64e4f18a18",
+      "release_sha256": "d5ab85cc5e73ab54b51b2fc72a21ac060ff2b7676ef5ea4283c820102b9d9125",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/eval_val10_compare.py",
+      "source": "cataframe-rel4-launch-20261212/eval_val10_compare.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/evaluate_rel4.py",
+      "source": "cataframe-rel4-launch-20261212/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/run_32b_selectors_val10.py",
+      "source": "cataframe-rel4-launch-20261212/run_32b_selectors_val10.py",
+      "source_sha256": "973da168eb3fd118eba4ffea85e88e00a3000137a3c25da6b3b2efba318ac163",
+      "release_sha256": "6aee48f8ede3650d6702224fc140a6449cac539269a585aa06acd985f3d04bc3",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/run_val10_sota_selectors_v2.py",
+      "source": "cataframe-rel4-launch-20261212/run_val10_sota_selectors_v2.py",
+      "source_sha256": "cdd405f29cfaf94c4ec1fc9fc6d6cab71caca92ef2060320e32172ca02cb0812",
+      "release_sha256": "8e5009f32fe77238b0023e139d8f1b38d480932c98336c5547ff4cb7f91956bb",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/run_whole_video_v2.py",
+      "source": "cataframe-rel4-launch-20261212/run_whole_video_v2.py",
+      "source_sha256": "02cb3b03d7eb261b211615af466fa40f89a682e52668f4d20679cab2684368cd",
+      "release_sha256": "02cb3b03d7eb261b211615af466fa40f89a682e52668f4d20679cab2684368cd",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/selectors_impl.py",
+      "source": "cataframe-rel4-launch-20261212/selectors_impl.py",
+      "source_sha256": "d8286883c50b092d652e45e7b3ce420838daa2ba8edbba7a735e98d3dc794b92",
+      "release_sha256": "456c704c4d049fabf85dd1f648e5bbeb805629241018b9cb8b712671f0547acf",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/val10_evidence_analysis_r1/analyze_cpu.py",
+      "source": "cataframe-rel4-launch-20261212/val10_evidence_analysis_r1/analyze_cpu.py",
+      "source_sha256": "43f633b914fcfc6adcdf93942746ef73544fe8a4d66e03195698f00a1e45db7d",
+      "release_sha256": "bdba4d2835ecfaeb3cd04d4ced54d1a25f39431de0b5b48845f1113d98d6ddf5",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/val10_evidence_analysis_r1/curve_diagnostics.py",
+      "source": "cataframe-rel4-launch-20261212/val10_evidence_analysis_r1/curve_diagnostics.py",
+      "source_sha256": "b311665be2c147f64dccf16a8d81e18b1ac5bcad69bc4d3f7696ccfafe5461d6",
+      "release_sha256": "d66ae872f45f37da88d4720c6213edc5d6a0e3b7c341d55e008cfd12193f4aa5",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/val10_evidence_analysis_r1/write_report.py",
+      "source": "cataframe-rel4-launch-20261212/val10_evidence_analysis_r1/write_report.py",
+      "source_sha256": "987acdd5f4fd0d7051b01d36a6ad29fac011e4d5b52bcf693d0313398fc28b05",
+      "release_sha256": "aed9b448f1e541875552a39719aebfe05581258a1226300f493023e071f6f788",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-rel4-launch-20261212/worker_8gpu.py",
+      "source": "cataframe-rel4-launch-20261212/worker_8gpu.py",
+      "source_sha256": "3d3838c2c0d4d71fc9c37e5c6cbbd14bd00fe516dea27e77c9a648cdea21affc",
+      "release_sha256": "cd0cf92f346443ab93d3d293712a4ecc255a7217efee1b2ecd0050aeb0071c38",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-selection-coverage-audit-20261213-r1/scripts/audit_selection_coverage.py",
+      "source": "cataframe-selection-coverage-audit-20261213-r1/scripts/audit_selection_coverage.py",
+      "source_sha256": "ec5da080fb8bf063b3d4ae080f7025ea84ba34d2322ae79cc2b6458f2afe99d0",
+      "release_sha256": "1c4b817e74598052532219135c4f57c58d68b7cdedad3d06423ef2027b02d5d2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-tes-proto-20261212-r1/select_tes.py",
+      "source": "cataframe-tes-proto-20261212-r1/select_tes.py",
+      "source_sha256": "02eecb91c7929bda3bba35893e9af8407c7c7aae5ec9ebceb7b713c0229b5327",
+      "release_sha256": "883ab6f3d92e6f1ca55fcdd6ae4bcfe75333468e673fc3ad2a774093333f1a7f",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-test91-comparison-20261213-r1/build_comparison.py",
+      "source": "cataframe-test91-comparison-20261213-r1/build_comparison.py",
+      "source_sha256": "1fa058b0c5328a826e80f0c93fcf6cc9fa8639b77089f16f895737c47255db80",
+      "release_sha256": "1fa058b0c5328a826e80f0c93fcf6cc9fa8639b77089f16f895737c47255db80",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-uniform-tree-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "9616bdff531bccf75eabb8fa48cb4d5041750b36e685f56c97c887b4cacab1d0",
+      "release_sha256": "9616bdff531bccf75eabb8fa48cb4d5041750b36e685f56c97c887b4cacab1d0",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/add_pair_controls.py",
+      "source": "cataframe-uniform-tree-20261213-r1/add_pair_controls.py",
+      "source_sha256": "fb193d51f643311bdd48c87a8e944cf01ff37c4908da6845855b33ab76ff1886",
+      "release_sha256": "fb193d51f643311bdd48c87a8e944cf01ff37c4908da6845855b33ab76ff1886",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/common.py",
+      "source": "cataframe-uniform-tree-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/evaluate.py",
+      "source": "cataframe-uniform-tree-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/inference_worker.py",
+      "source": "cataframe-uniform-tree-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/plot_results.py",
+      "source": "cataframe-uniform-tree-20261213-r1/plot_results.py",
+      "source_sha256": "457526fcd07d38eed363ec1a7d16020977cdbcfe767125e0fc287dafbbb72e1f",
+      "release_sha256": "4931931dc11484f3e3c0127113d6ef9e9e841f3a90e4ca8e4a7d80050e356ef5",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/summarize.py",
+      "source": "cataframe-uniform-tree-20261213-r1/summarize.py",
+      "source_sha256": "d65adf61c1bedc18b243bf681fb2b421d50f7f504dd1e00917bdffd693064588",
+      "release_sha256": "d65adf61c1bedc18b243bf681fb2b421d50f7f504dd1e00917bdffd693064588",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/test_tree.py",
+      "source": "cataframe-uniform-tree-20261213-r1/test_tree.py",
+      "source_sha256": "91e45192ecbe85225c38e210de6adb7df79b693eea856e1141554b22bcbe53df",
+      "release_sha256": "91e45192ecbe85225c38e210de6adb7df79b693eea856e1141554b22bcbe53df",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/tree_selector.py",
+      "source": "cataframe-uniform-tree-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-uniform-tree-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-uniform-tree-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-uniform-tree-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-uniform-tree-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "ce2fcfde53274bd46ee5a6ecb7653e4216e96b457a603255f5f17aef8d7259e7",
+      "release_sha256": "ce2fcfde53274bd46ee5a6ecb7653e4216e96b457a603255f5f17aef8d7259e7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/audit_variability.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/audit_variability.py",
+      "source_sha256": "38485752b219bb10b2e749d0f1f1b6811ef1ed530f0e305149a106ef58be5bdb",
+      "release_sha256": "03c42f16a7f5cee2c4649ab47ae4b07a46677c9a291fd255cba85c9239866a10",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/common.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/contact_sheet.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/contact_sheet.py",
+      "source_sha256": "47bccccf2af483080f7d4ef50d2d061736ea3ee1ed1477925d339d7cc1b4f91d",
+      "release_sha256": "768161f928c4139269401c04bae71c4c2cc48dd09152516aa25986bdafa38e54",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/evaluate.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/inference_worker.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/report.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/report.py",
+      "source_sha256": "a14ac7ab1215b051fbf481d9b449129e9d816af4485810acb0ceae84bb1c8049",
+      "release_sha256": "cd8372ae26f9c1bfd86843159f1210bb7df840d738c944ebc98b26b9160d1ef3",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/selector.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/selector.py",
+      "source_sha256": "d45ca07a786cae62b670555c7f93b62495ffd589f91309353fc5e4aedb3d9ba5",
+      "release_sha256": "2672c874136adad4ba23809c58e81763f758feafa9cdc83dff2bed4d342e1e5a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/tree_selector.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-boundary-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "cdb6716641ce0da6f56da4dd1ab31d28c282405d195d90241aaaeec48c788e37",
+      "release_sha256": "cdb6716641ce0da6f56da4dd1ab31d28c282405d195d90241aaaeec48c788e37",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/audit_efs_reference.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/audit_efs_reference.py",
+      "source_sha256": "d9b94f2a7b7fef532d3957cd66d225f24b18959b115b6321f73e3284476425f1",
+      "release_sha256": "aef91288f962b68639e08b82990b4666fcb5d130cafcf362efcf5c7396e8752e",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/common.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/compare_all.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/compare_all.py",
+      "source_sha256": "0a98ba197d899b6ed589282a839697c053e2277dacef434b87d09020d7d65131",
+      "release_sha256": "0a98ba197d899b6ed589282a839697c053e2277dacef434b87d09020d7d65131",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/evaluate.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/inference_worker.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/report_dense.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/report_dense.py",
+      "source_sha256": "e183faedc717548e653d1b84fb3dc1280d3845b81290c56cea2e27ba1eef4f15",
+      "release_sha256": "e183faedc717548e653d1b84fb3dc1280d3845b81290c56cea2e27ba1eef4f15",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/select_dense.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/select_dense.py",
+      "source_sha256": "eeede8316c46a57002cb52b2c87723610008999ef23006b4f02e4766b02aa935",
+      "release_sha256": "2404203911eee9bce82b9ef83504de9a1c7f34b9f6dac27c9ee5e504297308fe",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/tree_selector.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-dense-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-uniform-tree-dense-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "735a0d6edf6a33fcb9fc8ef7433b90cdc77f3489bf53dd0b7e02ad6c2f101302",
+      "release_sha256": "735a0d6edf6a33fcb9fc8ef7433b90cdc77f3489bf53dd0b7e02ad6c2f101302",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/common.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/contact_sheet.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/contact_sheet.py",
+      "source_sha256": "8ac0702710df7f2d8825408a7eb93b06352fd24e1a90dc5adb469ab5fb557e6c",
+      "release_sha256": "8ac0702710df7f2d8825408a7eb93b06352fd24e1a90dc5adb469ab5fb557e6c",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/evaluate.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/inference_worker.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/report_test.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/report_test.py",
+      "source_sha256": "de52847803ddb69713062fad608be8159a7efa8f5e43ade1fd047e9ee76c463a",
+      "release_sha256": "917b7809ff25ac4cb11974f9aef8f36a2f7194102e258646e74de64c2800e642",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/reuse_uniform.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/reuse_uniform.py",
+      "source_sha256": "dd3c3b7d00c9021bf54e3d6897a785e1bfd1f561379367476af872b71223b51c",
+      "release_sha256": "5e00d3d3f11d74b2d1f10fdaa2061292337886349ba5b6c2b1c8d30b58ea885a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/select_test.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/select_test.py",
+      "source_sha256": "caab29da8c535c54ed561542e89fbd51918126ef9b0e6f0a3e9e3df7cca56001",
+      "release_sha256": "2f4b09f77bd85e03bda07d3b65b0b9aaa2b90d197f344d968b23da222c7c6e14",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/test_tree.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/test_tree.py",
+      "source_sha256": "91e45192ecbe85225c38e210de6adb7df79b693eea856e1141554b22bcbe53df",
+      "release_sha256": "91e45192ecbe85225c38e210de6adb7df79b693eea856e1141554b22bcbe53df",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/tree_selector.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-test91-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-uniform-tree-test91-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "5fc648886947d4f775e4058423815d7a231325f2a29468a396f9e9496f5bacaa",
+      "release_sha256": "5fc648886947d4f775e4058423815d7a231325f2a29468a396f9e9496f5bacaa",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/audit_existing.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/audit_existing.py",
+      "source_sha256": "e1ec53934039cb4e1648af39f75de9ae3c4d58f93f965dbafa788d080908e8cd",
+      "release_sha256": "2a29b22c94d41cded47d0f8a59e087c56f6a758051fa6858a19198eb3addb8fd",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/audit_features.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/audit_features.py",
+      "source_sha256": "9209a08c93453938fa4c9ac6834180a8e34f019628e229962729a72c6cc59446",
+      "release_sha256": "4970c4d7b48f71d4ebe41b259399ff1170007ee1ea3e5606c50d617d726d58bd",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/audit_new.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/audit_new.py",
+      "source_sha256": "562840ee964643cc2647d24d7399c350a643db82d5cb9f3900857841101a171f",
+      "release_sha256": "44503a83936ca74778aca7bb5beba2ac1fc696d150bb790f791d67a70c93bd65",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/common.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/evaluate.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/inference_worker.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/legacy_selector.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/legacy_selector.py",
+      "source_sha256": "d45ca07a786cae62b670555c7f93b62495ffd589f91309353fc5e4aedb3d9ba5",
+      "release_sha256": "2672c874136adad4ba23809c58e81763f758feafa9cdc83dff2bed4d342e1e5a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/report.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/report.py",
+      "source_sha256": "e99f9ace8639704bdb2e909e5dff7a5ac216a698712d653b5fa17a4bd1ebc53e",
+      "release_sha256": "79662bcbfb8a016d4d72a1628074b8928181f464d3605a5d7a04667e36dfce0b",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/selector.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/selector.py",
+      "source_sha256": "a21dc7c2c2e81726047accff632f0eff8065d3476c05d291e3c070814256ddb9",
+      "release_sha256": "77a481e5e8989cb9dbbd90c92213689807f14f152f56a051e642f1778483d6a6",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/transition_signal.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/transition_signal.py",
+      "source_sha256": "f06edf18dacbf0fb1baf661ec49b7bb90d849b17db3a5fb8778d1c0e885be6fa",
+      "release_sha256": "f06edf18dacbf0fb1baf661ec49b7bb90d849b17db3a5fb8778d1c0e885be6fa",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/tree_selector.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/visual_controls.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/visual_controls.py",
+      "source_sha256": "9ddf18f1c3c14e76ed926ed2692b405eec036f2eea13f74835cd01df806d0b50",
+      "release_sha256": "72189c558d7febe8a873bd8e77e077bb285ad2c305863319b79eb990dbf140d7",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-20261213-r1/visual_events.py",
+      "source": "cataframe-uniform-tree-transition-20261213-r1/visual_events.py",
+      "source_sha256": "37367e332f3e2c5ed8da60cdcdb32abd65635e4fb2d1c2e1e0ae77efe4019961",
+      "release_sha256": "00f32a8e06b92dc3e2cbfc8b5c3f34e725d5798bfb46fd0fecff9be8a05c5f01",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "b15ffe4ab7a8b13a261926efa094ceb66ebfa57169183f212cb357cb22183b6a",
+      "release_sha256": "c3b0a070eeb55ea244b47248198a8a0d915cad460708f49892dd3ec29f7da1c7",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/audit_test.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/audit_test.py",
+      "source_sha256": "beb7ff046036cc566219e100b9a702213332b0aa0bdd8eefdf4657caea97c449",
+      "release_sha256": "ad5890b547b0678c126d5f374b62230fef1ab812061bf8130d99b55b0f4148a8",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/common.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/evaluate.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/frozen_selector.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/frozen_selector.py",
+      "source_sha256": "a21dc7c2c2e81726047accff632f0eff8065d3476c05d291e3c070814256ddb9",
+      "release_sha256": "77a481e5e8989cb9dbbd90c92213689807f14f152f56a051e642f1778483d6a6",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/inference_worker.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/legacy_selector.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/legacy_selector.py",
+      "source_sha256": "d45ca07a786cae62b670555c7f93b62495ffd589f91309353fc5e4aedb3d9ba5",
+      "release_sha256": "2672c874136adad4ba23809c58e81763f758feafa9cdc83dff2bed4d342e1e5a",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/report_test.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/report_test.py",
+      "source_sha256": "341ab690e8ed02da3ade55579074d66fd91a3e2c9ac6676cf7712d2177b41656",
+      "release_sha256": "6d70b722001173b5a496cb7de94329dce90eb291ba9e101f6ae344dc54b1e716",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/selector_test.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/selector_test.py",
+      "source_sha256": "246f443aca3c4df9b34dab61e9d58ca86767d29c8e5c1967d7b9eaa4ab4caa0c",
+      "release_sha256": "ba18f97bd4d5ac11a55d9861231340154a45804b90112bfd143e55ac3d4488e4",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/test_visual_controls.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/test_visual_controls.py",
+      "source_sha256": "45b048f50628aa2a0a9b97627ac54a2f20c9d13e9f8c9013fa97ed5e12120d97",
+      "release_sha256": "37737190f8f24238cc872d49c7b972276f422f86fd7a8cbb59bffc7f28bb71b6",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/transition_signal.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/transition_signal.py",
+      "source_sha256": "f06edf18dacbf0fb1baf661ec49b7bb90d849b17db3a5fb8778d1c0e885be6fa",
+      "release_sha256": "f06edf18dacbf0fb1baf661ec49b7bb90d849b17db3a5fb8778d1c0e885be6fa",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/tree_selector.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/tree_selector.py",
+      "source_sha256": "98b31061ad07afadbbee85dd6a238c2c6892994787df4996a922483b9f6b3779",
+      "release_sha256": "469d2a1ea54425dbac8b8de0452411b38ed4d0afd6b487586f8b4d40f6983d55",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-uniform-tree-transition-test91-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-val10-evidence-analysis-20261212-r1/analyze_cpu.py",
+      "source": "cataframe-val10-evidence-analysis-20261212-r1/analyze_cpu.py",
+      "source_sha256": "43f633b914fcfc6adcdf93942746ef73544fe8a4d66e03195698f00a1e45db7d",
+      "release_sha256": "bdba4d2835ecfaeb3cd04d4ced54d1a25f39431de0b5b48845f1113d98d6ddf5",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-val10-evidence-analysis-20261212-r1/curve_diagnostics.py",
+      "source": "cataframe-val10-evidence-analysis-20261212-r1/curve_diagnostics.py",
+      "source_sha256": "b311665be2c147f64dccf16a8d81e18b1ac5bcad69bc4d3f7696ccfafe5461d6",
+      "release_sha256": "d66ae872f45f37da88d4720c6213edc5d6a0e3b7c341d55e008cfd12193f4aa5",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-val10-evidence-analysis-20261212-r1/write_report.py",
+      "source": "cataframe-val10-evidence-analysis-20261212-r1/write_report.py",
+      "source_sha256": "987acdd5f4fd0d7051b01d36a6ad29fac011e4d5b52bcf693d0313398fc28b05",
+      "release_sha256": "aed9b448f1e541875552a39719aebfe05581258a1226300f493023e071f6f788",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/METHOD_SPEC.md",
+      "source": "cataframe-videosum-20261213-r1/METHOD_SPEC.md",
+      "source_sha256": "868db04dcd8468bd3e42ec38b94266b513d54feaeb46d15d260a3d95730c8d12",
+      "release_sha256": "868db04dcd8468bd3e42ec38b94266b513d54feaeb46d15d260a3d95730c8d12",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/audit_cpu.py",
+      "source": "cataframe-videosum-20261213-r1/audit_cpu.py",
+      "source_sha256": "11332fc64c957c423cb98a5881196261bd27a026d995cbc8d279e7acc48158a2",
+      "release_sha256": "11332fc64c957c423cb98a5881196261bd27a026d995cbc8d279e7acc48158a2",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/common.py",
+      "source": "cataframe-videosum-20261213-r1/common.py",
+      "source_sha256": "ff783b09b709e2766e4998138b038dacabd7721f8cfa6c2f19f06821bbfa655c",
+      "release_sha256": "4b7903b978e3c9b489b6ae28be8798390ffc139f856130d1ba0f7bde7f70d357",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/evaluate.py",
+      "source": "cataframe-videosum-20261213-r1/evaluate.py",
+      "source_sha256": "b0426c137a4e808335f23cff50768613a584813c1b96d295249cae8acc15b0b6",
+      "release_sha256": "9dc9c99e34357a11f65edbb5f8b8fb7ed993f5ce73765737c0a979ddc92064de",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/feature_worker.py",
+      "source": "cataframe-videosum-20261213-r1/feature_worker.py",
+      "source_sha256": "b1a4ca48d0ff86d04a35d52b6a2a95f27d462d99430869f82ce772020db04afe",
+      "release_sha256": "5977ccdf343bbffbc9c7e4c1564bce4111feab63ac9006a62699cedcf46f7cb8",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/inference_worker.py",
+      "source": "cataframe-videosum-20261213-r1/inference_worker.py",
+      "source_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "release_sha256": "eeb47ccd98eb8b45d126ba49a07860f6124b6442954204096c23ba7ee8f555c7",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/prepare.py",
+      "source": "cataframe-videosum-20261213-r1/prepare.py",
+      "source_sha256": "8743be6accbc6e4bd78173490277c91216e41df7e35200a4537244e772c5714f",
+      "release_sha256": "e50013dc4963b644ab34729da33fbca9940ceb9692dc3a6eac2951baa18930f9",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/report.py",
+      "source": "cataframe-videosum-20261213-r1/report.py",
+      "source_sha256": "54a3157dfd85b45395280636fcfb9f7f146f4bf5126cfd69bb45754e7b44d659",
+      "release_sha256": "54a3157dfd85b45395280636fcfb9f7f146f4bf5126cfd69bb45754e7b44d659",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/vendor/decode_source.py",
+      "source": "cataframe-videosum-20261213-r1/vendor/decode_source.py",
+      "source_sha256": "a6cf6265f1943ebe4cd2f9637f740837465027849c216e2e0b1e1cd584dcdbf0",
+      "release_sha256": "b7386f0e73697429915118ccfaaeb2cb05cad4f3663b437bb660d46421bc77c2",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source": "cataframe-videosum-20261213-r1/vendor/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/vendor/evaluate_rel4.py",
+      "source": "cataframe-videosum-20261213-r1/vendor/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/vendor/run_whole_video_v2.py",
+      "source": "cataframe-videosum-20261213-r1/vendor/run_whole_video_v2.py",
+      "source_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "release_sha256": "82a2dc85dbc993a171b63588a219319ceca0520557a2a4495c4fe84472c1a430",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-videosum-20261213-r1/videosum_adapter.py",
+      "source": "cataframe-videosum-20261213-r1/videosum_adapter.py",
+      "source_sha256": "c24fb63d9e9c4a13a934e9437b7bde969ff909132c64e7f07c1700a556398697",
+      "release_sha256": "c24fb63d9e9c4a13a934e9437b7bde969ff909132c64e7f07c1700a556398697",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-baseline-20261212/run_whole_video.py",
+      "source": "cataframe-whole-video-baseline-20261212/run_whole_video.py",
+      "source_sha256": "bde1d22938af6619af10e994ef83c62034a6bfbd0d40cd338b0685f9d912abe1",
+      "release_sha256": "bde1d22938af6619af10e994ef83c62034a6bfbd0d40cd338b0685f9d912abe1",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-rel4-32b-20261212/eval_val10_compare_source.py",
+      "source": "cataframe-whole-video-rel4-32b-20261212/eval_val10_compare_source.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-rel4-32b-20261212/evaluate_rel4.py",
+      "source": "cataframe-whole-video-rel4-32b-20261212/evaluate_rel4.py",
+      "source_sha256": "f448cdc613781ca42d49727fa78f1daf9d090c33da17cc7b359796290f91a720",
+      "release_sha256": "d6f58f139298908925369fac21f6251d6b5912b680bb7ad513664cfe6e34bffa",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/audit_qwen3vl_interface.py",
+      "source": "cataframe-whole-video-val10-20261212/audit_qwen3vl_interface.py",
+      "source_sha256": "72c3dbf9a0100779468ccc26e327e19236c0fc0713b2d6e0fabf6f6788c5a9c6",
+      "release_sha256": "f656fe783c3c632842c6d62d3b73f204f7dd7654f4c3a5d96c007f1fd4dc1040",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/audit_val10_32b_failures.py",
+      "source": "cataframe-whole-video-val10-20261212/audit_val10_32b_failures.py",
+      "source_sha256": "e7b4279518ab12035945faae7e122ada2ecbc7d727e051df2a601d7d19aa178e",
+      "release_sha256": "1604b75b44bedfe1280e642a0cfc202e52d8216aba44bd674e4ce05af4c34114",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/bench_8gpu_32b_selectors/selectors_impl.py",
+      "source": "cataframe-whole-video-val10-20261212/bench_8gpu_32b_selectors/selectors_impl.py",
+      "source_sha256": "d8286883c50b092d652e45e7b3ce420838daa2ba8edbba7a735e98d3dc794b92",
+      "release_sha256": "456c704c4d049fabf85dd1f648e5bbeb805629241018b9cb8b712671f0547acf",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/bench_8gpu_32b_selectors/worker_8gpu.py",
+      "source": "cataframe-whole-video-val10-20261212/bench_8gpu_32b_selectors/worker_8gpu.py",
+      "source_sha256": "3d3838c2c0d4d71fc9c37e5c6cbbd14bd00fe516dea27e77c9a648cdea21affc",
+      "release_sha256": "cd0cf92f346443ab93d3d293712a4ecc255a7217efee1b2ecd0050aeb0071c38",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/eval_val10.py",
+      "source": "cataframe-whole-video-val10-20261212/eval_val10.py",
+      "source_sha256": "2ac3ad714f6c5d82c04891d712386545619eef458a50a2e5bbb36a55d181537a",
+      "release_sha256": "9b5e580e7696d7ec3f3f2cb6d811d0b7ddb822956114028c8e258d6f8a33b278",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/eval_val10_compare.py",
+      "source": "cataframe-whole-video-val10-20261212/eval_val10_compare.py",
+      "source_sha256": "738f50f7de3d40d6c48ecceb9b2beacd80c328ee82357ffcfae5373b6ec3e14e",
+      "release_sha256": "f03894a610cb3bc8bdb90a8a873454e8411dcc4248cfa4263d886cee09072419",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/run_32b_selectors_val10.py",
+      "source": "cataframe-whole-video-val10-20261212/run_32b_selectors_val10.py",
+      "source_sha256": "973da168eb3fd118eba4ffea85e88e00a3000137a3c25da6b3b2efba318ac163",
+      "release_sha256": "6aee48f8ede3650d6702224fc140a6449cac539269a585aa06acd985f3d04bc3",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/run_api_budget025.py",
+      "source": "cataframe-whole-video-val10-20261212/run_api_budget025.py",
+      "source_sha256": "ddb8ba32fdffcf7124c98e22e4376d5c30408ff41b0d10ff087b3afeeab1bbea",
+      "release_sha256": "95f570340d7038389978cb132f718f50f54716ad983ea80196a88e39d25f4925",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/run_api_val10.py",
+      "source": "cataframe-whole-video-val10-20261212/run_api_val10.py",
+      "source_sha256": "258f6fffa99451bab67ef9cb8eb28c235ab4765472f0a81249229b91f5c9bfac",
+      "release_sha256": "15416ee9be9a2d51f042aaced1b874339e82c9e128e2f0ae62c03d0199ce6811",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/run_val10_sota_selectors.py",
+      "source": "cataframe-whole-video-val10-20261212/run_val10_sota_selectors.py",
+      "source_sha256": "a0d78e64589ee806c21442a8b00c2cdd52ff9eb5dfaf5f17175f7a666b9a2491",
+      "release_sha256": "91b378511c9a7fe5f23a7eb0cecc9436093219db8228ed76bb557274131bfe2d",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/run_val10_sota_selectors_v2.py",
+      "source": "cataframe-whole-video-val10-20261212/run_val10_sota_selectors_v2.py",
+      "source_sha256": "cdd405f29cfaf94c4ec1fc9fc6d6cab71caca92ef2060320e32172ca02cb0812",
+      "release_sha256": "8e5009f32fe77238b0023e139d8f1b38d480932c98336c5547ff4cb7f91956bb",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/run_whole_video.py",
+      "source": "cataframe-whole-video-val10-20261212/run_whole_video.py",
+      "source_sha256": "bde1d22938af6619af10e994ef83c62034a6bfbd0d40cd338b0685f9d912abe1",
+      "release_sha256": "bde1d22938af6619af10e994ef83c62034a6bfbd0d40cd338b0685f9d912abe1",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/run_whole_video_32b_v2.py",
+      "source": "cataframe-whole-video-val10-20261212/run_whole_video_32b_v2.py",
+      "source_sha256": "1d4c86477d70e531a27d732af8b142fd2e5e0b686664372fd7cc3a0609365ee3",
+      "release_sha256": "dae743522bd46a71effda1819bf7013c9c37400d677b69a9fc8328116d7a32d3",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/run_whole_video_v2.py",
+      "source": "cataframe-whole-video-val10-20261212/run_whole_video_v2.py",
+      "source_sha256": "02cb3b03d7eb261b211615af466fa40f89a682e52668f4d20679cab2684368cd",
+      "release_sha256": "02cb3b03d7eb261b211615af466fa40f89a682e52668f4d20679cab2684368cd",
+      "changes": "none"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/selectors_impl.py",
+      "source": "cataframe-whole-video-val10-20261212/selectors_impl.py",
+      "source_sha256": "d8286883c50b092d652e45e7b3ce420838daa2ba8edbba7a735e98d3dc794b92",
+      "release_sha256": "456c704c4d049fabf85dd1f648e5bbeb805629241018b9cb8b712671f0547acf",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    },
+    {
+      "file": "experiments/frozen/cataframe-whole-video-val10-20261212/worker_8gpu.py",
+      "source": "cataframe-whole-video-val10-20261212/worker_8gpu.py",
+      "source_sha256": "3d3838c2c0d4d71fc9c37e5c6cbbd14bd00fe516dea27e77c9a648cdea21affc",
+      "release_sha256": "cd0cf92f346443ab93d3d293712a4ecc255a7217efee1b2ecd0050aeb0071c38",
+      "changes": "deployment paths/endpoints/host aliases/API credential environment name and trailing blank lines only"
+    }
+  ],
+  "omitted": [
+    {
+      "source": "cataframe-cer-20261212-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-cer-20261212-r1/remote_audit.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-e3-pairs-20261213-r1/remote_audit.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-e3-sparse-20261213-r1/remote_audit.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-e45-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-e45-20261213-r1/remote_audit.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-evidence-20261212-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-evidence-20261212-r1/monitor.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter3-evidence-20261212-r1/resource_audit.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter4-evidence-20261213-r1/archive_inputs_cpu.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter4-evidence-20261213-r1/diagnostic_coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter6-cost-20261213-r1/cost_coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter6-efficiency-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter6-efficiency-20261213-r1/launch_worker.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter6-efficiency-20261213-r1/resource_probe.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-chapter6-efficiency-20261213-r1/seal_launch.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r1/download_blip2_hope.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r1/dynamic_pipeline.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r1/fast_download_blip2.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r2/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r2/download_blip2_hope.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r2/dynamic_pipeline.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r2/fast_download_blip2.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r3/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r3/download_blip2_hope.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r3/dynamic_pipeline.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r3/fast_download_blip2.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r4/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r4/download_blip2_hope.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r4/dynamic_pipeline.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r4/fast_download_blip2.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r5/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r5/download_blip2_hope.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r5/dynamic_pipeline.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r5/fast_download_blip2.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r6/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r6/download_blip2_hope.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r6/dynamic_pipeline.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-efs-20261213-r6/fast_download_blip2.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-prism-ours-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-prism-ours-20261213-r1/remote_audit.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-prism-rajpal-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-prism-rajpal-20261213-r1/download_models.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-prism-test91-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-rel4-launch-20261212/build_launch.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-rel4-launch-20261212/code/coordinator_rel4.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-rel4-launch-20261212/code/freeze_launch.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-rel4-launch-20261212/run_8gpu_coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-rel4-launch-20261212/snapshot_status.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-boundary-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-dense-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-test91-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-transition-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-transition-20261213-r1/resource_probe.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/launch_worker.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/resource_probe.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/seal_launch.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-uniform-tree-transition-test91-20261213-r1/wait_launch_ready.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-videosum-20261213-r1/coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-videosum-20261213-r1/download_official_weights.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-whole-video-rel4-32b-20261212/snapshot_status.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-whole-video-val10-20261212/bench_8gpu_32b_selectors/run_8gpu_coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    },
+    {
+      "source": "cataframe-whole-video-val10-20261212/run_8gpu_coordinator.py",
+      "reason": "site-specific scheduler, download or infrastructure utility"
+    }
+  ]
+}

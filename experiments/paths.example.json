@@ -1,0 +1,10 @@
+{
+  "CATAFRAME_ANNOTATIONS": "/absolute/path/to/annotations",
+  "CATAFRAME_API_BASE": "https://your-provider.example/v1",
+  "CATAFRAME_BLIP2_PATH": "/absolute/path/to/blip2_path",
+  "CATAFRAME_DATA_ROOT": "/absolute/path/to/data_root",
+  "CATAFRAME_DINO_PATH": "/absolute/path/to/dino_path",
+  "CATAFRAME_EXTERNAL_ROOT": "/absolute/path/to/external_root",
+  "CATAFRAME_MODEL_PATH": "/absolute/path/to/model_path",
+  "CATAFRAME_RAW_ANNOTATIONS": "/absolute/path/to/raw_annotations"
+}

@@ -219,7 +219,9 @@ A setting that fails does not stop the others; failures are listed at the end.
 
 ## Clean release pipeline
 
-The sanitized frame-selection and phase-recognition pipeline is available under `cataframe/` and `scripts/`. It contains no datasets, model weights, caches, logs, credentials, or internal cluster paths; see [docs/CLEAN_RELEASE.md](docs/CLEAN_RELEASE.md) for installation and usage, [docs/METHOD.md](docs/METHOD.md) for the frozen protocol, and [docs/SECURITY.md](docs/SECURITY.md) for the release scan policy. The original experiment code in this branch remains available for compatibility.
+For the full paper experiment implementations, baselines, feature extraction, formal evaluation, paired bootstrap, budget curves and cost reporting, see [REPRODUCIBILITY.md](REPRODUCIBILITY.md) and the [frozen experiment index](experiments/README.md).
+
+The sanitized frame-selection and phase-recognition pipeline is available under `cataframe/` and `scripts/`. The added source package contains no model weights, caches, logs, credentials, or internal cluster paths; see [docs/CLEAN_RELEASE.md](docs/CLEAN_RELEASE.md) for installation and usage, [docs/METHOD.md](docs/METHOD.md) for the frozen protocol, and [docs/SECURITY.md](docs/SECURITY.md) for the release scan policy. The original experiment code in this branch remains available for compatibility.
 
 
 ## Class probabilities and calibration

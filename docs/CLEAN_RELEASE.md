@@ -2,7 +2,7 @@
 
 Clean code release for the CataFrame frame-selection and phase-recognition pipeline.
 
-This repository contains only source code, documentation, an example configuration, and tests. It intentionally does not contain surgical videos, annotations, model weights, feature caches, raw model responses, experiment job queues, logs, or internal cluster details.
+The clean package and frozen source release add source code, method specifications, example configuration and tests. They exclude surgical videos, model weights, feature caches, raw model responses, experiment job queues, logs and internal cluster paths. Existing upstream clip-experiment files and `meta/` annotations remain in the repository.
 
 ## Layout
 
@@ -22,7 +22,7 @@ This repository contains only source code, documentation, an example configurati
 ```bash
 python -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
+pip install -e ".[vlm,report,dev]"
 ```
 
 Heavy dependencies are only needed for the corresponding commands. The selection and evaluation code requires NumPy and SciPy; video and VLM code also requires OpenCV, Pillow, PyTorch, and Transformers.
@@ -74,3 +74,5 @@ Use `scripts/evaluate.py` with a prediction JSONL file and an annotation CSV. Th
 ## Data and model policy
 
 This project does not redistribute the Cataract-101 dataset, annotations, DINO weights, or Qwen weights. Obtain them under their respective licenses and store them outside this repository.
+
+For the actual frozen paper evaluator, batch experiment sources, baselines and report generators, see [the reproduction guide](../REPRODUCIBILITY.md). The helper evaluator above is not the official pooled paper evaluator.
