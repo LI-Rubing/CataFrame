@@ -217,6 +217,11 @@ Without `--selectors` it runs every registered method. All other arguments go to
 result files are the same as with `run.py`, so an interrupted sweep continues where it stopped.
 A setting that fails does not stop the others; failures are listed at the end.
 
+## Clean release pipeline
+
+The sanitized frame-selection and phase-recognition pipeline is available under `cataframe/` and `scripts/`. It contains no datasets, model weights, caches, logs, credentials, or internal cluster paths; see [docs/CLEAN_RELEASE.md](docs/CLEAN_RELEASE.md) for installation and usage, [docs/METHOD.md](docs/METHOD.md) for the frozen protocol, and [docs/SECURITY.md](docs/SECURITY.md) for the release scan policy. The original experiment code in this branch remains available for compatibility.
+
+
 ## Class probabilities and calibration
 
 For label sets with at most 9 classes (`rel4`), every record also stores `probs`, the probability
