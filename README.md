@@ -290,3 +290,10 @@ descriptions (`v2-draft`) additionally stress the cues that separate Phacoemulsi
 Irrigation and aspiration: whether the lens nucleus is still there, and which handpiece is used. The team should
 review the descriptions and bump the version on every change. Tune the prompt only
 on `val`, never on `test`.
+
+
+
+
+
+
+
