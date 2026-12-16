@@ -12,6 +12,7 @@ each selector picked. Exits with status 1 if any check fails.
 
 Selectors that ask the model (uses_model) get a fake model here (FakeScorer in
 frame_selectors/scorer.py): the rules are checked, but their picks and times mean nothing.
+The oracle (uses_label) gets the clip's true class, as in run.py.
 Try them for real with run.py on a few val clips.
 """
 import os
@@ -31,16 +32,22 @@ import numpy as np
 import pandas as pd
 
 from common import clips_path, is_cached, parse_args
-from frame_selectors import SELECTORS, check_selection, get_selector, uses_model
+from frame_selectors import SELECTORS, check_selection, get_selector, uses_label, uses_model
 from frame_selectors.scorer import FakeScorer
+from label_sets import class_ids
 from prompts import build_query
 from run import load_frames
 
 
-def check_one(selector, again, frames, k, query, n_classes):
+def check_one(selector, again, frames, k, query, n_classes, label):
     """Returns (indices, seconds). Raises if the selector breaks a rule of base.py."""
     before = [f.copy() for f in frames]
-    extra = (lambda: {"scorer": FakeScorer(n_classes)}) if uses_model(selector) else dict
+
+    def extra():
+        out = {"scorer": FakeScorer(n_classes)} if uses_model(selector) else {}
+        if uses_label(selector):
+            out["label"] = label
+        return out
     t0 = time.perf_counter()
     idx = selector.select(frames, k, query=query, **extra())
     sec = time.perf_counter() - t0
@@ -82,7 +89,8 @@ def main():
     p.add_argument("--ks", type=int, nargs="+", default=[2, 4, 6])
     p.add_argument("--plot_k", type=int, default=4, help="K shown in the pictures; 0 = none")
     p.add_argument("--split", default="val", choices=["val", "test"])
-    p.add_argument("--clip_len", type=float, default=10)
+    p.add_argument("--clip_len", type=float, default=10,
+                   help="seconds; 0 = whole phase segments (see make_clips.py)")
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
     p.add_argument("--list_tag", default="", help="which clip list, e.g. n100 (see README)")
     p.add_argument("--limit", type=int, default=8, help="only the first N clips")
@@ -104,6 +112,8 @@ def main():
         raise SystemExit(f"{len(missing)} of {len(clips)} clips have no cached frames "
                          f"(e.g. {missing[0]}); run extract_frames.py first")
     query = build_query(args.label_set)
+    ids = class_ids(args.label_set)
+    class_of = lambda c: getattr(c, "class_id", c.phase_id)  # all10 lists have no class_id
     ks = sorted(set(args.ks) | ({args.plot_k} if args.plot_k else set()))
     out_dir = os.path.join(args.results_dir, "selector_check")
     os.makedirs(out_dir, exist_ok=True)
@@ -125,7 +135,7 @@ def main():
                     break
                 try:
                     idx, sec = check_one(selector, again, [f.copy() for f in frames], k, query,
-                                         len(query))
+                                         len(query), ids.index(int(class_of(c))))
                 except Exception as e:
                     errors[n] = f"{c.clip_id}, k={k}: {e!r}"
                     break

@@ -1,4 +1,4 @@
-# Reproduce the eight frame selectors
+# Reproduce the frame selectors
 
 Run model inference only on the designated HAPI Linux CUDA host. All selectors
 use the existing fixed clip lists; do not rebuild `meta/`. No training is used.
@@ -31,6 +31,35 @@ The setting is 10-second phase-interior clips, 5 fps, approximately 50 RGB candi
 448-pixel longest side, JPEG quality 90. Val has 64 clips; test n100 has 400 clips.
 This evaluates clip classification, not whole-video phase segmentation.
 
+### Experiment 1: whole phase with context (`ctx25`)
+
+The main setting of experiment 1. Each sample is one whole rel4 phase segment plus 25% of
+its length of neighbouring video on each side (clipped at the video ends), so the target
+phase fills about two thirds of the sample (0.67-0.80). Every rel4 segment of the split is
+used, no sampling: val 54, test 482 (I/A 201, Rhexis 94, Lens 94, Phaco 93). Samples last
+12-730 s; candidates are taken at 2 fps (24-1459 per sample, median 131). The prompt asks
+"Which surgical phase takes up most of this segment?" (recorded as
+`prompt_version = v2-draft+majority`); the default prompt is unchanged. Report macro-F1,
+since the classes are not balanced. The design follows untrimmed video classification
+(ActivityNet, Caba Heilbron et al., CVPR 2015) and the context extension of SSN (Zhao et
+al., ICCV 2017).
+
+The fixed lists are `meta/clips_{val,test}_lenphase_rel4_ctx25.csv`. They were made with
+`python make_clips.py --split {val,test} --label_set rel4 --clip_len 0 --context 0.25
+--clips_per_phase 0`; do not rebuild them. Run and analyse:
+
+```bash
+python extract_frames.py --split val --label_set rel4 --clip_len 0 --list_tag ctx25
+python sweep.py --split val --label_set rel4 --clip_len 0 --list_tag ctx25 --ks 2 4 6 \
+  --model Qwen/Qwen3-VL-8B-Instruct \
+  --selectors uniform sharpness_uniform hist_coverage motion_max motion_min dinov2_coverage oracle \
+  --text_only
+python analyze.py --split val --label_set rel4 --clip_len 0 --list_tag ctx25
+```
+
+Run test only once, after val, with `--split test`. The BLIP-based methods and
+`dafs_cached` (at most 64 candidates) are not part of experiment 1.
+
 ## Methods
 
 | Registry name | Selection policy | Extra model |
@@ -43,9 +72,13 @@ This evaluates clip classification, not whole-video phase segmentation.
 | `dafs_cached` | Official DAFS option-attention scoring/pooling over fixed candidates | Qwen3-VL 2B |
 | `focus_blip_hf` | Pinned FOCUS policy with Hugging Face BLIP ITM scores | BLIP ITM large |
 | `blip_topk_hf` | Top K over all candidates using the same BLIP scores | BLIP ITM large |
+| `motion_max` / `motion_min` | Per equal temporal interval, the frame with the most / least residual motion (Farneback flow minus a SIFT + RANSAC homography) | None |
+| `oracle` | Upper bound, analysis only: scores ≤ 32 candidates one at a time and keeps the K with the highest probability of the **true** class | The experiment's VLM |
 
 All query-aware selectors receive descriptions of **all** classes, never the true
-class. BLIP averages scores equally over class descriptions, each truncated to 35
+class. The one exception is `oracle` (`uses_label`, see `frame_selectors/base.py`): it sees
+the true class, so it is never ranked; it shows whether the bottleneck is the model (oracle
+close to uniform) or the selection (oracle far above every method). BLIP averages scores equally over class descriptions, each truncated to 35
 tokens. FOCUS seed is 42, fps 5, min_gap_sec 0, with upstream constructor defaults.
 
 FOCUS uses an HF BLIP adapter rather than the authors' LAVIS scorer: it is an
@@ -84,7 +117,8 @@ revision cannot be resumed into the same file.
 ## Full benchmark (HAPI H20)
 
 Select a GPU with at least 30 GiB free memory. This runs 8 methods x K={2,4,6},
-plus text-only, on both splits: **50 settings and 11,600 prediction records**.
+plus text-only, on both splits of the 10-second setting: **50 settings and 11,600
+prediction records**.
 The script enforces Transformers 5.5.4 and a single visible H20.
 
 ```bash

@@ -78,20 +78,36 @@ DESCRIPTIONS = {
 }
 
 
-def _body(label_set: str) -> str:
+# What the clip is and what is asked, per kind of clip list (the `question` column of a clip
+# list; lists without it are "single"). "single": the clip lies inside one phase. "majority":
+# a phase segment with some of its neighbours around it (make_clips.py --context); the answer
+# is the phase that takes up most of it. "single" keeps the exact wording of all earlier runs.
+QUESTIONS = {
+    "single": ("a short clip", "Which surgical phase is shown in this clip?"),
+    "majority": ("a segment", "Which surgical phase takes up most of this segment?"),
+}
+
+
+def prompt_version(question: str = "single") -> str:
+    """PROMPT_VERSION, plus the question when it is not the default one (stored in results)."""
+    return PROMPT_VERSION if question == "single" else f"{PROMPT_VERSION}+{question}"
+
+
+def _body(label_set: str, question: str = "single") -> str:
     opts = "\n".join(f"{i + 1}. {name}: {DESCRIPTIONS[label_set][cid]}"
                      for i, (cid, name, _) in enumerate(classes(label_set)))
-    return ("Which surgical phase is shown in this clip? Choose exactly one of the following "
+    return (f"{QUESTIONS[question][1]} Choose exactly one of the following "
             f"phases:\n\n{opts}\n\nAnswer with the phase number only.")
 
 
-def build_prompt(k: int, label_set: str = "all10") -> str:
-    return (f"You are given {k} frames, in temporal order, from a short clip of a "
-            f"cataract surgery video.\n{_body(label_set)}")
+def build_prompt(k: int, label_set: str = "all10", question: str = "single") -> str:
+    return (f"You are given {k} frames, in temporal order, from {QUESTIONS[question][0]} of a "
+            f"cataract surgery video.\n{_body(label_set, question)}")
 
 
-def build_text_only_prompt(label_set: str = "all10") -> str:
-    return f"This is a short clip of a cataract surgery video.\n{_body(label_set)}"
+def build_text_only_prompt(label_set: str = "all10", question: str = "single") -> str:
+    return (f"This is {QUESTIONS[question][0]} of a cataract surgery video.\n"
+            f"{_body(label_set, question)}")
 
 
 def build_query(label_set: str = "all10") -> list[str]:

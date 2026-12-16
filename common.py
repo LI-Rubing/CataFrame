@@ -60,10 +60,22 @@ def list_suffix(label_set: str = "all10", list_tag: str = "") -> str:
     return suffix(label_set) + (f"_{list_tag}" if list_tag else "")
 
 
+WHOLE_PHASE = 0  # --clip_len 0: every sample is one whole phase segment (see make_clips.py)
+
+
+def is_whole_phase(clip_len) -> bool:
+    return float(clip_len) == WHOLE_PHASE
+
+
+def len_tag(clip_len) -> str:
+    """Clip length in file names: '10' for 10 s clips, 'phase' for whole phase segments."""
+    return "phase" if is_whole_phase(clip_len) else fmt_num(clip_len)
+
+
 def clips_path(meta_dir: str, split: str, clip_len, label_set: str = "all10",
                list_tag: str = "") -> str:
     return os.path.join(
-        meta_dir, f"clips_{split}_len{fmt_num(clip_len)}{list_suffix(label_set, list_tag)}.csv")
+        meta_dir, f"clips_{split}_len{len_tag(clip_len)}{list_suffix(label_set, list_tag)}.csv")
 
 
 def fmt_num(x) -> str:

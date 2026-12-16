@@ -1,6 +1,7 @@
 """[4] Extract candidate frames for every clip of a clip list and cache them.
 
     python extract_frames.py --split val --clip_len 10
+    python extract_frames.py --split val --label_set rel4 --clip_len 0   # whole phases, 2 fps
 Writes cache/frames/{clip_id}/{index:05d}.jpg and cache/frames/{clip_id}/meta.json.
 meta.json is written last, so a clip counts as cached only when it is complete.
 Clips that are already cached are skipped.
@@ -15,7 +16,7 @@ from multiprocessing import Pool
 import cv2
 import pandas as pd
 
-from common import clips_path, frame_dir, is_cached, parse_args
+from common import clips_path, frame_dir, is_cached, is_whole_phase, parse_args
 
 
 def candidate_frame_numbers(start: int, end: int, video_fps: float, candidate_fps: float):
@@ -103,10 +104,14 @@ def main():
     p.add_argument("--cache_dir", default="cache")
     p.add_argument("--videos_dir", default="data/cataract-101/videos")
     p.add_argument("--split", default="val")
-    p.add_argument("--clip_len", type=float, default=10)
+    p.add_argument("--clip_len", type=float, default=10,
+                   help="seconds; 0 = whole phase segments")
     p.add_argument("--label_set", default="all10", help="all10 | rel4 (see label_sets.py)")
     p.add_argument("--list_tag", default="", help="which clip list, e.g. n100 (see README)")
     p.add_argument("--candidate_fps", type=float, default=5)
+    p.add_argument("--phase_candidate_fps", type=float, default=2,
+                   help="used instead of --candidate_fps for whole phase segments (--clip_len 0), "
+                        "which last up to minutes")
     p.add_argument("--cache_size", type=int, default=448)
     p.add_argument("--jpeg_quality", type=int, default=90)
     p.add_argument("--limit", type=int, default=None, help="only the first N clips")
@@ -118,13 +123,15 @@ def main():
     if args.limit:
         clips = clips.head(args.limit)
     videos = pd.read_csv(os.path.join(args.meta_dir, "videos.csv")).set_index("video_id")
+    fps = args.phase_candidate_fps if is_whole_phase(args.clip_len) else args.candidate_fps
     todo = clips[[not is_cached(args.cache_dir, c) for c in clips.clip_id]]
-    print(f"{len(clips)} clips, {len(clips) - len(todo)} already cached, {len(todo)} to extract")
+    print(f"{len(clips)} clips, {len(clips) - len(todo)} already cached, {len(todo)} to extract "
+          f"at {fps:g} candidate frames/s")
     if todo.empty:
         return
 
     jobs = [(os.path.join(args.videos_dir, videos.loc[v, "video_file"]),
-             g.to_dict("records"), args.cache_dir, args.candidate_fps,
+             g.to_dict("records"), args.cache_dir, fps,
              args.cache_size, args.jpeg_quality)
             for v, g in todo.groupby("video_id")]
     os.makedirs(os.path.join(args.cache_dir, "frames"), exist_ok=True)

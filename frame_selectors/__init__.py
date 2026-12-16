@@ -11,19 +11,22 @@ To add a method:
   4. run:  python run.py --selector histogram --k 4 ...
 Nothing else in the pipeline has to change.
 """
+import functools
 import hashlib
 import inspect
 import json
 import sys
 
 from . import scorer
-from .base import FrameSelector, check_selection, uses_model
+from .base import FrameSelector, check_selection, uses_label, uses_model
 from .uniform import UniformEndsSelector, UniformSelector
 
 from .appearance import HistCoverageSelector, SharpnessUniformSelector
 from .dinov2 import Dinov2CoverageSelector
 from .dafs_cached import DafsCachedSelector
 from .focus_adapter import FocusBlipAdapter, BlipTopKAdapter
+from .motion import MotionSelector
+from .oracle import OracleSelector
 
 SELECTORS = {
     "sharpness_uniform": SharpnessUniformSelector,
@@ -34,8 +37,10 @@ SELECTORS = {
     "blip_topk_hf": BlipTopKAdapter,
     "uniform": UniformSelector,
     "uniform_ends": UniformEndsSelector,
+    "motion_max": functools.partial(MotionSelector, "max"),
+    "motion_min": functools.partial(MotionSelector, "min"),
+    "oracle": OracleSelector,  # upper bound, sees the true class: analysis only, never ranked
     # "hist_diff": HistDiffSelector,       # TODO (team): frame_selectors/hist_diff.py
-    # "motion_max": MotionMaxSelector,     # TODO (team): frame_selectors/motion.py
 }
 
 

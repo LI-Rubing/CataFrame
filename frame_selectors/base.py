@@ -35,6 +35,15 @@ def uses_model(selector) -> bool:
     return bool(getattr(selector, "uses_model", False))
 
 
+def uses_label(selector) -> bool:
+    """The one exception to "never labels": the oracle upper bound (oracle.py).
+
+    A selector with `uses_label = True` (and `uses_model = True`) also gets `label`, the 0-based
+    position of the true class in the prompt. It is for analysis only, never a method to rank.
+    """
+    return bool(getattr(selector, "uses_label", False))
+
+
 def check_selection(idx, n_frames: int, k: int) -> list[int]:
     """Validate a selector's output (called by run.py for every clip)."""
     idx = list(idx)

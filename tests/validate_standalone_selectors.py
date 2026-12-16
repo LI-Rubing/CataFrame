@@ -13,7 +13,8 @@ from frame_selectors.focus_adapter import FocusBlipAdapter, BlipTopKAdapter, req
 from run import get_args
 
 assert set(SELECTORS) == {'uniform', 'uniform_ends', 'sharpness_uniform', 'hist_coverage',
-                          'dinov2_coverage', 'dafs_cached', 'focus_blip_hf', 'blip_topk_hf'}
+                          'dinov2_coverage', 'dafs_cached', 'focus_blip_hf', 'blip_topk_hf',
+                          'motion_max', 'motion_min', 'oracle'}
 assert get_args(['--model_revision', 'test']).model_revision == 'test'
 for folder in ('focus', 'dafs'):
     root = ROOT / 'third_party' / folder
@@ -22,7 +23,9 @@ for folder in ('focus', 'dafs'):
         path = root / ('dafs/' + name if folder == 'dafs' else name)
         assert hashlib.sha256(path.read_bytes()).hexdigest() == digest, path
 for name in SELECTORS:
-    assert len(selector_key(get_selector(name), ['a', 'b', 'c', 'd'])) == 8
+    selector = get_selector(name)
+    model = {'model': 'test'} if getattr(selector, 'uses_model', False) else None
+    assert len(selector_key(selector, ['a', 'b', 'c', 'd'], model)) == 8
 
 rng = np.random.default_rng(42)
 frames = [rng.integers(0, 256, (32, 32, 3), dtype=np.uint8) for _ in range(50)]
@@ -55,6 +58,49 @@ for cls in (FocusBlipAdapter, BlipTopKAdapter):
     for k in (2, 4, 6):
         a = check_selection(selector.select(frames, k, ['a', 'b', 'c', 'd']), 50, k)
         assert a == selector.select(frames, k, ['a', 'b', 'c', 'd'])
+# motion: a moving bright square on a still background, the rest of the clip static
+from frame_selectors.motion import MotionSelector
+from frame_selectors.oracle import OracleSelector
+from frame_selectors.scorer import FakeScorer
+base = np.full((120, 160, 3), 60, np.uint8)
+base[20:100, 30:130] = rng.integers(40, 200, (80, 100, 3), dtype=np.uint8)   # texture
+clip = []
+for i in range(40):
+    f = base.copy()
+    if 10 <= i < 20:                       # an "instrument" moves in frames 10-19 only
+        x = 40 + 6 * (i - 10)
+        f[50:70, x:x + 20] = 255
+    clip.append(f)
+mx, mn = MotionSelector('max'), MotionSelector('min')
+scores = mx.frame_scores(clip)
+assert scores[10:20].mean() > 5 * max(scores[25:].mean(), 1e-6), scores
+for k in (2, 4):
+    a, b = mx.select(clip, k), mn.select(clip, k)
+    check_selection(a, 40, k); check_selection(b, 40, k)
+    assert a == mx.select(clip, k) and b == mn.select(clip, k)
+# K=2: interval 0-19 holds still frames 0-8 and moving frames 10-19
+assert 10 <= mx.select(clip, 2)[0] <= 20                     # max finds the motion
+assert mn.select(clip, 2)[0] < 10                            # min avoids it
+# oracle: needs the label, keeps the frames whose TRUE class is most probable
+class Probs:
+    def __init__(self): self.calls = self.images = 0
+    def class_probs(self, sets):
+        self.calls += len(sets)
+        return [[0.1, 0.1, 0.1, 0.7] if int(fs[0][0, 0, 0]) == 7 else [0.7, 0.1, 0.1, 0.1]
+                for fs in sets]
+marked = [np.full((8, 8, 3), 7 if i in (11, 31, 41) else 0, np.uint8) for i in range(50)]
+o = OracleSelector()
+assert o.scored_indices(50) == list(range(1, 50, 2))
+assert o.select(marked, 3, scorer=Probs(), label=3) == [11, 31, 41]
+assert o.last_details['any_correct']
+assert 41 not in o.select(marked, 3, scorer=Probs(), label=0)
+again = Probs(); o.select(marked, 2, scorer=again, label=3)
+assert again.calls == 0                                        # scores reused across K
+assert len(o.scored_indices(972)) <= 32
+try:
+    o.select(marked, 3, scorer=FakeScorer()); raise AssertionError('label required')
+except ValueError:
+    pass
 try:
     require_remote_cuda()
 except RuntimeError:
@@ -62,4 +108,4 @@ except RuntimeError:
 else:
     raise AssertionError('Expected local model execution rejection')
 assert 'torch' not in sys.modules
-print('PASS: eight registered methods; vendored hashes; CPU/DINO policy; FOCUS/BLIP synthetic scoring; revision CLI; local execution blocked; no torch imported')
+print('PASS: registered methods incl. motion and oracle; vendored hashes; CPU/DINO policy; FOCUS/BLIP synthetic scoring; revision CLI; local execution blocked; no torch imported')
